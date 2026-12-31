@@ -615,20 +615,20 @@
         desc: "Detaliile piesei ajung privat pe emailul nostru imediat ce finalizezi configuratorul din Atelier."
       },
       {
-        title: "Versuri în lucru",
-        desc: "Scriem versurile personalizate în genul muzical și tonul ales (ironie fină, absurd, acid sau manifest)."
+        title: "Confirmare & Plată în avans",
+        desc: "Verificăm tema și îți trimitem pe email confirmarea alături de factură / linkul de plată (100% în avans). Lucrul începe imediat după confirmarea plății."
       },
       {
-        title: "Aprobare versuri pe email",
-        desc: "Îți trimitem varianta de text pe email și ajustăm împreună până sună exact cum îți dorești."
+        title: "Versuri & Aprobare (2 revizuiri incluse)",
+        desc: "Scriem versurile personalizate în genul și tonul ales, apoi le ajustăm împreună pe email (până la 2 revizuiri incluse) până sună impecabil."
       },
       {
-        title: "Producție audio & facturare",
-        desc: "După aprobarea versurilor și confirmarea plății/facturii, producem piesa (și vizualul, dacă este inclus)."
+        title: "Producție audio (& vizual)",
+        desc: "Pe baza versurilor aprobate, producem piesa finală (și vizualul animat / fișierul WAV, dacă pachetul ales le include)."
       },
       {
         title: "Livrare finală",
-        desc: "Primești piesa finală direct pe email, gata de dăruit sau publicat."
+        desc: "Primești fișierele finale direct pe email, gata de dăruit sau publicat (împreună cu licența comercială, unde este cazul)."
       }
     ];
 
@@ -643,7 +643,7 @@
       {
         id: "completa",
         name: "Piesă completă 2 min",
-        desc: "Structură completă (strofe + refren + final teatral) și versuri aprobate.",
+        desc: "Structură completă (strofe + refren + final teatral) și până la 2 revizuiri pe versuri.",
         pricePrivate: 450,
         priceCommercial: 750
       },
@@ -2061,6 +2061,9 @@
                 <span class="font-cinzel font-bold text-goldLight">${price} RON</span>
               </div>
               <p class="text-[11px] text-parchment mt-1">${w.genre} • ${w.tone}</p>
+              <p class="text-[11px] text-goldLight/90 mt-2.5 pt-2.5 border-t border-gold/15 leading-relaxed">
+                Plata se face 100% în avans, după confirmarea briefului pe email (prin factură / link de plată). Include până la 2 revizuiri pe versuri înainte de producția audio.
+              </p>
             </div>
           </div>
         `;
@@ -2378,7 +2381,7 @@
 
                   <!-- Next step notice & Actions -->
                   <div class="p-4 rounded-xl bg-gold/10 gold-border text-xs text-ivory/90 leading-relaxed">
-                    Următorul pas: revenim direct pe <strong>${escapeHtml(selected.clientEmail)}</strong> cu confirmarea și propunerea de versuri spre aprobare.
+                    Următorul pas: verificăm brieful și revenim pe <strong>${escapeHtml(selected.clientEmail)}</strong> cu confirmarea și factura / linkul de plată (100% în avans). După confirmarea plății începem versurile (cu până la 2 revizuiri incluse).
                   </div>
 
                   <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
