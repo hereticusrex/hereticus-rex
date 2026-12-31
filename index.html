@@ -370,12 +370,11 @@
     /* =========================================================================
        SITE_CONFIG — CONFIGURARE RAPIDĂ PENTRU DEPLOY (GITHUB + VERCEL)
        -------------------------------------------------------------------------
-       1. web3formsAccessKey: Obține gratuit o cheie de pe https://web3forms.com
-          și lipește-o mai jos ca să primești comenzile și înscrierile direct pe email.
-          Dacă rămâne goală (""), site-ul funcționează automat în mod demo (localStorage).
+       1. web3formsAccessKey: Cheia Web3Forms pentru trimiterea comenzilor și
+          înscrierilor direct pe email.
        2. socialLinks: Completează cu linkurile tale reale.
-       3. tracks: Adaugă URL-urile .mp3 reale (ex. din Supabase Storage / Cloudflare R2)
-          în câmpul `audioUrl` al fiecărei piese.
+       3. tracks: Adaugă URL-urile .mp3 reale (ex. din folderul /audio pe GitHub
+          sau din Supabase Storage / Cloudflare R2) în câmpul `audioUrl`.
        ========================================================================= */
     const SITE_CONFIG = {
       web3formsAccessKey: "9ae38d0d-2757-4979-a9fb-a87ed0bc5b98",
@@ -610,36 +609,27 @@
     const STORAGE_ORDERS = "hrx_orders_v2";
     const STORAGE_WAITLIST = "hrx_waitlist_v2";
 
-    const DEFAULT_ORDERS = [
+    const ORDER_PROCESS_STEPS = [
       {
-        id: "HRX-2026-014",
-        title: "Imn Coffee Shop — Stil Haleluia",
-        scope: "comercial",
-        packageLabel: "Piesă completă 2 min",
-        price: 750,
-        genre: "Funk luminos",
-        tone: "Ironie fină",
-        recipient: "Boaba Lucidă Coffee",
-        clientName: "Andrei M.",
-        clientEmail: "andrei@boabalucida.ro",
-        cui: "RO41290831",
-        statusIndex: 2, // 0: Brief primit, 1: Versuri în lucru, 2: Aprobare versuri, 3: Producție audio, 4: Livrată
-        createdAt: "28 dec. 2026",
-        draftLyrics: [
-          "Haleluia, s-a făcut espresso,",
-          "Lunea are, în sfârșit, un sens!",
-          "Fără sirop de caramel și fraze de congres,",
-          "Doar boabe prăjite-n tihnă, cu gustul cel mai dens."
-        ]
+        title: "Brief trimis",
+        desc: "Detaliile piesei ajung privat pe emailul nostru imediat ce finalizezi configuratorul din Atelier."
+      },
+      {
+        title: "Versuri în lucru",
+        desc: "Scriem versurile personalizate în genul muzical și tonul ales (ironie fină, absurd, acid sau manifest)."
+      },
+      {
+        title: "Aprobare versuri pe email",
+        desc: "Îți trimitem varianta de text pe email și ajustăm împreună până sună exact cum îți dorești."
+      },
+      {
+        title: "Producție audio & facturare",
+        desc: "După aprobarea versurilor și confirmarea plății/facturii, producem piesa (și vizualul, dacă este inclus)."
+      },
+      {
+        title: "Livrare finală",
+        desc: "Primești piesa finală direct pe email, gata de dăruit sau publicat."
       }
-    ];
-
-    const ORDER_STEPS = [
-      "Brief primit",
-      "Versuri în lucru",
-      "Aprobare versuri",
-      "Producție audio",
-      "Livrată"
     ];
 
     const PACKAGES = [
@@ -696,7 +686,7 @@
       category: "Toate",
       searchQuery: "",
       favorites: new Set(loadJSON(STORAGE_FAVS, ["rex", "haleluia"])),
-      orders: loadJSON(STORAGE_ORDERS, DEFAULT_ORDERS),
+      orders: loadJSON(STORAGE_ORDERS, []).filter(o => o && o.id !== "HRX-2026-014"),
       selectedOrderId: null,
 
       // Player state
@@ -1865,7 +1855,7 @@
           }
         });
         if (current) wrapped.push(current);
-        wrapped.push(""); // subtle spacing between verses
+        wrapped.push("");
       });
       if (wrapped[wrapped.length - 1] === "") wrapped.pop();
 
@@ -2146,9 +2136,8 @@
       const price = getWizardPrice();
       const year = new Date().getFullYear();
       const orderCode = `HRX-${year}-${Math.floor(100 + Math.random() * 899)}`;
-
-      // Optional real submission via Web3Forms if key is configured
       let emailSent = false;
+
       if (SITE_CONFIG.web3formsAccessKey) {
         try {
           const res = await fetch("https://api.web3forms.com/submit", {
@@ -2157,45 +2146,50 @@
             body: JSON.stringify({
               access_key: SITE_CONFIG.web3formsAccessKey,
               subject: `Comandă nouă Hereticus Rex — ${orderCode}`,
-              from_name: w.clientName,
-              email: w.clientEmail,
+              from_name: w.clientName.trim(),
+              email: w.clientEmail.trim(),
               cod_comanda: orderCode,
               scop: w.scope,
               pachet: `${pkg.name} (${price} RON)`,
               gen: w.genre,
               ton: w.tone,
-              destinatar: w.recipient,
-              detalii: w.details,
-              cuvinte_cheie: w.keywords,
-              de_evitat: w.avoid,
-              cui: w.needsInvoice ? w.cui : "Nu"
+              destinatar: w.recipient.trim(),
+              detalii: w.details.trim(),
+              cuvinte_cheie: w.keywords.trim(),
+              de_evitat: w.avoid.trim(),
+              cui: w.needsInvoice ? w.cui.trim() : "Nu"
             })
           });
           const data = await res.json();
-          if (res.ok && data.success) {
-            emailSent = true;
-          }
-        } catch {}
+          emailSent = !!(res.ok && data && data.success);
+        } catch {
+          emailSent = false;
+        }
       }
+
+      const formattedDate = new Date().toLocaleDateString("ro-RO", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
 
       const newOrder = {
         id: orderCode,
-        title: `${w.recipient} — ${w.genre}`,
+        title: `${w.recipient.trim()} — ${w.genre}`,
         scope: w.scope,
         packageLabel: pkg.name,
         price,
         genre: w.genre,
         tone: w.tone,
-        recipient: w.recipient,
-        clientName: w.clientName,
-        clientEmail: w.clientEmail,
-        cui: w.needsInvoice ? w.cui : "",
-        statusIndex: 0,
-        createdAt: "Astăzi",
-        draftLyrics: [
-          `Pentru ${w.recipient}, pe ritm de ${w.genre.toLowerCase()},`,
-          `Cu ${w.tone.toLowerCase()} și fără niciun clișeu de decor.`
-        ]
+        recipient: w.recipient.trim(),
+        details: w.details.trim(),
+        keywords: w.keywords.trim(),
+        avoid: w.avoid.trim(),
+        clientName: w.clientName.trim(),
+        clientEmail: w.clientEmail.trim(),
+        cui: w.needsInvoice ? w.cui.trim() : "",
+        emailSent,
+        createdAt: formattedDate
       };
 
       state.orders.unshift(newOrder);
@@ -2218,10 +2212,86 @@
     }
 
     /* =========================================================================
-       VIEW 3 — COMENZI (ORDER VAULT & INTERACTIVE TRACKER)
+       VIEW 3 — COMENZI (ISTORIC PRIVAT LOCAL + GHIDUL CELOR 5 PAȘI)
        ========================================================================= */
+    function renderProcessGuideCard(hasOrders) {
+      return `
+        <div class="p-6 rounded-2xl bg-charcoal gold-border shadow-2xl">
+          <p class="font-cinzel text-[11px] uppercase tracking-[0.22em] text-gold mb-1">Cum decurge comanda ta</p>
+          <h2 class="font-serif text-2xl font-bold text-ivory mb-4">De la idee la piesa finală, în 5 pași</h2>
+          <div class="space-y-4">
+            ${ORDER_PROCESS_STEPS.map((step, idx) => {
+              const isFirstDone = hasOrders && idx === 0;
+              return `
+                <div class="flex items-start gap-3.5">
+                  <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs shrink-0 mt-0.5 ${
+                    isFirstDone
+                      ? "bg-gold text-obsidian font-bold"
+                      : "bg-obsidian border border-gold/35 text-goldLight font-semibold"
+                  }">
+                    ${isFirstDone ? "✓" : idx + 1}
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold ${isFirstDone ? 'text-goldLight' : 'text-ivory'}">${escapeHtml(step.title)}</p>
+                    <p class="text-xs text-parchment leading-relaxed mt-0.5">${escapeHtml(step.desc)}</p>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <div class="mt-5 pt-4 border-t border-gold/15 flex items-center gap-2.5 text-[11px] text-parchment">
+            <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+            <span>Confidențial: comenzile din această pagină sunt salvate exclusiv în browserul dispozitivului tău și nu sunt vizibile altor vizitatori.</span>
+          </div>
+        </div>
+      `;
+    }
+
     function renderComenziView() {
-      const selected = state.orders.find(o => o.id === state.selectedOrderId) || state.orders[0];
+      const hasOrders = state.orders.length > 0;
+      const selected = state.orders.find(o => o.id === state.selectedOrderId) || state.orders[0] || null;
+      const contactEmail = SITE_CONFIG.socialLinks.email;
+
+      if (!hasOrders) {
+        return `
+          <div class="max-w-4xl mx-auto animate-fade-up space-y-6">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p class="font-cinzel text-[11px] uppercase tracking-[0.24em] text-gold mb-1">Seiful Clientului</p>
+                <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ivory">Comenzile tale</h1>
+              </div>
+              <button onclick="navigate('atelier')" class="gold-btn px-4 py-2 rounded-xl text-xs font-semibold">+ Comandă o piesă</button>
+            </div>
+
+            <div class="grid grid-cols-1 min-[900px]:grid-cols-12 gap-6 items-start">
+              <div class="min-[900px]:col-span-5 p-6 rounded-2xl bg-charcoal gold-border text-center space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-obsidian gold-border mx-auto flex items-center justify-center text-gold">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="font-serif text-2xl font-bold text-ivory">Nicio comandă încă</h2>
+                  <p class="text-xs text-parchment leading-relaxed mt-1.5">
+                    Când trimiți o comandă din Atelier, o vei regăsi automat aici împreună cu codul tău de referință.
+                  </p>
+                </div>
+                <button onclick="navigate('atelier')" class="gold-btn w-full py-2.5 px-4 rounded-xl text-xs font-semibold">
+                  Configurează o piesă în Atelier →
+                </button>
+              </div>
+
+              <div class="min-[900px]:col-span-7">
+                ${renderProcessGuideCard(false)}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const mailSubject = encodeURIComponent(`Comanda ${selected.id} — Hereticus Rex`);
 
       return `
         <div class="animate-fade-up">
@@ -2234,7 +2304,7 @@
           </div>
 
           <div class="grid grid-cols-1 min-[900px]:grid-cols-12 gap-6 items-start">
-            <!-- Order List -->
+            <!-- Order List (Local Device History) -->
             <div class="min-[900px]:col-span-5 space-y-3">
               ${state.orders.map(order => {
                 const isSel = selected && selected.id === order.id;
@@ -2245,7 +2315,7 @@
                     <div class="flex items-center justify-between gap-2 mb-1">
                       <span class="font-mono text-[11px] text-gold">${escapeHtml(order.id)}</span>
                       <span class="text-[10px] px-2 py-0.5 rounded-full bg-gold/15 text-goldLight border border-gold/30">
-                        ${ORDER_STEPS[order.statusIndex]}
+                        Trimisă pe email
                       </span>
                     </div>
                     <h3 class="font-serif text-xl font-bold text-ivory">${escapeHtml(order.title)}</h3>
@@ -2255,67 +2325,74 @@
               }).join("")}
             </div>
 
-            <!-- Selected Order Timeline -->
-            <div class="min-[900px]:col-span-7">
+            <!-- Selected Order Summary + 5-Step Guide -->
+            <div class="min-[900px]:col-span-7 space-y-5">
               ${selected ? `
-                <div class="p-6 rounded-2xl bg-charcoal gold-border shadow-2xl">
-                  <div class="flex flex-wrap items-start justify-between gap-3 pb-4 mb-5 border-b border-gold/15">
+                <div class="p-6 rounded-2xl bg-charcoal gold-border-strong shadow-2xl space-y-5">
+                  <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-gold/15">
                     <div>
-                      <span class="font-mono text-xs text-gold">${escapeHtml(selected.id)}</span>
-                      <h2 class="font-serif text-2xl font-bold text-ivory mt-0.5">${escapeHtml(selected.title)}</h2>
-                      <p class="text-xs text-parchment mt-1">${escapeHtml(selected.genre)} • ${escapeHtml(selected.tone)} • ${selected.price} RON</p>
+                      <div class="flex items-center gap-2">
+                        <span class="font-mono text-xs text-gold">${escapeHtml(selected.id)}</span>
+                        <button onclick="copyTextToClipboard('${escapeHtml(selected.id)}', 'Codul comenzii a fost copiat')" class="text-[10px] px-2 py-0.5 rounded-full bg-obsidian gold-border text-parchment hover:text-goldLight transition">
+                          Copiază cod
+                        </button>
+                      </div>
+                      <h2 class="font-serif text-2xl font-bold text-ivory mt-1">${escapeHtml(selected.title)}</h2>
+                      <p class="text-xs text-parchment mt-1">${escapeHtml(selected.packageLabel)} (${selected.scope === 'comercial' ? 'Comercial' : 'Privat'}) • ${selected.price} RON</p>
                     </div>
-                    ${selected.statusIndex < ORDER_STEPS.length - 1 ? `
-                      <button onclick="advanceOrderStatus('${selected.id}')" class="text-[11px] px-3 py-1.5 rounded-full bg-obsidian gold-border text-parchment hover:text-goldLight transition">
-                        Simulează etapa următoare →
-                      </button>
+                    <span class="text-[11px] px-3 py-1 rounded-full bg-gold/15 text-goldLight border border-gold/35 font-medium">
+                      ✓ Brief trimis
+                    </span>
+                  </div>
+
+                  <!-- Order Specs Grid -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="p-3 rounded-xl bg-obsidian/80 gold-border">
+                      <span class="text-[10px] uppercase tracking-wider text-parchment block">Gen & Ton</span>
+                      <span class="text-ivory font-medium mt-0.5 block">${escapeHtml(selected.genre)} • ${escapeHtml(selected.tone)}</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-obsidian/80 gold-border">
+                      <span class="text-[10px] uppercase tracking-wider text-parchment block">Email de contact</span>
+                      <span class="text-ivory font-medium mt-0.5 block truncate">${escapeHtml(selected.clientEmail)}</span>
+                    </div>
+                    ${selected.keywords ? `
+                      <div class="p-3 rounded-xl bg-obsidian/80 gold-border">
+                        <span class="text-[10px] uppercase tracking-wider text-parchment block">Cuvinte-cheie</span>
+                        <span class="text-ivory mt-0.5 block">${escapeHtml(selected.keywords)}</span>
+                      </div>
+                    ` : ''}
+                    ${selected.cui ? `
+                      <div class="p-3 rounded-xl bg-obsidian/80 gold-border">
+                        <span class="text-[10px] uppercase tracking-wider text-parchment block">Facturare firmă (CUI)</span>
+                        <span class="text-ivory font-mono mt-0.5 block">${escapeHtml(selected.cui)}</span>
+                      </div>
                     ` : ''}
                   </div>
 
-                  <!-- 5-Step Vertical Timeline -->
-                  <div class="space-y-4 mb-6">
-                    ${ORDER_STEPS.map((step, idx) => {
-                      const done = idx < selected.statusIndex;
-                      const current = idx === selected.statusIndex;
-                      return `
-                        <div class="flex items-center gap-3.5">
-                          <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs shrink-0 ${
-                            done
-                              ? "bg-gold text-obsidian font-bold"
-                              : current
-                              ? "bg-crimson text-ivory border border-gold font-bold"
-                              : "bg-obsidian border border-gold/25 text-parchment/60"
-                          }">
-                            ${done ? "✓" : idx + 1}
-                          </div>
-                          <div>
-                            <p class="text-sm font-medium ${current ? 'text-goldLight font-semibold' : done ? 'text-ivory' : 'text-parchment/60'}">${step}</p>
-                          </div>
-                        </div>
-                      `;
-                    }).join("")}
+                  ${selected.details ? `
+                    <div class="p-3.5 rounded-xl bg-obsidian/80 gold-border text-xs">
+                      <span class="text-[10px] uppercase tracking-wider text-gold block mb-1">Brief trimis</span>
+                      <p class="text-ivory/90 leading-relaxed whitespace-pre-line">${escapeHtml(selected.details)}</p>
+                    </div>
+                  ` : ''}
+
+                  <!-- Next step notice & Actions -->
+                  <div class="p-4 rounded-xl bg-gold/10 gold-border text-xs text-ivory/90 leading-relaxed">
+                    Următorul pas: revenim direct pe <strong>${escapeHtml(selected.clientEmail)}</strong> cu confirmarea și propunerea de versuri spre aprobare.
                   </div>
 
-                  <!-- Draft Lyrics Approval Box when statusIndex === 2 -->
-                  ${selected.statusIndex === 2 ? `
-                    <div class="p-4 rounded-xl bg-obsidian gold-border-strong space-y-3 animate-fade-up">
-                      <p class="font-cinzel text-[10px] uppercase tracking-[0.2em] text-gold">Versuri propuse spre aprobare</p>
-                      <div class="font-serif italic text-base text-ivory/95 space-y-1 pl-3 border-l-2 border-gold/50">
-                        ${(selected.draftLyrics || []).map(l => `<p>${escapeHtml(l)}</p>`).join("")}
-                      </div>
-                      <button onclick="approveOrderLyrics('${selected.id}')" class="gold-btn w-full py-2.5 rounded-xl text-xs font-semibold">
-                        Aprobă versurile → Treci la producția audio
-                      </button>
-                    </div>
-                  ` : ''}
-
-                  ${selected.statusIndex === 4 ? `
-                    <div class="p-4 rounded-xl bg-gold/10 gold-border-strong text-xs text-ivory">
-                      Piesa a fost livrată! O poți descărca din emailul de confirmare sau asculta în arhiva ta privată.
-                    </div>
-                  ` : ''}
+                  <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <a href="mailto:${escapeHtml(contactEmail)}?subject=${mailSubject}" class="gold-btn px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-2">
+                      ✉ Scrie-ne despre această comandă
+                    </a>
+                    <button onclick="removeLocalOrder('${selected.id}')" class="text-[11px] text-parchment hover:text-crimsonBright transition px-2 py-1">
+                      Șterge din istoricul local
+                    </button>
+                  </div>
                 </div>
               ` : ''}
+
+              ${renderProcessGuideCard(true)}
             </div>
           </div>
         </div>
@@ -2327,21 +2404,11 @@
       renderCurrentView();
     }
 
-    function approveOrderLyrics(id) {
-      const order = state.orders.find(o => o.id === id);
-      if (!order) return;
-      order.statusIndex = 3;
+    function removeLocalOrder(id) {
+      state.orders = state.orders.filter(o => o.id !== id);
+      state.selectedOrderId = state.orders[0]?.id || null;
       saveOrders();
-      showToast("Versuri aprobate! Piesa a intrat în producție audio.");
-      renderCurrentView();
-    }
-
-    function advanceOrderStatus(id) {
-      const order = state.orders.find(o => o.id === id);
-      if (!order || order.statusIndex >= ORDER_STEPS.length - 1) return;
-      order.statusIndex += 1;
-      saveOrders();
-      showToast(`Status actualizat: ${ORDER_STEPS[order.statusIndex]}`);
+      showToast("Comanda a fost eliminată din istoricul local.");
       renderCurrentView();
     }
 
@@ -2456,7 +2523,7 @@
         try { localStorage.setItem(STORAGE_WAITLIST, JSON.stringify(list)); } catch {}
       }
 
-      let emailSent = false;
+      let sent = false;
       if (SITE_CONFIG.web3formsAccessKey) {
         try {
           const res = await fetch("https://api.web3forms.com/submit", {
@@ -2469,17 +2536,15 @@
             })
           });
           const data = await res.json();
-          if (res.ok && data.success) {
-            emailSent = true;
-          }
-        } catch {}
+          sent = !!(res.ok && data && data.success);
+        } catch {
+          sent = false;
+        }
       }
 
       input.value = "";
-      showToast(SITE_CONFIG.web3formsAccessKey
-        ? (emailSent
-            ? "Te-am trecut pe lista prioritară! Cererea a fost trimisă."
-            : "Înscrierea a fost salvată local (conexiune indisponibilă).")
+      showToast(SITE_CONFIG.web3formsAccessKey && !sent
+        ? "Înscrierea a fost salvată local (trimiterea pe email a eșuat)."
         : "Te-am trecut pe lista prioritară pentru Edițiile de colecție!");
     }
 
