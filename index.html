@@ -1,0 +1,2513 @@
+<!DOCTYPE html>
+<html lang="ro" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hereticus Rex — Satiră filosofică & adevăruri incomode pe ritm de dans</title>
+  <meta name="description" content="Hereticus Rex — Arhivă de eseuri audio, satiră filosofică, dark cabaret și atelier de piese personalizate pentru cadouri sau branduri." />
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090D',
+            charcoal: '#13131A',
+            elevated: '#1A1A24',
+            gold: '#D4AF37',
+            goldLight: '#F3D27A',
+            goldDark: '#9A7B1C',
+            crimson: '#8B1E24',
+            crimsonBright: '#B12931',
+            ivory: '#F4EFE6',
+            parchment: '#A8A095',
+          },
+          fontFamily: {
+            cinzel: ['"Cinzel"', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #09090D;
+    }
+
+    body {
+      background-color: #09090D;
+      color: #F4EFE6;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Atmospheric subtle radial lighting */
+    .ambient-bg {
+      background-image:
+        radial-gradient(ellipse 65% 45% at 50% -10%, rgba(212, 175, 55, 0.11), transparent 70%),
+        radial-gradient(ellipse 45% 35% at 90% 25%, rgba(139, 30, 36, 0.09), transparent 70%),
+        radial-gradient(ellipse 45% 35% at 10% 80%, rgba(212, 175, 55, 0.06), transparent 70%);
+    }
+
+    /* Hairline metallic gold borders */
+    .gold-border {
+      border: 1px solid rgba(212, 175, 55, 0.22);
+    }
+    .gold-border-strong {
+      border: 1px solid rgba(212, 175, 55, 0.48);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F3D27A 0%, #D4AF37 50%, #A98521 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #E5C158 0%, #D4AF37 55%, #B38E22 100%);
+      color: #09090D;
+      transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+    .gold-btn:hover {
+      filter: brightness(1.07);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.24);
+    }
+    .gold-btn:active {
+      transform: scale(0.985);
+    }
+
+    /* Theatrical cabaret ticket pricing card */
+    .ticket-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: all 0.22s ease;
+    }
+    .ticket-card::before,
+    .ticket-card::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background-color: #13131A;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+    .ticket-card::before {
+      left: -11px;
+    }
+    .ticket-card::after {
+      right: -11px;
+    }
+    .ticket-divider {
+      border-left: 1px dashed rgba(212, 175, 55, 0.35);
+    }
+
+    /* Custom gold range slider */
+    input[type="range"].gold-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.22);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].gold-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #F3D27A;
+      border: 2px solid #09090D;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.65);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].gold-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+    input[type="range"].gold-slider::-moz-range-thumb {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #F3D27A;
+      border: 2px solid #09090D;
+    }
+
+    /* Synchronized rolling lyrics viewport */
+    .lyrics-viewport {
+      height: 250px;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      position: relative;
+      padding: 86px 12px;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+    }
+    .lyrics-viewport::-webkit-scrollbar {
+      width: 4px;
+    }
+    .lyrics-viewport::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.28);
+      border-radius: 999px;
+    }
+
+    .lyric-line {
+      transition: color 0.28s ease, opacity 0.28s ease, transform 0.28s ease, text-shadow 0.28s ease;
+    }
+    .lyric-active {
+      color: #F3D27A;
+      font-weight: 600;
+      font-size: 0.98rem;
+      opacity: 1;
+      text-shadow: 0 0 18px rgba(212, 175, 55, 0.42);
+      transform: scale(1.015);
+    }
+    .lyric-past {
+      color: #A8A095;
+      opacity: 0.38;
+      font-size: 0.88rem;
+    }
+    .lyric-upcoming {
+      color: rgba(244, 239, 230, 0.78);
+      opacity: 0.85;
+      font-size: 0.9rem;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(0.85); opacity: 0.65; box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
+      50% { transform: scale(1.18); opacity: 1; box-shadow: 0 0 0 6px rgba(212, 175, 55, 0); }
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: #F3D27A;
+      display: inline-block;
+      animation: dotPulse 1.3s ease-in-out infinite;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.28s ease-out forwards;
+    }
+
+    /* Editorial drop cap for Manifest */
+    .drop-cap::first-letter {
+      float: left;
+      font-family: 'Cinzel', serif;
+      font-size: 3.4rem;
+      line-height: 0.85;
+      padding-right: 12px;
+      padding-top: 6px;
+      color: #D4AF37;
+      font-weight: 600;
+    }
+
+    /* Hide scrollbar utility */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Responsive desktop breakpoint at 900px */
+    .desktop-only { display: none; }
+    .mobile-only { display: flex; }
+    @media (min-width: 900px) {
+      .desktop-only { display: flex; }
+      .mobile-only { display: none !important; }
+    }
+  </style>
+</head>
+<body class="ambient-bg selection:bg-gold/30 selection:text-ivory">
+
+  <!-- Hidden real audio element + local file tester -->
+  <audio id="real-audio" preload="metadata"></audio>
+  <input id="local-audio-input" type="file" accept="audio/*,video/mp4" class="hidden" />
+
+  <!-- =====================================================================
+       DESKTOP STICKY TOP NAVBAR (>= 900px)
+       ===================================================================== -->
+  <header class="desktop-only sticky top-0 z-40 w-full backdrop-blur-xl bg-obsidian/80 border-b border-gold/20">
+    <div class="max-w-7xl mx-auto w-full px-6 h-16 flex items-center justify-between gap-6">
+      <!-- Left Wordmark -->
+      <a href="#arhiva" onclick="navigate('arhiva'); return false;" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-lg bg-charcoal gold-border flex items-center justify-center group-hover:border-gold/60 transition">
+          <svg class="w-5 h-5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M3 18h18M4 15l2-9 6 4 6-4 2 9H4z" stroke-linejoin="round"/>
+            <circle cx="12" cy="5" r="1.2" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-cinzel text-base tracking-[0.22em] font-semibold gold-gradient-text block leading-none">HERETICUS REX</span>
+          <span class="text-[10px] tracking-[0.14em] uppercase text-parchment/80 block mt-0.5">Arhivă & Atelier</span>
+        </div>
+      </a>
+
+      <!-- Center 4 Nav Tabs -->
+      <nav id="desktop-nav" class="flex items-center gap-1.5 bg-charcoal/80 p-1 rounded-full gold-border">
+        <!-- Rendered by JS -->
+      </nav>
+
+      <!-- Right CTA -->
+      <button onclick="navigate('atelier')" class="gold-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wide flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+        </svg>
+        Comandă o piesă
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MOBILE TOP BRAND HEADER (< 900px)
+       ===================================================================== -->
+  <header class="mobile-only sticky top-0 z-30 w-full backdrop-blur-xl bg-obsidian/85 border-b border-gold/15 px-4 h-14 items-center justify-between">
+    <a href="#arhiva" onclick="navigate('arhiva'); return false;" class="flex items-center gap-2.5">
+      <div class="w-7 h-7 rounded-md bg-charcoal gold-border flex items-center justify-center">
+        <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M3 18h18M4 15l2-9 6 4 6-4 2 9H4z" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="font-cinzel text-sm tracking-[0.2em] font-semibold gold-gradient-text">HERETICUS REX</span>
+    </a>
+    <button onclick="navigate('atelier')" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-gold/15 text-goldLight border border-gold/40">
+      + Comandă
+    </button>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT CONTAINER
+       ===================================================================== -->
+  <main id="app-main" class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-36 min-[900px]:pb-28">
+    <!-- Dynamic Views Rendered Here -->
+  </main>
+
+  <!-- =====================================================================
+       MOBILE FULL-SCREEN PLAYER DRAWER (< 900px)
+       ===================================================================== -->
+  <div id="mobile-player-drawer" class="hidden fixed inset-0 z-50 bg-obsidian/98 backdrop-blur-xl flex flex-col overflow-hidden">
+    <!-- Rendered dynamically on mobile when tapping a track -->
+  </div>
+
+  <!-- =====================================================================
+       MULTI-LYRIC QUOTE CARD MODAL (2–4 VERSURI + PNG 1080×1350)
+       ===================================================================== -->
+  <div id="quote-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <!-- Rendered dynamically -->
+  </div>
+
+  <!-- =====================================================================
+       PERSISTENT BOTTOM MINI-PLAYER BAR
+       ===================================================================== -->
+  <div id="mini-player" class="hidden fixed z-40 left-0 right-0 bottom-16 min-[900px]:bottom-4 px-3 min-[900px]:px-6 pointer-events-none">
+    <div class="max-w-3xl mx-auto pointer-events-auto rounded-2xl bg-elevated/95 backdrop-blur-xl gold-border-strong shadow-2xl shadow-black/70 overflow-hidden">
+      <div class="h-0.5 bg-gold/15 w-full">
+        <div id="mini-progress" class="h-full bg-gold transition-all duration-150" style="width: 0%"></div>
+      </div>
+      <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+        <button onclick="openCurrentTrackPlayer()" class="flex items-center gap-3 min-w-0 text-left flex-1">
+          <div id="mini-artwork" class="w-10 h-10 rounded-lg overflow-hidden gold-border shrink-0"></div>
+          <div class="min-w-0">
+            <p id="mini-title" class="text-sm font-semibold text-ivory truncate font-serif"></p>
+            <p id="mini-subtitle" class="text-[11px] text-parchment truncate"></p>
+          </div>
+        </button>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="prevTrack()" class="p-1.5 text-parchment hover:text-gold transition" aria-label="Piesa anterioară">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+          </button>
+          <button id="mini-play-btn" onclick="togglePlayPause()" class="w-9 h-9 rounded-full gold-btn flex items-center justify-center" aria-label="Redă / Pauză">
+            <!-- Icon injected by JS -->
+          </button>
+          <button onclick="nextTrack()" class="p-1.5 text-parchment hover:text-gold transition" aria-label="Piesa următoare">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MOBILE FIXED BOTTOM 4-TAB BAR (< 900px)
+       ===================================================================== -->
+  <nav id="mobile-bottom-nav" class="mobile-only fixed bottom-0 left-0 right-0 z-40 h-16 bg-obsidian/95 backdrop-blur-xl border-t border-gold/20 px-2 items-center justify-around">
+    <!-- Rendered by JS -->
+  </nav>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION
+       ===================================================================== -->
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-elevated gold-border-strong text-ivory text-xs font-medium shadow-2xl flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-gold"></span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    /* =========================================================================
+       SITE_CONFIG — CONFIGURARE RAPIDĂ PENTRU DEPLOY (GITHUB + VERCEL)
+       -------------------------------------------------------------------------
+       1. web3formsAccessKey: Obține gratuit o cheie de pe https://web3forms.com
+          și lipește-o mai jos ca să primești comenzile și înscrierile direct pe email.
+          Dacă rămâne goală (""), site-ul funcționează automat în mod demo (localStorage).
+       2. socialLinks: Completează cu linkurile tale reale.
+       3. tracks: Adaugă URL-urile .mp3 reale (ex. din Supabase Storage / Cloudflare R2)
+          în câmpul `audioUrl` al fiecărei piese.
+       ========================================================================= */
+    const SITE_CONFIG = {
+      web3formsAccessKey: "9ae38d0d-2757-4979-a9fb-a87ed0bc5b98",
+      socialLinks: {
+        tiktok: "https://www.tiktok.com/@hereticusrex",
+        youtube: "https://www.youtube.com/@hereticusrex",
+        instagram: "https://www.instagram.com/hereticusrex",
+        email: "contact@hereticusrex.ro"
+      },
+      tracks: [
+        {
+          id: "rex",
+          title: "Rex",
+          category: "Filosofie",
+          genre: "Funk-Pop",
+          durationSec: 108,
+          audioUrl: "",
+          coverType: "crown",
+          keyNote: "„Nimic material” ascunde paradoxul cabalistic Yesh me-Ayin (Ain — Nimicul ca substanță a creației), îmbinat cu raționalismul lui Spinoza (Deus sive Natura).",
+          lyrics: [
+            { time: 0, text: "Dumnezeu este ateu, că nu are creator," },
+            { time: 11, text: "Nu stă pe-un tron de aur să aștepte-un cor." },
+            { time: 22, text: "A zidit întregul cosmos dintr-un vid potențial," },
+            { time: 34, text: "Doar prin legi și energie — și nimic material." },
+            { time: 46, text: "A gravat în codul vieții evoluția erorii," },
+            { time: 58, text: "Voi nașteți din orgoliu conflicte iluzorii." },
+            { time: 70, text: "Datoria ta e una: să te cauți, să te știi," },
+            { time: 82, text: "Nu să-ți cumperi mântuirea prin pomeni și liturghii." },
+            { time: 94, text: "Să descoperi că tot răul e-năuntru, nu-n afară," },
+            { time: 102, text: "Și să îl transmuți în bine, fără mască și povară!" }
+          ]
+        },
+        {
+          id: "tango",
+          title: "Tango",
+          category: "Satiră",
+          genre: "Electro-Tango",
+          durationSec: 88,
+          audioUrl: "",
+          coverType: "clock",
+          keyNote: "Dansul puterii ca tango calculat: măștile sociale și pașii repetați în cerc ascund haosul personal și lipsa de disciplină interioară.",
+          lyrics: [
+            { time: 0, text: "Un pas în față, doi pe loc — așa se joacă rolul," },
+            { time: 10, text: "Când toți poartă măști de gală ca să-și ascundă golul." },
+            { time: 20, text: "În dansul ăsta calculat, puterea dă comanda," },
+            { time: 30, text: "Iar publicul aplaudă zâmbind propaganda." },
+            { time: 40, text: "Toți jură că-s autentici, dar merg pe-același fir," },
+            { time: 50, text: "Cu pași măsurați la milimetru și zâmbet de vitrină." },
+            { time: 60, text: "Se plâng că n-au o clipă, dar trăiesc în entropie," },
+            { time: 70, text: "Confundă zgomotul de fond cu-o mare simfonie." },
+            { time: 79, text: "Sala veche se destramă, cad cioburi aurii pe jos," },
+            { time: 84, text: "Noi dansăm imperturbabil un tango delicios." }
+          ]
+        },
+        {
+          id: "haleluia",
+          title: "Haleluia",
+          category: "Satiră",
+          genre: "Funk-Pop",
+          durationSec: 119,
+          audioUrl: "",
+          coverType: "eye",
+          keyNote: "„Anul douăzeci și șase” suprapune trei planuri: 2026 (prezentul smart home), anul 26 d.Hr. (originea Bobotezei) și gematria 26 = YHVH.",
+          lyrics: [
+            { time: 0, text: "Opresc filmul de pe Netflix, închid Zoom, îl pun pe mut," },
+            { time: 12, text: "Bate-n ușă cu putere un asalt necerut." },
+            { time: 24, text: "Anul douăzeci și șase — ce progres, rafinament!" },
+            { time: 36, text: "Biserica dă năvală, cu pretext și argument." },
+            { time: 48, text: "Dacă nu te duci la munte, vine muntele la tine," },
+            { time: 60, text: "Cu trei preoți la pachet — un asalt spre propriul bine!" },
+            { time: 72, text: "Senzorul de fum din hol dă alertă la tămâie," },
+            { time: 84, text: "Și Google mă-ntreabă din tavan: «Ăștia cât o să rămâie?»" },
+            { time: 96, text: "Robotul-aspirator șterge agheasma de pe parchet," },
+            { time: 108, text: "«Betleem, ți-am pus pe Waze! Mergi cu Domnul!» — Haleluia!" }
+          ]
+        },
+        {
+          id: "craciun-troian",
+          title: "Crăciun Troian",
+          category: "Sezon",
+          genre: "Pop-Funk Festiv",
+          durationSec: 138,
+          audioUrl: "",
+          coverType: "trojan",
+          keyNote: "Urare-oglindă bazată pe reciprocitatea absolută: binecuvântare impecabilă pentru omul sincer, sentință tăioasă pentru ipocrit.",
+          lyrics: [
+            { time: 0, text: "Vă urez de sărbătoare un Crăciun senin și bun," },
+            { time: 14, text: "Să vă stea oglinda-n față fără măști, măcar acum!" },
+            { time: 28, text: "Să vi se ierte totul chiar în felul cum iertați," },
+            { time: 42, text: "Și să vi se-ntoarcă-n brațe tot ce-ați dăruit pe-ascuns." },
+            { time: 56, text: "S-aveți parte de-oameni drepți, sinceri, limpezi, asumați —" },
+            { time: 70, text: "Chiar dacă-n lumina lor vă simțiți cam dezbrăcați!" },
+            { time: 84, text: "Să aveți mereu prieteni toți la fel de buni ca voi," },
+            { time: 98, text: "Cât să-i suportați pe alții cum vă suportă și ei!" },
+            { time: 112, text: "Să vă ningă cu zăpadă, valuri albe, un noian —" },
+            { time: 125, text: "Eu vă las în dar la poartă: să aveți Crăciun troian!" }
+          ]
+        },
+        {
+          id: "toxic",
+          title: "Toxic",
+          category: "Filosofie",
+          genre: "Reggae-Pop",
+          durationSec: 117,
+          audioUrl: "",
+          coverType: "lamp",
+          keyNote: "Trimiteri directe la Socrate, Diogene, Epictet, Confucius, Lao Tzu și Matei 23 — demontarea versiunii „pasteurizate” a înțelepciunii.",
+          lyrics: [
+            { time: 0, text: "Voi credeți că înțelepții din vechime-au fost blajini," },
+            { time: 12, text: "Niște zâne de la Disney, blânzi, senini și fără spini." },
+            { time: 24, text: "Nici Socrate n-a fost miere, a mușcat ca un tăun," },
+            { time: 36, text: "I-au turnat cucuta-n cupă, acuzat că e nebun!" },
+            { time: 48, text: "«Oameni mulți, dar om — niciunul!» Diogene zice sec," },
+            { time: 60, text: "Epictet nu vă alintă: «Șterge-ți nasul, lasă drama!»" },
+            { time: 72, text: "Nici la templu nu-i tandrețe, ci verdictul tunător:" },
+            { time: 84, text: "«Voi, morminte văruite!» nu prea sună-a vibe ușor!" },
+            { time: 96, text: "Pe-nțelept nu-l recunoașteți când în cale v-a ieșit —" },
+            { time: 106, text: "Azi l-ați declara prea toxic, l-ați crucifica din nou!" }
+          ]
+        },
+        {
+          id: "horoscop-2027",
+          title: "Horoscop 2027",
+          category: "Sezon",
+          genre: "Reggae-Pop",
+          durationSec: 149,
+          audioUrl: "",
+          coverType: "astrolabe",
+          keyNote: "Strofa 1 codifică cele 4 elemente (Newton/Pământ, Arhimede/Apă, Einstein/Aer, Tesla/Foc), Strofa 2 = Eterul (genetică, minte), plus a 13-a constelație (Ophiuchus/Asclepius).",
+          lyrics: [
+            { time: 0, text: "Horoscop de mare clasă pentru douăzeci și șapte:" },
+            { time: 14, text: "Veți avea lumină ziua, iară noaptea va fi noapte!" },
+            { time: 28, text: "Banii vin — dacă muncești, pleacă — dacă-i cheltuiești," },
+            { time: 42, text: "Newton prezice pe hartă o «atracție» concretă." },
+            { time: 58, text: "Arhimede vede-n apă pronosticul garantat," },
+            { time: 74, text: "Einstein întinde timpul: la serviciu-i cât un veac!" },
+            { time: 90, text: "Tesla simte-o energie cu-o frecvență foarte tare:" },
+            { time: 104, text: "Dacă bagi un cui în priză, ai instant iluminare!" },
+            { time: 118, text: "Pavlov are-o viziune din reflexe — «Reduceri mari!»" },
+            { time: 134, text: "Ptolemeu râde-n barbă: «Cerul s-a mutat — zodiacu-i un clișeu!»" }
+          ]
+        },
+        {
+          id: "spinosaur",
+          title: "Spinosaur",
+          category: "Filosofie",
+          genre: "Dark Cabaret",
+          durationSec: 105,
+          audioUrl: "",
+          coverType: "lens",
+          keyNote: "Joc de cuvinte pe Baruch Spinoza — gânditorul solitar care șlefuia lentile — și fosila de rațiune într-o lume a dogmelor confortabile.",
+          lyrics: [
+            { time: 0, text: "Fosilă de rațiune, cu coloană și tipar," },
+            { time: 13, text: "Specie pe cale de dispariție-n decorul popular." },
+            { time: 26, text: "Șlefuiesc lentile reci ca să văd prin orice mit," },
+            { time: 39, text: "Deus sive Natura — tot ce-i viu e-nlănțuit." },
+            { time: 52, text: "Nu mă-nchin la mulțime, nu-mi vând mintea pe-un blazon," },
+            { time: 65, text: "Adevărul nu stă-n turmă și nici pe vreun tron." },
+            { time: 78, text: "Când sistemul cere plecăciuni și coruri de decor," },
+            { time: 91, text: "Rămân în propria geometrie, lucid și singur călător." }
+          ]
+        },
+        {
+          id: "112",
+          title: "112",
+          category: "Filosofie",
+          genre: "Ermetic",
+          durationSec: 112,
+          audioUrl: "",
+          coverType: "void",
+          keyNote: "Auto-radiografie lucidă și semnal de alarmă interior: gematria 112 = YHVH (26) + Elohim (86), între vidul potențial (Ain) și geometria conștiinței.",
+          lyrics: [
+            { time: 0, text: "Semnal de alarmă-n tăcerea unde Nimicul are nume," },
+            { time: 14, text: "Auto-radiografie rece, fără filtre pentru lume." },
+            { time: 28, text: "Îmi măsor pulsul în linii și geometrie interioară," },
+            { time: 42, text: "Unde fiecare gând își lasă urma clară." },
+            { time: 56, text: "Douăzeci și șase plus optzeci și șase —" },
+            { time: 70, text: "Mila și Judecata în aceeași ecuație: 112." },
+            { time: 84, text: "Între vidul potențial și lumina ce se-aprinde," },
+            { time: 98, text: "Codul lumii stă deschis pentru cine știe-a-l prinde." }
+          ]
+        }
+      ],
+      commercialSamples: [
+        {
+          id: "sample-cafea",
+          title: "Reclamă satirică — Cafenea de specialitate",
+          category: "Mostră",
+          genre: "Funk-Pop",
+          durationSec: 58,
+          audioUrl: "",
+          coverType: "coffee",
+          keyNote: "Mostră comercială B2B — ritm funk luminos, satiră de birou care vinde produsul fără clișee publicitare.",
+          lyrics: [
+            { time: 0, text: "Haleluia, s-a făcut espresso," },
+            { time: 7, text: "Lunea are, în sfârșit, un sens!" },
+            { time: 14, text: "Fără sirop de caramel și fraze de congres," },
+            { time: 22, text: "Doar boabe prăjite-n tihnă, cu gustul cel mai dens." },
+            { time: 29, text: "Dacă șeful cere «sinergie» la nouă fix în call," },
+            { time: 37, text: "O dublă de Etiopia îți pune nervii-n bol!" },
+            { time: 44, text: "Nu vindem zâmbete de plastic, ci luciditate-n ceașcă," },
+            { time: 51, text: "Să treci de ședința de luni fără să-ți vină să pleci acasă." }
+          ]
+        },
+        {
+          id: "sample-roast",
+          title: "Roast aniversar — 35 ani",
+          category: "Mostră",
+          genre: "Electro-Swing",
+          durationSec: 75,
+          audioUrl: "",
+          coverType: "cake",
+          keyNote: "Mostră cadou personalizat — ironie fină, caldă, ideală pentru petreceri aniversare.",
+          lyrics: [
+            { time: 0, text: "Treizeci și cinci de ani pe hartă, și-ncă spui «de luni mă-apuc»," },
+            { time: 9, text: "Ai abonament la sală — dar te duci doar pe Facebook!" },
+            { time: 19, text: "Știi să dai sfaturi la toată lumea, ești filosof de canapea," },
+            { time: 28, text: "Dar când sună ceasul dimineața, negociezi cu perna ta." },
+            { time: 38, text: "La mulți ani, bătrâne rebel — rămâi exact așa, intact," },
+            { time: 47, text: "Că fără glumele tale seci, grupul nostru ar fi-n sevraj!" },
+            { time: 56, text: "Ridicăm paharul sus pentru încă un an de ironii," },
+            { time: 65, text: "Și promitem să nu-ți numărăm firele albe de pe tâmple, zi de zi!" }
+          ]
+        }
+      ]
+    };
+
+    /* =========================================================================
+       APPLICATION STATE & PERSISTENCE
+       ========================================================================= */
+    const STORAGE_FAVS = "hrx_favorites_v2";
+    const STORAGE_ORDERS = "hrx_orders_v2";
+    const STORAGE_WAITLIST = "hrx_waitlist_v2";
+
+    const DEFAULT_ORDERS = [
+      {
+        id: "HRX-2026-014",
+        title: "Imn Coffee Shop — Stil Haleluia",
+        scope: "comercial",
+        packageLabel: "Piesă completă 2 min",
+        price: 750,
+        genre: "Funk luminos",
+        tone: "Ironie fină",
+        recipient: "Boaba Lucidă Coffee",
+        clientName: "Andrei M.",
+        clientEmail: "andrei@boabalucida.ro",
+        cui: "RO41290831",
+        statusIndex: 2, // 0: Brief primit, 1: Versuri în lucru, 2: Aprobare versuri, 3: Producție audio, 4: Livrată
+        createdAt: "28 dec. 2026",
+        draftLyrics: [
+          "Haleluia, s-a făcut espresso,",
+          "Lunea are, în sfârșit, un sens!",
+          "Fără sirop de caramel și fraze de congres,",
+          "Doar boabe prăjite-n tihnă, cu gustul cel mai dens."
+        ]
+      }
+    ];
+
+    const ORDER_STEPS = [
+      "Brief primit",
+      "Versuri în lucru",
+      "Aprobare versuri",
+      "Producție audio",
+      "Livrată"
+    ];
+
+    const PACKAGES = [
+      {
+        id: "pastila",
+        name: "Pastilă 60s",
+        desc: "Ideală pentru Reels, TikTok sau o urare scurtă cu punchline.",
+        pricePrivate: 250,
+        priceCommercial: 450
+      },
+      {
+        id: "completa",
+        name: "Piesă completă 2 min",
+        desc: "Structură completă (strofe + refren + final teatral) și versuri aprobate.",
+        pricePrivate: 450,
+        priceCommercial: 750
+      },
+      {
+        id: "complet-vizual",
+        name: "Pachet Complet + Vizual & Drepturi",
+        desc: "Piesă 2 min, vizual animat vertical/landscape, fișier WAV și licență extinsă.",
+        pricePrivate: 950,
+        priceCommercial: 1450
+      }
+    ];
+
+    const GENRES = [
+      { id: "Funk luminos", desc: "Groove cald, bas elastic, contrast ironic" },
+      { id: "Electro-Tango", desc: "Dramatic, teatral, pași calculați" },
+      { id: "Reggae-Pop", desc: "Relaxat, tăios, refren lipicios" },
+      { id: "Dark Cabaret", desc: "Pian noir, satiră elegantă, atmosferă de scenă" },
+      { id: "Electro-Swing", desc: "Energic, retro-modern, ideal pentru petreceri" },
+      { id: "Fanfară balcanică", desc: "Alămuri explozive, comedie pură" }
+    ];
+
+    const TONES = [
+      { id: "Ironie fină", desc: "Elegant, cu dublu sens, ca în «Crăciun Troian»" },
+      { id: "Comedie absurdă", desc: "Situații de zi cu zi duse la extrem, ca în «Haleluia»" },
+      { id: "Acid & tăios", desc: "Direct, fără anestezie, ca în «Toxic»" },
+      { id: "Manifest serios", desc: "Dens, filosofic, memorabil, ca în «Rex»" }
+    ];
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    const state = {
+      view: "arhiva",
+      category: "Toate",
+      searchQuery: "",
+      favorites: new Set(loadJSON(STORAGE_FAVS, ["rex", "haleluia"])),
+      orders: loadJSON(STORAGE_ORDERS, DEFAULT_ORDERS),
+      selectedOrderId: null,
+
+      // Player state
+      currentTrackId: SITE_CONFIG.tracks[0].id,
+      isPlaying: false,
+      currentTime: 0,
+      volume: 0.85,
+      mobileDrawerOpen: false,
+      showKeyNote: false,
+      activeLyricIndex: 0,
+      manualScrollPaused: false,
+      manualScrollTimeoutId: null,
+      isProgrammaticScroll: false,
+      localAudioMap: {},
+      realDurationMap: {},
+      timerId: null,
+
+      // Quote Card Modal state
+      quoteModalOpen: false,
+      selectedLyricIndices: [0, 1],
+      quoteTheme: "obsidian", // 'obsidian' | 'crimson'
+
+      // Atelier Wizard state
+      wizardStep: 1,
+      wizard: {
+        scope: "privat", // 'privat' | 'comercial'
+        packageId: "completa",
+        genre: "Funk luminos",
+        tone: "Ironie fină",
+        recipient: "",
+        details: "",
+        keywords: "",
+        avoid: "",
+        clientName: "",
+        clientEmail: "",
+        needsInvoice: false,
+        cui: ""
+      },
+      isSubmittingOrder: false
+    };
+    state.selectedOrderId = state.orders[0]?.id || null;
+
+    /* =========================================================================
+       HELPERS
+       ========================================================================= */
+    function getAllPlayableTracks() {
+      return [...SITE_CONFIG.tracks, ...SITE_CONFIG.commercialSamples];
+    }
+
+    function getTrackById(id) {
+      return getAllPlayableTracks().find(t => t.id === id) || SITE_CONFIG.tracks[0];
+    }
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? "0" : ""}${r}`;
+    }
+
+    function isDesktop() {
+      return window.innerWidth >= 900;
+    }
+
+    function saveFavorites() {
+      try {
+        localStorage.setItem(STORAGE_FAVS, JSON.stringify([...state.favorites]));
+      } catch {}
+    }
+
+    function saveOrders() {
+      try {
+        localStorage.setItem(STORAGE_ORDERS, JSON.stringify(state.orders));
+      } catch {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      const txt = document.getElementById("toast-msg");
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function copyTextToClipboard(text, successMsg = "Copiat în clipboard") {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      } catch {
+        showToast("Nu s-a putut copia automat.");
+      }
+    }
+
+    /* =========================================================================
+       BESPOKE DARK-GOLD GEOMETRIC SVG EMBLEMS
+       ========================================================================= */
+    function renderCoverSVG(type, large = false) {
+      const stroke = "#D4AF37";
+      const soft = "rgba(212, 175, 55, 0.25)";
+      const icons = {
+        crown: `
+          <circle cx="50" cy="50" r="40" fill="none" stroke="${soft}" stroke-width="1" stroke-dasharray="3 3"/>
+          <path d="M24 66h52M27 60l5-26 18 13 18-13 5 26H27z" fill="rgba(212,175,55,0.12)" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="50" cy="27" r="3" fill="${stroke}"/>
+          <circle cx="32" cy="30" r="2.2" fill="${stroke}"/>
+          <circle cx="68" cy="30" r="2.2" fill="${stroke}"/>
+        `,
+        clock: `
+          <circle cx="50" cy="50" r="34" fill="rgba(212,175,55,0.06)" stroke="${stroke}" stroke-width="1.8"/>
+          <circle cx="50" cy="50" r="26" fill="none" stroke="${soft}" stroke-width="1" stroke-dasharray="2 4"/>
+          <path d="M50 50V30M50 50l14 9" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="50" cy="50" r="3" fill="${stroke}"/>
+        `,
+        eye: `
+          <polygon points="50,18 82,74 18,74" fill="rgba(212,175,55,0.08)" stroke="${stroke}" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M32 56c6-9 30-9 36 0-6 9-30 9-36 0z" fill="none" stroke="${stroke}" stroke-width="1.6"/>
+          <circle cx="50" cy="56" r="4.5" fill="${stroke}"/>
+        `,
+        trojan: `
+          <rect x="24" y="24" width="52" height="52" rx="6" fill="none" stroke="${soft}" stroke-width="1.2" transform="rotate(45 50 50)"/>
+          <path d="M34 68V44l10-14 14 4-4 10 10 4v20H34z" fill="rgba(212,175,55,0.12)" stroke="${stroke}" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="40" cy="72" r="4" fill="none" stroke="${stroke}" stroke-width="1.6"/>
+          <circle cx="58" cy="72" r="4" fill="none" stroke="${stroke}" stroke-width="1.6"/>
+        `,
+        lamp: `
+          <circle cx="50" cy="50" r="36" fill="none" stroke="${soft}" stroke-width="1.2" stroke-dasharray="5 3"/>
+          <path d="M30 60c0 8 8 12 20 12s20-4 20-12l8-6H26l4 6z" fill="rgba(212,175,55,0.12)" stroke="${stroke}" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M68 48c0-7 6-13 6-13s6 6 6 13a6 6 0 01-12 0z" fill="${stroke}"/>
+        `,
+        astrolabe: `
+          <circle cx="50" cy="50" r="36" fill="none" stroke="${stroke}" stroke-width="1.5"/>
+          <circle cx="50" cy="50" r="24" fill="none" stroke="${soft}" stroke-width="1.2"/>
+          <ellipse cx="50" cy="50" rx="36" ry="14" fill="none" stroke="${stroke}" stroke-width="1.2" transform="rotate(-25 50 50)"/>
+          <circle cx="50" cy="50" r="5" fill="${stroke}"/>
+          <circle cx="80" cy="24" r="2.8" fill="#F3D27A"/>
+        `,
+        lens: `
+          <circle cx="50" cy="50" r="32" fill="rgba(212,175,55,0.08)" stroke="${stroke}" stroke-width="1.8"/>
+          <path d="M18 50h64M50 18v64" stroke="${soft}" stroke-width="1"/>
+          <ellipse cx="50" cy="50" rx="14" ry="30" fill="none" stroke="${stroke}" stroke-width="1.5"/>
+          <circle cx="50" cy="50" r="4" fill="${stroke}"/>
+        `,
+        void: `
+          <circle cx="50" cy="50" r="34" fill="none" stroke="${stroke}" stroke-width="1.4"/>
+          <circle cx="50" cy="50" r="22" fill="none" stroke="${soft}" stroke-width="1.2"/>
+          <circle cx="50" cy="50" r="10" fill="rgba(212,175,55,0.16)" stroke="${stroke}" stroke-width="1.5"/>
+          <text x="50" y="54" text-anchor="middle" fill="${stroke}" font-family="Cinzel, serif" font-size="11" font-weight="600">112</text>
+        `,
+        coffee: `
+          <path d="M30 42h32v18a14 14 0 01-14 14h-4a14 14 0 01-14-14V42z" fill="rgba(212,175,55,0.12)" stroke="${stroke}" stroke-width="1.8"/>
+          <path d="M62 46h6a6 6 0 010 12h-6" fill="none" stroke="${stroke}" stroke-width="1.8"/>
+          <path d="M39 34c0-4 3-5 3-9M49 34c0-4 3-5 3-9" stroke="${stroke}" stroke-width="1.6" stroke-linecap="round"/>
+        `,
+        cake: `
+          <rect x="26" y="48" width="48" height="24" rx="4" fill="rgba(212,175,55,0.12)" stroke="${stroke}" stroke-width="1.8"/>
+          <path d="M26 58c6 4 12-4 18 0s12-4 18 0 8-2 12 0" fill="none" stroke="${stroke}" stroke-width="1.5"/>
+          <path d="M40 48V34M50 48V30M60 48V34" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="50" cy="25" r="2.5" fill="#F3D27A"/>
+        `
+      };
+      return `
+        <svg viewBox="0 0 100 100" class="w-full h-full bg-obsidian" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="g-${type}-${large ? 'l' : 's'}" cx="50%" cy="40%" r="65%">
+              <stop offset="0%" stop-color="rgba(212,175,55,0.20)"/>
+              <stop offset="100%" stop-color="rgba(9,9,13,1)"/>
+            </radialGradient>
+          </defs>
+          <rect width="100" height="100" fill="url(#g-${type}-${large ? 'l' : 's'})"/>
+          ${icons[type] || icons.crown}
+        </svg>
+      `;
+    }
+
+    /* =========================================================================
+       AUDIO & SYNCHRONIZED LYRICS ENGINE (+ MEDIA SESSION API)
+       ========================================================================= */
+    const realAudio = document.getElementById("real-audio");
+    const localAudioInput = document.getElementById("local-audio-input");
+    realAudio.volume = state.volume;
+
+    function getTrackAudioSource(track) {
+      return state.localAudioMap[track.id] || track.audioUrl || "";
+    }
+
+    function getTrackDuration(track) {
+      return state.realDurationMap[track.id] || track.durationSec;
+    }
+
+    function getScaledLyricTime(track, idx) {
+      const item = track.lyrics[idx];
+      if (!item) return 0;
+      const realDur = state.realDurationMap[track.id];
+      if (realDur && track.durationSec > 0) {
+        return (item.time / track.durationSec) * realDur;
+      }
+      return item.time;
+    }
+
+    function computeActiveLyricIndex(track, time) {
+      if (!track?.lyrics?.length) return 0;
+      let active = 0;
+      for (let i = 0; i < track.lyrics.length; i++) {
+        if (time >= getScaledLyricTime(track, i) - 0.08) {
+          active = i;
+        } else {
+          break;
+        }
+      }
+      return active;
+    }
+
+    function updateMediaSession(track) {
+      if (!("mediaSession" in navigator) || !track) return;
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: track.title,
+          artist: "Hereticus Rex",
+          album: `${track.category} • ${track.genre}`
+        });
+        navigator.mediaSession.setActionHandler("play", () => { if (!state.isPlaying) togglePlayPause(); });
+        navigator.mediaSession.setActionHandler("pause", () => { if (state.isPlaying) togglePlayPause(); });
+        navigator.mediaSession.setActionHandler("previoustrack", () => prevTrack());
+        navigator.mediaSession.setActionHandler("nexttrack", () => nextTrack());
+      } catch {}
+    }
+
+    realAudio.addEventListener("loadedmetadata", () => {
+      if (state.currentTrackId && realAudio.duration && isFinite(realAudio.duration)) {
+        state.realDurationMap[state.currentTrackId] = realAudio.duration;
+        updatePlayerProgressUI(true);
+      }
+    });
+
+    realAudio.addEventListener("timeupdate", () => {
+      const track = getTrackById(state.currentTrackId);
+      if (track && getTrackAudioSource(track)) {
+        state.currentTime = realAudio.currentTime;
+        updatePlayerProgressUI(false);
+      }
+    });
+
+    realAudio.addEventListener("ended", () => nextTrack());
+
+    localAudioInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file || !state.currentTrackId) return;
+      const url = URL.createObjectURL(file);
+      state.localAudioMap[state.currentTrackId] = url;
+      delete state.realDurationMap[state.currentTrackId];
+      realAudio.src = url;
+      realAudio.currentTime = 0;
+      state.currentTime = 0;
+      state.activeLyricIndex = 0;
+      state.manualScrollPaused = false;
+      state.isPlaying = true;
+      clearInterval(state.timerId);
+      realAudio.play().catch(() => {});
+      updateMediaSession(getTrackById(state.currentTrackId));
+      showToast(`Audio încărcat: ${file.name}`);
+      renderActivePlayer();
+      updateMiniPlayer();
+      localAudioInput.value = "";
+    });
+
+    function startSimulatedTimer() {
+      clearInterval(state.timerId);
+      state.timerId = setInterval(() => {
+        if (!state.isPlaying || !state.currentTrackId) return;
+        const track = getTrackById(state.currentTrackId);
+        if (getTrackAudioSource(track)) return;
+        state.currentTime += 0.1;
+        if (state.currentTime >= track.durationSec) {
+          nextTrack();
+          return;
+        }
+        updatePlayerProgressUI(false);
+      }, 100);
+    }
+
+    function selectTrack(trackId, autoPlay = true, openMobileDrawer = true) {
+      const isSame = state.currentTrackId === trackId;
+      state.currentTrackId = trackId;
+      const track = getTrackById(trackId);
+
+      if (!isSame) {
+        state.currentTime = 0;
+        state.activeLyricIndex = 0;
+        state.manualScrollPaused = false;
+        state.showKeyNote = false;
+        state.selectedLyricIndices = [0, Math.min(1, track.lyrics.length - 1)];
+        realAudio.pause();
+        const src = getTrackAudioSource(track);
+        if (src) {
+          realAudio.src = src;
+          realAudio.currentTime = 0;
+        }
+      }
+
+      if (autoPlay) {
+        state.isPlaying = true;
+        const src = getTrackAudioSource(track);
+        if (src) {
+          if (realAudio.src !== src) realAudio.src = src;
+          realAudio.play().catch(() => {});
+          clearInterval(state.timerId);
+          updateMediaSession(track);
+        } else {
+          startSimulatedTimer();
+        }
+      }
+
+      if (!isDesktop() && openMobileDrawer) {
+        state.mobileDrawerOpen = true;
+      }
+
+      if (state.view === "arhiva") {
+        history.replaceState(null, "", `#arhiva/${track.id}`);
+      }
+
+      renderCurrentView();
+      renderMobileDrawer();
+      updateMiniPlayer();
+    }
+
+    function togglePlayPause() {
+      const track = getTrackById(state.currentTrackId);
+      state.isPlaying = !state.isPlaying;
+      const src = getTrackAudioSource(track);
+      if (state.isPlaying) {
+        if (src) {
+          if (!realAudio.src) realAudio.src = src;
+          realAudio.play().catch(() => {});
+          updateMediaSession(track);
+        } else {
+          startSimulatedTimer();
+        }
+      } else {
+        if (src) realAudio.pause();
+        clearInterval(state.timerId);
+      }
+      renderActivePlayer();
+      updateMiniPlayer();
+    }
+
+    function prevTrack() {
+      const list = SITE_CONFIG.tracks;
+      const idx = list.findIndex(t => t.id === state.currentTrackId);
+      const prevIdx = idx <= 0 ? list.length - 1 : idx - 1;
+      selectTrack(list[prevIdx].id, true, state.mobileDrawerOpen);
+    }
+
+    function nextTrack() {
+      const list = SITE_CONFIG.tracks;
+      const idx = list.findIndex(t => t.id === state.currentTrackId);
+      const nextIdx = idx === -1 || idx >= list.length - 1 ? 0 : idx + 1;
+      selectTrack(list[nextIdx].id, true, state.mobileDrawerOpen);
+    }
+
+    function seekTrack(sec) {
+      const track = getTrackById(state.currentTrackId);
+      state.currentTime = Number(sec);
+      if (getTrackAudioSource(track)) {
+        realAudio.currentTime = state.currentTime;
+      }
+      updatePlayerProgressUI(true);
+    }
+
+    function setVolume(val) {
+      state.volume = Number(val);
+      realAudio.volume = state.volume;
+    }
+
+    function seekToLyric(idx) {
+      const track = getTrackById(state.currentTrackId);
+      const target = getScaledLyricTime(track, idx);
+      state.currentTime = target;
+      state.activeLyricIndex = idx;
+      state.manualScrollPaused = false;
+      clearTimeout(state.manualScrollTimeoutId);
+
+      const src = getTrackAudioSource(track);
+      if (src) {
+        realAudio.currentTime = target;
+        if (!state.isPlaying) {
+          state.isPlaying = true;
+          realAudio.play().catch(() => {});
+        }
+      } else if (!state.isPlaying) {
+        state.isPlaying = true;
+        startSimulatedTimer();
+      }
+
+      renderActivePlayer();
+      scrollToActiveLyric(true);
+      updateMiniPlayer();
+    }
+
+    function getActiveLyricsViewport() {
+      if (!isDesktop() && state.mobileDrawerOpen) {
+        return document.getElementById("mobile-lyrics-viewport");
+      }
+      return document.getElementById("desktop-lyrics-viewport");
+    }
+
+    function scrollToActiveLyric(force = false) {
+      const viewport = getActiveLyricsViewport();
+      if (!viewport) return;
+      if (!force && state.manualScrollPaused) return;
+      const activeEl = viewport.querySelector(`[data-lyric-idx="${state.activeLyricIndex}"]`);
+      if (!activeEl) return;
+
+      const targetTop = activeEl.offsetTop - (viewport.clientHeight / 2) + (activeEl.clientHeight / 2);
+      state.isProgrammaticScroll = true;
+      viewport.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+      setTimeout(() => { state.isProgrammaticScroll = false; }, 420);
+    }
+
+    function onLyricsManualScroll() {
+      if (state.isProgrammaticScroll) return;
+      state.manualScrollPaused = true;
+      document.querySelectorAll(".resync-lyrics-btn").forEach(btn => btn.classList.remove("hidden"));
+
+      clearTimeout(state.manualScrollTimeoutId);
+      state.manualScrollTimeoutId = setTimeout(() => {
+        if (state.manualScrollPaused && state.isPlaying) {
+          resyncLyricsNow();
+        }
+      }, 5000);
+    }
+
+    function resyncLyricsNow() {
+      state.manualScrollPaused = false;
+      clearTimeout(state.manualScrollTimeoutId);
+      document.querySelectorAll(".resync-lyrics-btn").forEach(btn => btn.classList.add("hidden"));
+      scrollToActiveLyric(true);
+    }
+
+    function updatePlayerProgressUI(forceScroll = false) {
+      const track = getTrackById(state.currentTrackId);
+      const dur = getTrackDuration(track);
+      const pct = Math.min(100, (state.currentTime / dur) * 100);
+
+      const miniProg = document.getElementById("mini-progress");
+      if (miniProg) miniProg.style.width = `${pct}%`;
+
+      document.querySelectorAll(".player-slider").forEach(sl => {
+        sl.max = Math.floor(dur);
+        sl.value = Math.floor(state.currentTime);
+      });
+      document.querySelectorAll(".player-cur-time").forEach(el => el.textContent = formatTime(state.currentTime));
+      document.querySelectorAll(".player-dur-time").forEach(el => el.textContent = formatTime(dur));
+
+      const newIdx = computeActiveLyricIndex(track, state.currentTime);
+      const changed = newIdx !== state.activeLyricIndex;
+      state.activeLyricIndex = newIdx;
+
+      document.querySelectorAll(".lyrics-viewport .lyric-line").forEach(node => {
+        const idx = Number(node.dataset.lyricIdx);
+        const dot = node.querySelector(".lyric-dot-wrap");
+        node.classList.remove("lyric-active", "lyric-past", "lyric-upcoming");
+        if (idx === newIdx) {
+          node.classList.add("lyric-active");
+          if (dot) dot.classList.remove("opacity-0");
+        } else if (idx < newIdx) {
+          node.classList.add("lyric-past");
+          if (dot) dot.classList.add("opacity-0");
+        } else {
+          node.classList.add("lyric-upcoming");
+          if (dot) dot.classList.add("opacity-0");
+        }
+      });
+
+      if (changed || forceScroll) {
+        scrollToActiveLyric(forceScroll);
+      }
+    }
+
+    function updateMiniPlayer() {
+      const bar = document.getElementById("mini-player");
+      const track = getTrackById(state.currentTrackId);
+      const showMini = state.isPlaying && (
+        state.view !== "arhiva" || (!isDesktop() && !state.mobileDrawerOpen)
+      );
+
+      if (!showMini || !track) {
+        bar.classList.add("hidden");
+        return;
+      }
+
+      bar.classList.remove("hidden");
+      document.getElementById("mini-artwork").innerHTML = renderCoverSVG(track.coverType, false);
+      document.getElementById("mini-title").textContent = track.title;
+      document.getElementById("mini-subtitle").textContent = `${track.category} • ${track.genre}`;
+      document.getElementById("mini-play-btn").innerHTML = state.isPlaying
+        ? `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`
+        : `<svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
+    }
+
+    function openCurrentTrackPlayer() {
+      state.view = "arhiva";
+      if (!isDesktop()) {
+        state.mobileDrawerOpen = true;
+      }
+      history.replaceState(null, "", `#arhiva/${state.currentTrackId}`);
+      renderNavs();
+      renderCurrentView();
+      renderMobileDrawer();
+      updateMiniPlayer();
+    }
+
+    function toggleFavorite(trackId, e) {
+      if (e) e.stopPropagation();
+      if (state.favorites.has(trackId)) {
+        state.favorites.delete(trackId);
+        showToast("Eliminată de la favorite");
+      } else {
+        state.favorites.add(trackId);
+        showToast("Adăugată la favorite");
+      }
+      saveFavorites();
+      renderCurrentView();
+      renderMobileDrawer();
+    }
+
+    function copyTrackLink(trackId) {
+      const url = `${window.location.origin}${window.location.pathname}#arhiva/${trackId}`;
+      copyTextToClipboard(url, "Linkul piesei a fost copiat");
+    }
+
+    function triggerLocalAudioUpload() {
+      localAudioInput.click();
+    }
+
+    function toggleKeyNote() {
+      state.showKeyNote = !state.showKeyNote;
+      renderActivePlayer();
+    }
+
+    /* =========================================================================
+       NAVIGATION & URL HASH DEEP LINKING
+       ========================================================================= */
+    const NAV_ITEMS = [
+      { id: "arhiva", label: "Arhivă", icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>` },
+      { id: "atelier", label: "Atelier", icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>` },
+      { id: "comenzi", label: "Comenzi", icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>` },
+      { id: "manifest", label: "Manifest", icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>` }
+    ];
+
+    function renderNavs() {
+      const desktopNav = document.getElementById("desktop-nav");
+      desktopNav.innerHTML = NAV_ITEMS.map(item => {
+        const active = state.view === item.id;
+        return `
+          <button onclick="navigate('${item.id}')" class="px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition ${
+            active
+              ? "bg-gold/20 text-goldLight border border-gold/45"
+              : "text-parchment hover:text-ivory border border-transparent"
+          }">
+            ${item.label}
+          </button>`;
+      }).join("");
+
+      const mobileNav = document.getElementById("mobile-bottom-nav");
+      mobileNav.innerHTML = NAV_ITEMS.map(item => {
+        const active = state.view === item.id;
+        return `
+          <button onclick="navigate('${item.id}')" class="flex flex-col items-center justify-center gap-1 px-3 py-1.5 rounded-xl transition ${
+            active ? "text-goldLight" : "text-parchment hover:text-ivory"
+          }">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">${item.icon}</svg>
+            <span class="text-[10px] font-medium tracking-wide">${item.label}</span>
+          </button>`;
+      }).join("");
+    }
+
+    function navigate(viewId, updateHash = true) {
+      state.view = viewId;
+      state.mobileDrawerOpen = false;
+      if (updateHash) {
+        const hash = viewId === "arhiva" ? `#arhiva/${state.currentTrackId}` : `#${viewId}`;
+        history.replaceState(null, "", hash);
+      }
+      renderNavs();
+      renderCurrentView();
+      renderMobileDrawer();
+      updateMiniPlayer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleHashRoute() {
+      const raw = (window.location.hash || "#arhiva").replace(/^#/, "");
+      const [section, subId] = raw.split("/");
+      if (["arhiva", "atelier", "comenzi", "manifest"].includes(section)) {
+        state.view = section;
+      } else {
+        state.view = "arhiva";
+      }
+      if (section === "arhiva" && subId) {
+        const exists = getAllPlayableTracks().find(t => t.id === subId);
+        if (exists) {
+          state.currentTrackId = exists.id;
+          state.selectedLyricIndices = [0, Math.min(1, exists.lyrics.length - 1)];
+          if (!isDesktop()) state.mobileDrawerOpen = true;
+        }
+      }
+      renderNavs();
+      renderCurrentView();
+      renderMobileDrawer();
+      updateMiniPlayer();
+    }
+
+    /* =========================================================================
+       SHARED PLAYER PANEL MARKUP (DESKTOP RIGHT COLUMN & MOBILE DRAWER)
+       ========================================================================= */
+    function buildPlayerPanelHTML(track, viewportId, isMobile = false) {
+      const isFav = state.favorites.has(track.id);
+      const dur = getTrackDuration(track);
+      const hasReal = !!getTrackAudioSource(track);
+      state.activeLyricIndex = computeActiveLyricIndex(track, state.currentTime);
+
+      return `
+        <div class="${isMobile ? 'p-4 pb-8' : 'p-6 rounded-2xl bg-charcoal/90 gold-border shadow-2xl shadow-black/50'}">
+          <!-- Top Row: Cover + Meta -->
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 mb-5">
+            <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl overflow-hidden gold-border-strong shrink-0 shadow-xl ${state.isPlaying ? 'ring-2 ring-gold/40' : ''}">
+              ${renderCoverSVG(track.coverType, true)}
+            </div>
+            <div class="flex-1 min-w-0 text-center sm:text-left">
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
+                <span class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-crimson text-ivory font-semibold">${escapeHtml(track.category)}</span>
+                <span class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-elevated text-goldLight gold-border">${escapeHtml(track.genre)}</span>
+              </div>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory leading-tight">${escapeHtml(track.title)}</h2>
+              <p class="text-xs text-parchment mt-1">Hereticus Rex • ${formatTime(dur)}</p>
+
+              <!-- Action Pills -->
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mt-3.5">
+                <button onclick="toggleFavorite('${track.id}', event)" class="px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 bg-elevated gold-border hover:border-gold/60 transition ${isFav ? 'text-goldLight' : 'text-parchment'}">
+                  <svg class="w-3.5 h-3.5 ${isFav ? 'fill-gold text-gold' : ''}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                  </svg>
+                  ${isFav ? 'Favorită' : 'Salvează'}
+                </button>
+                <button onclick="copyTrackLink('${track.id}')" class="px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 bg-elevated gold-border text-parchment hover:text-ivory hover:border-gold/60 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                  </svg>
+                  Copiază link
+                </button>
+                <button onclick="toggleKeyNote()" class="px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 transition ${
+                  state.showKeyNote ? 'bg-gold text-obsidian font-semibold' : 'bg-elevated gold-border text-goldLight hover:border-gold/60'
+                }">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+                  </svg>
+                  Cheia
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Discreet Collapsible "Cheia" Subtext Box -->
+          ${state.showKeyNote ? `
+            <div class="mb-5 p-3.5 rounded-xl bg-elevated gold-border-strong animate-fade-up">
+              <p class="font-cinzel text-[10px] uppercase tracking-[0.18em] text-gold mb-1">Notă de arhitectură ascunsă</p>
+              <p class="text-xs text-ivory/90 leading-relaxed">${escapeHtml(track.keyNote)}</p>
+            </div>
+          ` : ''}
+
+          <!-- Audio Scrub Bar -->
+          <div class="mb-3">
+            <input type="range" min="0" max="${Math.floor(dur)}" value="${Math.floor(state.currentTime)}"
+              oninput="seekTrack(this.value)" class="player-slider gold-slider" />
+            <div class="flex justify-between text-[11px] font-mono text-parchment mt-1.5">
+              <span class="player-cur-time">${formatTime(state.currentTime)}</span>
+              <span class="player-dur-time">${formatTime(dur)}</span>
+            </div>
+          </div>
+
+          <!-- Transport Controls + Desktop Volume + Local MP3 Test -->
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-5 pb-4 border-b border-gold/15">
+            <div class="flex items-center gap-4 mx-auto sm:mx-0">
+              <button onclick="prevTrack()" class="p-2 text-ivory/75 hover:text-gold transition" aria-label="Anterioara">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+              </button>
+              <button onclick="togglePlayPause()" class="w-12 h-12 rounded-full gold-btn flex items-center justify-center shadow-lg" aria-label="Redă sau pauză">
+                ${state.isPlaying
+                  ? `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`
+                  : `<svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`}
+              </button>
+              <button onclick="nextTrack()" class="p-2 text-ivory/75 hover:text-gold transition" aria-label="Următoarea">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-3 mx-auto sm:mx-0">
+              ${!isMobile ? `
+                <div class="flex items-center gap-2 w-28">
+                  <svg class="w-4 h-4 text-parchment shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                  </svg>
+                  <input type="range" min="0" max="1" step="0.05" value="${state.volume}" oninput="setVolume(this.value)" class="gold-slider" aria-label="Volum" />
+                </div>
+              ` : ''}
+              <button onclick="triggerLocalAudioUpload()" class="text-[11px] px-3 py-1.5 rounded-full bg-obsidian gold-border text-parchment hover:text-goldLight hover:border-gold/50 transition flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                </svg>
+                ${hasReal ? 'Audio activ' : 'Încarcă MP3 local'}
+              </button>
+            </div>
+          </div>
+
+          <!-- Synchronized Lyrics Box -->
+          <div class="rounded-2xl bg-obsidian/90 gold-border p-4 mb-4 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-cinzel text-[10px] uppercase tracking-[0.2em] text-gold">Versuri sincronizate</span>
+              <span class="text-[10px] text-parchment">Apasă pe un vers pentru salt rapid</span>
+            </div>
+
+            <div id="${viewportId}" onscroll="onLyricsManualScroll()" class="lyrics-viewport space-y-3.5 text-center">
+              ${track.lyrics.map((item, idx) => {
+                const cls = idx === state.activeLyricIndex
+                  ? "lyric-active"
+                  : idx < state.activeLyricIndex
+                  ? "lyric-past"
+                  : "lyric-upcoming";
+                return `
+                  <div data-lyric-idx="${idx}" onclick="seekToLyric(${idx})"
+                    class="lyric-line ${cls} cursor-pointer flex items-center justify-center gap-2.5 px-2 py-1 rounded-lg hover:text-ivory">
+                    <span class="lyric-dot-wrap shrink-0 transition-opacity duration-200 ${idx === state.activeLyricIndex ? '' : 'opacity-0'}">
+                      <span class="pulse-dot"></span>
+                    </span>
+                    <span class="leading-snug">${escapeHtml(item.text)}</span>
+                  </div>`;
+              }).join("")}
+            </div>
+
+            <button onclick="resyncLyricsNow()" class="resync-lyrics-btn ${state.manualScrollPaused ? '' : 'hidden'} absolute bottom-3 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1.5 rounded-full bg-elevated/95 gold-border-strong text-goldLight text-[11px] font-semibold shadow-xl hover:bg-gold hover:text-obsidian transition">
+              ↻ Sincronizează versurile
+            </button>
+          </div>
+
+          <!-- Multi-Lyric Share Button -->
+          <button onclick="openQuoteModal(true)" class="w-full py-3 rounded-xl bg-elevated gold-border-strong text-goldLight text-xs font-semibold tracking-wide flex items-center justify-center gap-2 hover:bg-gold hover:text-obsidian transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+            </svg>
+            Distribuie versuri (2–4 versuri • PNG Story)
+          </button>
+        </div>
+      `;
+    }
+
+    function renderActivePlayer() {
+      const desktopSlot = document.getElementById("desktop-player-slot");
+      if (desktopSlot && isDesktop()) {
+        const track = getTrackById(state.currentTrackId);
+        desktopSlot.innerHTML = buildPlayerPanelHTML(track, "desktop-lyrics-viewport", false);
+        requestAnimationFrame(() => scrollToActiveLyric(false));
+      }
+      if (!isDesktop() && state.mobileDrawerOpen) {
+        renderMobileDrawer();
+      }
+    }
+
+    function renderMobileDrawer() {
+      const drawer = document.getElementById("mobile-player-drawer");
+      if (!state.mobileDrawerOpen || isDesktop()) {
+        drawer.classList.add("hidden");
+        return;
+      }
+      drawer.classList.remove("hidden");
+      const track = getTrackById(state.currentTrackId);
+      drawer.innerHTML = `
+        <div class="flex items-center justify-between px-4 h-14 border-b border-gold/15 shrink-0">
+          <button onclick="closeMobileDrawer()" class="p-2 -ml-2 text-parchment hover:text-ivory" aria-label="Închide player">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <span class="font-cinzel text-xs tracking-[0.2em] text-gold">HERETICUS REX</span>
+          <span class="w-8"></span>
+        </div>
+        <div class="flex-1 overflow-y-auto">
+          ${buildPlayerPanelHTML(track, "mobile-lyrics-viewport", true)}
+        </div>
+      `;
+      requestAnimationFrame(() => scrollToActiveLyric(false));
+    }
+
+    function closeMobileDrawer() {
+      state.mobileDrawerOpen = false;
+      renderMobileDrawer();
+      updateMiniPlayer();
+    }
+
+    /* =========================================================================
+       VIEW 1 — ARHIVĂ (SPLIT-SCREEN DESKTOP + MOBILE LIST)
+       ========================================================================= */
+    function renderArhivaView() {
+      const categories = ["Toate", "Satiră", "Filosofie", "Sezon"];
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = SITE_CONFIG.tracks.filter(t => {
+        const matchCat = state.category === "Toate" || t.category === state.category;
+        const matchSearch = !q ||
+          t.title.toLowerCase().includes(q) ||
+          t.genre.toLowerCase().includes(q) ||
+          t.lyrics.some(l => l.text.toLowerCase().includes(q));
+        return matchCat && matchSearch;
+      });
+
+      const currentTrack = getTrackById(state.currentTrackId);
+
+      return `
+        <div class="grid grid-cols-1 min-[900px]:grid-cols-12 gap-8 items-start animate-fade-up">
+          <!-- LEFT COLUMN (~44% = 5 cols): Catalog -->
+          <div class="min-[900px]:col-span-5 space-y-5">
+            <div>
+              <p class="font-cinzel text-[11px] uppercase tracking-[0.24em] text-gold mb-1.5">Arhiva Audio</p>
+              <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ivory leading-tight">
+                Satiră filosofică & adevăruri incomode pe ritm de dans
+              </h1>
+            </div>
+
+            <!-- Filter Pills + Search -->
+            <div class="space-y-3">
+              <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                ${categories.map(cat => `
+                  <button onclick="setCategory('${cat}')" class="px-3.5 py-1.5 rounded-full text-xs font-medium shrink-0 transition ${
+                    state.category === cat
+                      ? "gold-btn font-semibold"
+                      : "bg-charcoal text-parchment gold-border hover:text-ivory"
+                  }">${cat}</button>
+                `).join("")}
+              </div>
+
+              <div class="relative">
+                <svg class="w-4 h-4 text-parchment absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <input type="text" value="${escapeHtml(state.searchQuery)}" oninput="setSearchQuery(this.value)"
+                  placeholder="Caută după titlu, gen sau vers..."
+                  class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-charcoal gold-border text-xs text-ivory placeholder:text-parchment/65 focus:outline-none focus:border-gold/70 transition" />
+              </div>
+            </div>
+
+            <!-- Track List -->
+            <div class="space-y-2.5">
+              ${filtered.length ? filtered.map((track, i) => {
+                const isActive = state.currentTrackId === track.id;
+                const isFav = state.favorites.has(track.id);
+                return `
+                  <div onclick="selectTrack('${track.id}', true, true)"
+                    class="group cursor-pointer p-3 rounded-2xl flex items-center gap-3.5 transition ${
+                      isActive
+                        ? "bg-elevated gold-border-strong shadow-lg shadow-gold/5"
+                        : "bg-charcoal/80 gold-border hover:bg-elevated/70 hover:border-gold/40"
+                    }">
+                    <span class="text-[11px] font-mono text-parchment/60 w-4 text-center shrink-0">${i + 1}</span>
+                    <div class="w-12 h-12 rounded-xl overflow-hidden gold-border shrink-0 relative">
+                      ${renderCoverSVG(track.coverType, false)}
+                      ${isActive && state.isPlaying ? `
+                        <div class="absolute inset-0 bg-black/45 flex items-center justify-center">
+                          <span class="pulse-dot"></span>
+                        </div>
+                      ` : ''}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center gap-2">
+                        <h3 class="font-serif text-lg font-bold truncate ${isActive ? 'text-goldLight' : 'text-ivory group-hover:text-goldLight'} transition">${escapeHtml(track.title)}</h3>
+                      </div>
+                      <p class="text-[11px] text-parchment truncate">${escapeHtml(track.category)} • ${escapeHtml(track.genre)}</p>
+                    </div>
+                    <span class="text-[11px] font-mono text-parchment/80 shrink-0">${formatTime(track.durationSec)}</span>
+                    <button onclick="toggleFavorite('${track.id}', event)" class="p-1.5 text-parchment hover:text-gold transition shrink-0" aria-label="Favorită">
+                      <svg class="w-4 h-4 ${isFav ? 'fill-gold text-gold' : ''}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                      </svg>
+                    </button>
+                  </div>
+                `;
+              }).join("") : `
+                <div class="p-8 text-center rounded-2xl bg-charcoal gold-border text-xs text-parchment">
+                  Nicio piesă găsită pentru filtrul curent.
+                </div>
+              `}
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN (~56% = 7 cols): Sticky Desktop Player -->
+          <div class="hidden min-[900px]:block min-[900px]:col-span-7 sticky top-24">
+            <div id="desktop-player-slot">
+              ${buildPlayerPanelHTML(currentTrack, "desktop-lyrics-viewport", false)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setCategory(cat) {
+      state.category = cat;
+      renderCurrentView();
+    }
+
+    function setSearchQuery(val) {
+      state.searchQuery = val;
+      renderCurrentView();
+    }
+
+    /* =========================================================================
+       MULTI-LYRIC QUOTE CARD MODAL (2–4 VERSURI + PNG 1080×1350)
+       ========================================================================= */
+    function getSelectedQuoteLines(track) {
+      const valid = [...state.selectedLyricIndices]
+        .filter(i => i >= 0 && i < track.lyrics.length)
+        .sort((a, b) => a - b);
+      if (valid.length < 2) {
+        state.selectedLyricIndices = [0, Math.min(1, track.lyrics.length - 1)];
+        return state.selectedLyricIndices.map(i => track.lyrics[i].text);
+      }
+      return valid.map(i => track.lyrics[i].text);
+    }
+
+    function openQuoteModal(preselectFromActive = false) {
+      const track = getTrackById(state.currentTrackId);
+      if (preselectFromActive && track.lyrics.length >= 2) {
+        const start = Math.min(state.activeLyricIndex, track.lyrics.length - 2);
+        state.selectedLyricIndices = [start, start + 1];
+      }
+      state.quoteModalOpen = true;
+      renderQuoteModal();
+    }
+
+    function closeQuoteModal() {
+      state.quoteModalOpen = false;
+      document.getElementById("quote-modal").classList.add("hidden");
+    }
+
+    function toggleQuoteLyric(idx) {
+      const pos = state.selectedLyricIndices.indexOf(idx);
+      if (pos !== -1) {
+        if (state.selectedLyricIndices.length <= 2) {
+          showToast("Selectează cel puțin 2 versuri pentru un citat complet.");
+          return;
+        }
+        state.selectedLyricIndices.splice(pos, 1);
+      } else {
+        if (state.selectedLyricIndices.length >= 4) {
+          showToast("Poți selecta maximum 4 versuri pe un card Story.");
+          return;
+        }
+        state.selectedLyricIndices.push(idx);
+      }
+      state.selectedLyricIndices.sort((a, b) => a - b);
+      renderQuoteModal();
+    }
+
+    function resetQuoteSelection() {
+      const track = getTrackById(state.currentTrackId);
+      const start = Math.min(state.activeLyricIndex, Math.max(0, track.lyrics.length - 2));
+      state.selectedLyricIndices = [start, Math.min(start + 1, track.lyrics.length - 1)];
+      renderQuoteModal();
+    }
+
+    function setQuoteTheme(theme) {
+      state.quoteTheme = theme;
+      renderQuoteModal();
+    }
+
+    function renderQuoteModal() {
+      const modal = document.getElementById("quote-modal");
+      if (!state.quoteModalOpen) {
+        modal.classList.add("hidden");
+        return;
+      }
+      modal.classList.remove("hidden");
+
+      const track = getTrackById(state.currentTrackId);
+      const lines = getSelectedQuoteLines(track);
+      const isCrimson = state.quoteTheme === "crimson";
+
+      modal.innerHTML = `
+        <div class="w-full max-w-3xl max-h-[92vh] rounded-2xl bg-charcoal gold-border-strong shadow-2xl flex flex-col overflow-hidden animate-fade-up">
+          <!-- Header -->
+          <div class="px-5 py-3.5 border-b border-gold/20 flex items-center justify-between shrink-0">
+            <div>
+              <h3 class="font-cinzel text-sm tracking-[0.18em] text-goldLight">DISTRIBUIE VERSURI</h3>
+              <p class="text-[11px] text-parchment">${lines.length} / 4 versuri selectate • ordonate cronologic</p>
+            </div>
+            <button onclick="closeQuoteModal()" class="p-1.5 text-parchment hover:text-ivory" aria-label="Închide">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <!-- Body: 2 columns on desktop -->
+          <div class="flex-1 overflow-y-auto p-5 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Left: Live Story Card Preview -->
+            <div class="flex flex-col items-center">
+              <div class="w-full max-w-[290px] aspect-[4/5] rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden shadow-2xl ${
+                isCrimson
+                  ? "bg-gradient-to-br from-[#2B0B10] via-[#15080B] to-[#09090D] border border-gold/50"
+                  : "bg-gradient-to-br from-[#16161F] via-[#0E0E14] to-[#09090D] border border-gold/45"
+              }">
+                <div class="absolute inset-2.5 border border-gold/25 rounded-xl pointer-events-none"></div>
+                <div class="relative z-10 text-center">
+                  <span class="font-cinzel text-[9px] tracking-[0.26em] text-gold/90">HERETICUS REX</span>
+                </div>
+                <div class="relative z-10 my-auto py-3 text-center space-y-2">
+                  <span class="font-serif text-3xl text-gold/70 leading-none block">„</span>
+                  ${lines.map(l => `
+                    <p class="font-serif ${lines.length >= 4 ? 'text-base' : 'text-lg'} font-semibold text-ivory leading-snug">${escapeHtml(l)}</p>
+                  `).join("")}
+                </div>
+                <div class="relative z-10 text-center pt-2 border-t border-gold/20">
+                  <p class="font-cinzel text-[10px] tracking-[0.18em] text-goldLight uppercase">${escapeHtml(track.title)}</p>
+                  <p class="text-[9px] text-parchment mt-0.5">${escapeHtml(track.genre)}</p>
+                </div>
+              </div>
+
+              <!-- Theme Toggle -->
+              <div class="flex items-center gap-2 mt-4">
+                <button onclick="setQuoteTheme('obsidian')" class="px-3 py-1.5 rounded-full text-[11px] transition ${
+                  !isCrimson ? 'bg-gold text-obsidian font-semibold' : 'bg-obsidian text-parchment gold-border'
+                }">Obsidian & Aur</button>
+                <button onclick="setQuoteTheme('crimson')" class="px-3 py-1.5 rounded-full text-[11px] transition ${
+                  isCrimson ? 'bg-crimson text-ivory font-semibold border border-gold/50' : 'bg-obsidian text-parchment gold-border'
+                }">Catifea & Roșu</button>
+              </div>
+            </div>
+
+            <!-- Right: Multi-Lyric Selector -->
+            <div class="flex flex-col min-h-0">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-ivory">Alege 2–4 versuri</span>
+                <button onclick="resetQuoteSelection()" class="text-[11px] text-gold hover:underline">Resetează</button>
+              </div>
+              <div class="space-y-1.5 max-h-[300px] overflow-y-auto pr-1 flex-1">
+                ${track.lyrics.map((item, idx) => {
+                  const checked = state.selectedLyricIndices.includes(idx);
+                  return `
+                    <button onclick="toggleQuoteLyric(${idx})" class="w-full text-left px-3 py-2 rounded-xl flex items-start gap-2.5 transition ${
+                      checked
+                        ? "bg-gold/15 border border-gold/55 text-ivory"
+                        : "bg-obsidian/80 border border-gold/15 text-parchment hover:border-gold/35"
+                    }">
+                      <span class="w-4 h-4 mt-0.5 rounded flex items-center justify-center text-[10px] shrink-0 ${
+                        checked ? "bg-gold text-obsidian font-bold" : "border border-gold/40"
+                      }">${checked ? "✓" : ""}</span>
+                      <span class="text-xs leading-snug">${escapeHtml(item.text)}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+
+              <!-- Export Actions -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4 pt-3 border-t border-gold/15">
+                <button onclick="downloadQuotePNG()" class="gold-btn py-2.5 px-4 rounded-xl text-xs font-semibold">
+                  Descarcă PNG (1080×1350)
+                </button>
+                <button onclick="copyQuoteText()" class="py-2.5 px-4 rounded-xl bg-obsidian gold-border text-ivory text-xs font-medium hover:border-gold/60 transition">
+                  Copiază textul
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function copyQuoteText() {
+      const track = getTrackById(state.currentTrackId);
+      const lines = getSelectedQuoteLines(track);
+      const text = `„${lines.join("\n")}”\n— Hereticus Rex, ${track.title}`;
+      copyTextToClipboard(text, "Citatul a fost copiat");
+    }
+
+    function downloadQuotePNG() {
+      const track = getTrackById(state.currentTrackId);
+      const lines = getSelectedQuoteLines(track);
+      const isCrimson = state.quoteTheme === "crimson";
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext("2d");
+
+      // Background gradient
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1350);
+      if (isCrimson) {
+        grad.addColorStop(0, "#2E0C12");
+        grad.addColorStop(0.55, "#14070A");
+        grad.addColorStop(1, "#09090D");
+      } else {
+        grad.addColorStop(0, "#171722");
+        grad.addColorStop(0.55, "#0D0D13");
+        grad.addColorStop(1, "#09090D");
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1350);
+
+      // Soft gold glow
+      const rad = ctx.createRadialGradient(540, 520, 40, 540, 520, 520);
+      rad.addColorStop(0, "rgba(212, 175, 55, 0.14)");
+      rad.addColorStop(1, "rgba(9, 9, 13, 0)");
+      ctx.fillStyle = rad;
+      ctx.fillRect(0, 0, 1080, 1350);
+
+      // Ornate gold double frame
+      ctx.strokeStyle = "rgba(212, 175, 55, 0.55)";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(54, 54, 972, 1242);
+      ctx.strokeStyle = "rgba(212, 175, 55, 0.24)";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(72, 72, 936, 1206);
+
+      // Header wordmark
+      ctx.fillStyle = "#D4AF37";
+      ctx.font = "600 28px 'Cinzel', Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText("H E R E T I C U S   R E X", 540, 165);
+
+      // Decorative quote mark
+      ctx.fillStyle = "rgba(212, 175, 55, 0.6)";
+      ctx.font = "600 120px 'Cormorant Garamond', Georgia, serif";
+      ctx.fillText("„", 540, 310);
+
+      // Wrap lyrics dynamically
+      const fontSize = lines.length >= 4 ? 46 : lines.length === 3 ? 52 : 58;
+      const lineHeight = fontSize * 1.42;
+      ctx.font = `600 ${fontSize}px 'Cormorant Garamond', Georgia, serif`;
+      ctx.fillStyle = "#F4EFE6";
+
+      const wrapped = [];
+      const maxWidth = 840;
+      lines.forEach(line => {
+        const words = line.split(" ");
+        let current = "";
+        words.forEach(w => {
+          const test = current ? `${current} ${w}` : w;
+          if (ctx.measureText(test).width > maxWidth && current) {
+            wrapped.push(current);
+            current = w;
+          } else {
+            current = test;
+          }
+        });
+        if (current) wrapped.push(current);
+        wrapped.push(""); // subtle spacing between verses
+      });
+      if (wrapped[wrapped.length - 1] === "") wrapped.pop();
+
+      const totalH = wrapped.length * lineHeight;
+      let y = Math.max(380, (1350 - totalH) / 2 + 20);
+      wrapped.forEach(row => {
+        if (row) ctx.fillText(row, 540, y);
+        y += row ? lineHeight : lineHeight * 0.42;
+      });
+
+      // Footer divider & track title
+      ctx.strokeStyle = "rgba(212, 175, 55, 0.35)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(340, 1140);
+      ctx.lineTo(740, 1140);
+      ctx.stroke();
+
+      ctx.fillStyle = "#F3D27A";
+      ctx.font = "600 34px 'Cinzel', Georgia, serif";
+      ctx.fillText(track.title.toUpperCase(), 540, 1205);
+
+      ctx.fillStyle = "#A8A095";
+      ctx.font = "500 22px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(`${track.category} • ${track.genre}`, 540, 1248);
+
+      const link = document.createElement("a");
+      link.download = `hereticus-rex-${track.id}-story.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("Card PNG (1080×1350) descărcat!");
+    }
+
+    /* =========================================================================
+       VIEW 2 — ATELIER (4-STEP CUSTOM SONG ORDER WIZARD)
+       ========================================================================= */
+    function getWizardPrice() {
+      const pkg = PACKAGES.find(p => p.id === state.wizard.packageId) || PACKAGES[1];
+      return state.wizard.scope === "comercial" ? pkg.priceCommercial : pkg.pricePrivate;
+    }
+
+    function renderAtelierView() {
+      const w = state.wizard;
+      const price = getWizardPrice();
+      const stepLabels = ["Scop & Pachet", "Gen muzical", "Ton versuri", "Brief & Trimitere"];
+
+      let stepBody = "";
+      if (state.wizardStep === 1) {
+        stepBody = `
+          <div class="space-y-6">
+            <div>
+              <h2 class="font-serif text-2xl font-bold text-ivory mb-3">1. Pentru cine compunem?</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button onclick="setWizardField('scope', 'privat')" class="p-4 rounded-xl text-left transition ${
+                  w.scope === 'privat' ? 'bg-gold/15 gold-border-strong' : 'bg-obsidian/80 gold-border hover:border-gold/45'
+                }">
+                  <p class="font-semibold text-sm text-ivory">Cadou / Roast personal</p>
+                  <p class="text-xs text-parchment mt-1">Uz privat • aniversări, prieteni, colegi</p>
+                </button>
+                <button onclick="setWizardField('scope', 'comercial')" class="p-4 rounded-xl text-left transition ${
+                  w.scope === 'comercial' ? 'bg-gold/15 gold-border-strong' : 'bg-obsidian/80 gold-border hover:border-gold/45'
+                }">
+                  <p class="font-semibold text-sm text-ivory">Reclamă / Imn de firmă</p>
+                  <p class="text-xs text-parchment mt-1">Uz comercial • branduri, lansări, campanii</p>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-serif text-xl font-bold text-ivory mb-3">Alege biletul de atelier</h3>
+              <div class="space-y-3">
+                ${PACKAGES.map(pkg => {
+                  const selected = w.packageId === pkg.id;
+                  const p = w.scope === "comercial" ? pkg.priceCommercial : pkg.pricePrivate;
+                  return `
+                    <button onclick="setWizardField('packageId', '${pkg.id}')" class="ticket-card w-full text-left p-4 pl-6 pr-5 flex items-center justify-between gap-4 ${
+                      selected ? 'bg-gold/15 gold-border-strong' : 'bg-obsidian/90 gold-border hover:border-gold/45'
+                    }">
+                      <div class="pr-3">
+                        <p class="font-serif text-xl font-bold ${selected ? 'text-goldLight' : 'text-ivory'}">${pkg.name}</p>
+                        <p class="text-xs text-parchment mt-0.5">${pkg.desc}</p>
+                      </div>
+                      <div class="ticket-divider pl-4 text-right shrink-0">
+                        <p class="font-cinzel text-lg font-bold text-goldLight">${p} RON</p>
+                        <p class="text-[10px] uppercase tracking-wider text-parchment">${w.scope === 'comercial' ? 'Comercial' : 'Privat'}</p>
+                      </div>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.wizardStep === 2) {
+        stepBody = `
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-ivory mb-4">2. Alege genul și energia</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${GENRES.map(g => {
+                const selected = w.genre === g.id;
+                return `
+                  <button onclick="setWizardField('genre', '${g.id}')" class="p-4 rounded-xl text-left transition ${
+                    selected ? 'bg-gold/15 gold-border-strong' : 'bg-obsidian/80 gold-border hover:border-gold/45'
+                  }">
+                    <p class="font-semibold text-sm ${selected ? 'text-goldLight' : 'text-ivory'}">${g.id}</p>
+                    <p class="text-xs text-parchment mt-1">${g.desc}</p>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      } else if (state.wizardStep === 3) {
+        stepBody = `
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-ivory mb-4">3. Ce ton să aibă versurile?</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${TONES.map(t => {
+                const selected = w.tone === t.id;
+                return `
+                  <button onclick="setWizardField('tone', '${t.id}')" class="p-4 rounded-xl text-left transition ${
+                    selected ? 'bg-gold/15 gold-border-strong' : 'bg-obsidian/80 gold-border hover:border-gold/45'
+                  }">
+                    <p class="font-semibold text-sm ${selected ? 'text-goldLight' : 'text-ivory'}">${t.id}</p>
+                    <p class="text-xs text-parchment mt-1">${t.desc}</p>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      } else {
+        const pkg = PACKAGES.find(p => p.id === w.packageId);
+        stepBody = `
+          <div class="space-y-4">
+            <h2 class="font-serif text-2xl font-bold text-ivory">4. Materia primă (Brief)</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs text-parchment mb-1">Numele destinatarului / firmei *</label>
+                <input type="text" value="${escapeHtml(w.recipient)}" oninput="state.wizard.recipient=this.value"
+                  placeholder="ex. Mihai Popescu / Cafeneaua X"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian gold-border text-sm text-ivory focus:outline-none focus:border-gold" />
+              </div>
+              <div>
+                <label class="block text-xs text-parchment mb-1">Cuvinte-cheie obligatorii</label>
+                <input type="text" value="${escapeHtml(w.keywords)}" oninput="state.wizard.keywords=this.value"
+                  placeholder="ex. espresso, 35 ani, deadline"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian gold-border text-sm text-ivory focus:outline-none focus:border-gold" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs text-parchment mb-1">Detalii, glume interne, defecte asumate sau ce vinde firma *</label>
+              <textarea rows="3" oninput="state.wizard.details=this.value"
+                placeholder="Povestește-mi pe scurt ce face persoana sau brandul unic..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian gold-border text-sm text-ivory focus:outline-none focus:border-gold">${escapeHtml(w.details)}</textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs text-parchment mb-1">Subiecte de evitat (opțional)</label>
+              <input type="text" value="${escapeHtml(w.avoid)}" oninput="state.wizard.avoid=this.value"
+                placeholder="ex. fără glume despre politică sau vârstă"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian gold-border text-sm text-ivory focus:outline-none focus:border-gold" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2 border-t border-gold/15">
+              <div>
+                <label class="block text-xs text-parchment mb-1">Numele tău *</label>
+                <input type="text" value="${escapeHtml(w.clientName)}" oninput="state.wizard.clientName=this.value"
+                  placeholder="Nume și prenume"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian gold-border text-sm text-ivory focus:outline-none focus:border-gold" />
+              </div>
+              <div>
+                <label class="block text-xs text-parchment mb-1">Email de contact *</label>
+                <input type="email" value="${escapeHtml(w.clientEmail)}" oninput="state.wizard.clientEmail=this.value"
+                  placeholder="nume@exemplu.ro"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian gold-border text-sm text-ivory focus:outline-none focus:border-gold" />
+              </div>
+            </div>
+
+            <!-- Optional Invoice Checkbox -->
+            <div class="pt-1">
+              <label class="inline-flex items-center gap-2.5 cursor-pointer text-xs text-ivory">
+                <input type="checkbox" ${w.needsInvoice ? 'checked' : ''} onchange="setWizardField('needsInvoice', this.checked)"
+                  class="w-4 h-4 accent-[#D4AF37] rounded" />
+                Doresc factură pe firmă (CUI)
+              </label>
+              ${w.needsInvoice ? `
+                <div class="mt-2.5">
+                  <input type="text" value="${escapeHtml(w.cui)}" oninput="state.wizard.cui=this.value"
+                    placeholder="Introduceți CUI-ul firmei (ex. RO12345678)"
+                    class="w-full sm:w-72 px-3.5 py-2 rounded-xl bg-obsidian gold-border text-sm text-ivory focus:outline-none focus:border-gold" />
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Order Summary -->
+            <div class="p-4 rounded-xl bg-elevated gold-border-strong mt-3">
+              <p class="font-cinzel text-[10px] uppercase tracking-[0.2em] text-gold mb-2">Sumar comandă</p>
+              <div class="flex flex-wrap justify-between gap-2 text-xs text-ivory/90">
+                <span>${pkg.name} (${w.scope === 'comercial' ? 'Comercial' : 'Privat'})</span>
+                <span class="font-cinzel font-bold text-goldLight">${price} RON</span>
+              </div>
+              <p class="text-[11px] text-parchment mt-1">${w.genre} • ${w.tone}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="max-w-[780px] mx-auto animate-fade-up">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <p class="font-cinzel text-[11px] uppercase tracking-[0.24em] text-gold mb-1">Atelier de Comenzi</p>
+              <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ivory">Comandă o piesă personalizată</h1>
+            </div>
+            <div class="px-4 py-2 rounded-xl bg-charcoal gold-border-strong text-right">
+              <span class="text-[10px] uppercase tracking-widest text-parchment block">Estimare</span>
+              <span class="font-cinzel text-lg font-bold text-goldLight">${price} RON</span>
+            </div>
+          </div>
+
+          <!-- 4-Step Progress Tracker -->
+          <div class="grid grid-cols-4 gap-2 mb-6">
+            ${stepLabels.map((lbl, idx) => {
+              const stepNum = idx + 1;
+              const active = state.wizardStep === stepNum;
+              const done = state.wizardStep > stepNum;
+              return `
+                <button onclick="goToWizardStep(${stepNum})" class="text-left">
+                  <div class="h-1.5 rounded-full mb-1.5 transition ${active || done ? 'bg-gold' : 'bg-gold/15'}"></div>
+                  <span class="text-[10px] sm:text-xs font-medium block truncate ${active ? 'text-goldLight' : 'text-parchment'}">${stepNum}. ${lbl}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          <!-- Card -->
+          <div class="p-5 sm:p-7 rounded-2xl bg-charcoal/95 gold-border shadow-2xl">
+            ${stepBody}
+
+            <div class="flex items-center justify-between gap-3 mt-7 pt-5 border-t border-gold/15">
+              ${state.wizardStep > 1
+                ? `<button onclick="goToWizardStep(${state.wizardStep - 1})" class="px-4 py-2.5 rounded-xl bg-obsidian gold-border text-xs font-medium text-parchment hover:text-ivory transition">← Înapoi</button>`
+                : `<span></span>`}
+
+              ${state.wizardStep < 4
+                ? `<button onclick="goToWizardStep(${state.wizardStep + 1})" class="gold-btn px-6 py-2.5 rounded-xl text-xs font-semibold">Continuă →</button>`
+                : `<button onclick="submitOrder()" ${state.isSubmittingOrder ? 'disabled' : ''} class="gold-btn px-6 py-2.5 rounded-xl text-xs font-semibold">${state.isSubmittingOrder ? 'Se trimite...' : 'Trimite comanda'}</button>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setWizardField(field, val) {
+      state.wizard[field] = val;
+      renderCurrentView();
+    }
+
+    function goToWizardStep(step) {
+      state.wizardStep = Math.max(1, Math.min(4, step));
+      renderCurrentView();
+    }
+
+    async function submitOrder() {
+      const w = state.wizard;
+      if (!w.recipient.trim() || !w.details.trim() || !w.clientName.trim() || !w.clientEmail.trim()) {
+        showToast("Completează câmpurile obligatorii marcate cu *.");
+        return;
+      }
+
+      state.isSubmittingOrder = true;
+      renderCurrentView();
+
+      const pkg = PACKAGES.find(p => p.id === w.packageId);
+      const price = getWizardPrice();
+      const year = new Date().getFullYear();
+      const orderCode = `HRX-${year}-${Math.floor(100 + Math.random() * 899)}`;
+
+      // Optional real submission via Web3Forms if key is configured
+      let emailSent = false;
+      if (SITE_CONFIG.web3formsAccessKey) {
+        try {
+          const res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              access_key: SITE_CONFIG.web3formsAccessKey,
+              subject: `Comandă nouă Hereticus Rex — ${orderCode}`,
+              from_name: w.clientName,
+              email: w.clientEmail,
+              cod_comanda: orderCode,
+              scop: w.scope,
+              pachet: `${pkg.name} (${price} RON)`,
+              gen: w.genre,
+              ton: w.tone,
+              destinatar: w.recipient,
+              detalii: w.details,
+              cuvinte_cheie: w.keywords,
+              de_evitat: w.avoid,
+              cui: w.needsInvoice ? w.cui : "Nu"
+            })
+          });
+          const data = await res.json();
+          if (res.ok && data.success) {
+            emailSent = true;
+          }
+        } catch {}
+      }
+
+      const newOrder = {
+        id: orderCode,
+        title: `${w.recipient} — ${w.genre}`,
+        scope: w.scope,
+        packageLabel: pkg.name,
+        price,
+        genre: w.genre,
+        tone: w.tone,
+        recipient: w.recipient,
+        clientName: w.clientName,
+        clientEmail: w.clientEmail,
+        cui: w.needsInvoice ? w.cui : "",
+        statusIndex: 0,
+        createdAt: "Astăzi",
+        draftLyrics: [
+          `Pentru ${w.recipient}, pe ritm de ${w.genre.toLowerCase()},`,
+          `Cu ${w.tone.toLowerCase()} și fără niciun clișeu de decor.`
+        ]
+      };
+
+      state.orders.unshift(newOrder);
+      state.selectedOrderId = newOrder.id;
+      saveOrders();
+
+      state.isSubmittingOrder = false;
+      state.wizardStep = 1;
+      state.wizard.recipient = "";
+      state.wizard.details = "";
+      state.wizard.keywords = "";
+      state.wizard.avoid = "";
+
+      showToast(SITE_CONFIG.web3formsAccessKey
+        ? (emailSent
+            ? `Comanda ${orderCode} a fost trimisă pe email!`
+            : `Comanda ${orderCode} a fost salvată local (trimiterea pe email a eșuat).`)
+        : `Comanda ${orderCode} salvată în mod demo.`);
+      navigate("comenzi");
+    }
+
+    /* =========================================================================
+       VIEW 3 — COMENZI (ORDER VAULT & INTERACTIVE TRACKER)
+       ========================================================================= */
+    function renderComenziView() {
+      const selected = state.orders.find(o => o.id === state.selectedOrderId) || state.orders[0];
+
+      return `
+        <div class="animate-fade-up">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <p class="font-cinzel text-[11px] uppercase tracking-[0.24em] text-gold mb-1">Seiful Clientului</p>
+              <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ivory">Comenzile tale</h1>
+            </div>
+            <button onclick="navigate('atelier')" class="gold-btn px-4 py-2 rounded-xl text-xs font-semibold">+ Comandă nouă</button>
+          </div>
+
+          <div class="grid grid-cols-1 min-[900px]:grid-cols-12 gap-6 items-start">
+            <!-- Order List -->
+            <div class="min-[900px]:col-span-5 space-y-3">
+              ${state.orders.map(order => {
+                const isSel = selected && selected.id === order.id;
+                return `
+                  <button onclick="selectOrder('${order.id}')" class="w-full text-left p-4 rounded-2xl transition ${
+                    isSel ? 'bg-elevated gold-border-strong' : 'bg-charcoal gold-border hover:border-gold/45'
+                  }">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <span class="font-mono text-[11px] text-gold">${escapeHtml(order.id)}</span>
+                      <span class="text-[10px] px-2 py-0.5 rounded-full bg-gold/15 text-goldLight border border-gold/30">
+                        ${ORDER_STEPS[order.statusIndex]}
+                      </span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-ivory">${escapeHtml(order.title)}</h3>
+                    <p class="text-xs text-parchment mt-1">${escapeHtml(order.packageLabel)} • ${order.price} RON • ${escapeHtml(order.createdAt)}</p>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <!-- Selected Order Timeline -->
+            <div class="min-[900px]:col-span-7">
+              ${selected ? `
+                <div class="p-6 rounded-2xl bg-charcoal gold-border shadow-2xl">
+                  <div class="flex flex-wrap items-start justify-between gap-3 pb-4 mb-5 border-b border-gold/15">
+                    <div>
+                      <span class="font-mono text-xs text-gold">${escapeHtml(selected.id)}</span>
+                      <h2 class="font-serif text-2xl font-bold text-ivory mt-0.5">${escapeHtml(selected.title)}</h2>
+                      <p class="text-xs text-parchment mt-1">${escapeHtml(selected.genre)} • ${escapeHtml(selected.tone)} • ${selected.price} RON</p>
+                    </div>
+                    ${selected.statusIndex < ORDER_STEPS.length - 1 ? `
+                      <button onclick="advanceOrderStatus('${selected.id}')" class="text-[11px] px-3 py-1.5 rounded-full bg-obsidian gold-border text-parchment hover:text-goldLight transition">
+                        Simulează etapa următoare →
+                      </button>
+                    ` : ''}
+                  </div>
+
+                  <!-- 5-Step Vertical Timeline -->
+                  <div class="space-y-4 mb-6">
+                    ${ORDER_STEPS.map((step, idx) => {
+                      const done = idx < selected.statusIndex;
+                      const current = idx === selected.statusIndex;
+                      return `
+                        <div class="flex items-center gap-3.5">
+                          <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs shrink-0 ${
+                            done
+                              ? "bg-gold text-obsidian font-bold"
+                              : current
+                              ? "bg-crimson text-ivory border border-gold font-bold"
+                              : "bg-obsidian border border-gold/25 text-parchment/60"
+                          }">
+                            ${done ? "✓" : idx + 1}
+                          </div>
+                          <div>
+                            <p class="text-sm font-medium ${current ? 'text-goldLight font-semibold' : done ? 'text-ivory' : 'text-parchment/60'}">${step}</p>
+                          </div>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+
+                  <!-- Draft Lyrics Approval Box when statusIndex === 2 -->
+                  ${selected.statusIndex === 2 ? `
+                    <div class="p-4 rounded-xl bg-obsidian gold-border-strong space-y-3 animate-fade-up">
+                      <p class="font-cinzel text-[10px] uppercase tracking-[0.2em] text-gold">Versuri propuse spre aprobare</p>
+                      <div class="font-serif italic text-base text-ivory/95 space-y-1 pl-3 border-l-2 border-gold/50">
+                        ${(selected.draftLyrics || []).map(l => `<p>${escapeHtml(l)}</p>`).join("")}
+                      </div>
+                      <button onclick="approveOrderLyrics('${selected.id}')" class="gold-btn w-full py-2.5 rounded-xl text-xs font-semibold">
+                        Aprobă versurile → Treci la producția audio
+                      </button>
+                    </div>
+                  ` : ''}
+
+                  ${selected.statusIndex === 4 ? `
+                    <div class="p-4 rounded-xl bg-gold/10 gold-border-strong text-xs text-ivory">
+                      Piesa a fost livrată! O poți descărca din emailul de confirmare sau asculta în arhiva ta privată.
+                    </div>
+                  ` : ''}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectOrder(id) {
+      state.selectedOrderId = id;
+      renderCurrentView();
+    }
+
+    function approveOrderLyrics(id) {
+      const order = state.orders.find(o => o.id === id);
+      if (!order) return;
+      order.statusIndex = 3;
+      saveOrders();
+      showToast("Versuri aprobate! Piesa a intrat în producție audio.");
+      renderCurrentView();
+    }
+
+    function advanceOrderStatus(id) {
+      const order = state.orders.find(o => o.id === id);
+      if (!order || order.statusIndex >= ORDER_STEPS.length - 1) return;
+      order.statusIndex += 1;
+      saveOrders();
+      showToast(`Status actualizat: ${ORDER_STEPS[order.statusIndex]}`);
+      renderCurrentView();
+    }
+
+    /* =========================================================================
+       VIEW 4 — MANIFEST (EDITORIAL, PLAYABLE SAMPLES, COLLECTOR WING & SOCIAL)
+       ========================================================================= */
+    function renderManifestView() {
+      const s = SITE_CONFIG.socialLinks;
+      return `
+        <div class="max-w-4xl mx-auto space-y-8 animate-fade-up">
+          <!-- Editorial Manifesto -->
+          <section class="p-6 sm:p-9 rounded-2xl bg-charcoal/90 gold-border shadow-2xl">
+            <p class="font-cinzel text-[11px] uppercase tracking-[0.26em] text-gold mb-2">Manifest</p>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-ivory mb-5">Hereticus Rex</h1>
+            <div class="space-y-4 text-sm sm:text-base text-ivory/90 leading-relaxed">
+              <p class="drop-cap">
+                Spunem adevăruri incomode pe un ritm la care nu poți sta locului. Hereticus Rex este un proiect de eseuri audio — satiră filosofică, dark cabaret și groove — construit pe principiul calului troian: o melodie luminoasă la suprafață, o arhitectură tăioasă dedesubt.
+              </p>
+              <p class="text-parchment">
+                Fiecare piesă izolează o fațetă a ipocriziei moderne, a dogmelor confortabile sau a mecanismelor naturii umane. Iar în Atelier, același tăiș devine piesă personalizată: un roast aniversar care chiar se ține minte sau o reclamă care vinde fără clișee de plastic.
+              </p>
+            </div>
+          </section>
+
+          <!-- Playable Commercial Samples -->
+          <section>
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-cinzel text-sm uppercase tracking-[0.2em] text-goldLight">Mostre comerciale (redabile)</h2>
+              <span class="text-xs text-parchment">Apasă pentru a asculta în player</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${SITE_CONFIG.commercialSamples.map(sample => `
+                <div onclick="playCommercialSample('${sample.id}')" class="cursor-pointer p-4 rounded-2xl bg-charcoal gold-border hover:bg-elevated hover:border-gold/50 transition flex items-center gap-4">
+                  <div class="w-14 h-14 rounded-xl overflow-hidden gold-border shrink-0">
+                    ${renderCoverSVG(sample.coverType, false)}
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <h3 class="font-serif text-lg font-bold text-ivory leading-snug">${escapeHtml(sample.title)}</h3>
+                    <p class="text-xs text-parchment mt-0.5">${escapeHtml(sample.genre)} • ${formatTime(sample.durationSec)}</p>
+                  </div>
+                  <div class="w-9 h-9 rounded-full gold-btn flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+
+          <!-- Collector Wing (Limited Editions / NFT preview) -->
+          <section class="p-6 rounded-2xl bg-gradient-to-br from-elevated via-charcoal to-obsidian gold-border-strong">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-cinzel text-[11px] uppercase tracking-[0.22em] text-gold">Ediții de colecție • În curând</span>
+              <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-gold/15 text-goldLight border border-gold/30">13 sau 26 exemplare</span>
+            </div>
+            <h2 class="font-serif text-2xl font-bold text-ivory mb-2">Certificat digital & „Dosarul ascuns”</h2>
+            <p class="text-xs sm:text-sm text-parchment leading-relaxed mb-4">
+              Fiecare piesă-cheie din arhivă va avea o ediție strict numerotată (13 sau 26 de exemplare), însoțită de fișierul audio WAV lossless, vizualul original și dosarul complet al codurilor și substraturilor ascunse.
+            </p>
+            <form onsubmit="submitWaitlist(event)" class="flex flex-col sm:flex-row gap-2.5">
+              <input id="waitlist-email" type="email" required placeholder="Adresa ta de email pentru acces prioritar..."
+                class="flex-1 px-4 py-2.5 rounded-xl bg-obsidian gold-border text-xs text-ivory focus:outline-none focus:border-gold" />
+              <button type="submit" class="gold-btn px-5 py-2.5 rounded-xl text-xs font-semibold shrink-0">Anunță-mă</button>
+            </form>
+          </section>
+
+          <!-- Social & Contact -->
+          <section class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <a href="${escapeHtml(s.tiktok)}" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-charcoal gold-border hover:border-gold/55 transition flex items-center justify-between">
+              <div>
+                <p class="text-xs font-semibold text-ivory">TikTok</p>
+                <p class="text-[11px] text-parchment">@hereticusrex</p>
+              </div>
+              <span class="text-gold text-sm">↗</span>
+            </a>
+            <a href="${escapeHtml(s.youtube)}" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-charcoal gold-border hover:border-gold/55 transition flex items-center justify-between">
+              <div>
+                <p class="text-xs font-semibold text-ivory">YouTube</p>
+                <p class="text-[11px] text-parchment">Clipuri & arhivă</p>
+              </div>
+              <span class="text-gold text-sm">↗</span>
+            </a>
+            <a href="mailto:${escapeHtml(s.email)}" class="p-4 rounded-2xl bg-charcoal gold-border hover:border-gold/55 transition flex items-center justify-between">
+              <div>
+                <p class="text-xs font-semibold text-ivory">Email direct</p>
+                <p class="text-[11px] text-parchment">${escapeHtml(s.email)}</p>
+              </div>
+              <span class="text-gold text-sm">✉</span>
+            </a>
+          </section>
+        </div>
+      `;
+    }
+
+    function playCommercialSample(sampleId) {
+      state.view = "arhiva";
+      selectTrack(sampleId, true, true);
+      renderNavs();
+      renderCurrentView();
+      renderMobileDrawer();
+      updateMiniPlayer();
+    }
+
+    async function submitWaitlist(e) {
+      e.preventDefault();
+      const input = document.getElementById("waitlist-email");
+      const email = input?.value?.trim();
+      if (!email) return;
+
+      const list = loadJSON(STORAGE_WAITLIST, []);
+      if (!list.includes(email)) {
+        list.push(email);
+        try { localStorage.setItem(STORAGE_WAITLIST, JSON.stringify(list)); } catch {}
+      }
+
+      let emailSent = false;
+      if (SITE_CONFIG.web3formsAccessKey) {
+        try {
+          const res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              access_key: SITE_CONFIG.web3formsAccessKey,
+              subject: "Înscriere Ediții de Colecție — Hereticus Rex",
+              email
+            })
+          });
+          const data = await res.json();
+          if (res.ok && data.success) {
+            emailSent = true;
+          }
+        } catch {}
+      }
+
+      input.value = "";
+      showToast(SITE_CONFIG.web3formsAccessKey
+        ? (emailSent
+            ? "Te-am trecut pe lista prioritară! Cererea a fost trimisă."
+            : "Înscrierea a fost salvată local (conexiune indisponibilă).")
+        : "Te-am trecut pe lista prioritară pentru Edițiile de colecție!");
+    }
+
+    /* =========================================================================
+       MASTER RENDER & INITIALIZATION
+       ========================================================================= */
+    function renderCurrentView() {
+      const main = document.getElementById("app-main");
+      if (state.view === "arhiva") {
+        main.innerHTML = renderArhivaView();
+        requestAnimationFrame(() => scrollToActiveLyric(false));
+      } else if (state.view === "atelier") {
+        main.innerHTML = renderAtelierView();
+      } else if (state.view === "comenzi") {
+        main.innerHTML = renderComenziView();
+      } else if (state.view === "manifest") {
+        main.innerHTML = renderManifestView();
+      }
+    }
+
+    window.addEventListener("hashchange", handleHashRoute);
+    window.addEventListener("resize", () => {
+      renderMobileDrawer();
+      updateMiniPlayer();
+    });
+
+    // Boot
+    handleHashRoute();
+  </script>
+</body>
+</html>
