@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hereticus Rex — Satiră filosofică & adevăruri incomode pe ritm de dans</title>
-  <meta name="description" content="Hereticus Rex — Arhivă de eseuri audio, satiră filosofică, dark cabaret și atelier de piese personalizate pentru cadouri sau branduri." />
+  <title>Hereticus Rex — Filosofie, satiră & adevăruri incomode pe ritm de dans</title>
+  <meta name="description" content="Hereticus Rex — Arhivă de eseuri audio, filosofie, satiră lucidă și atelier de piese personalizate pentru cadouri sau branduri." />
 
   <!-- Google Fonts: Cinzel, Cormorant Garamond, Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -118,9 +118,6 @@
     }
     .ticket-card::after {
       right: -11px;
-    }
-    .ticket-divider {
-      border-left: 1px dashed rgba(212, 175, 55, 0.35);
     }
 
     /* Custom gold range slider */
@@ -368,13 +365,7 @@
 
   <script>
     /* =========================================================================
-       SITE_CONFIG — CONFIGURARE RAPIDĂ PENTRU DEPLOY (GITHUB + VERCEL)
-       -------------------------------------------------------------------------
-       1. web3formsAccessKey: Cheia Web3Forms pentru trimiterea comenzilor și
-          înscrierilor direct pe email.
-       2. socialLinks: Completează cu linkurile tale reale.
-       3. tracks: Adaugă URL-urile .mp3 reale (ex. din folderul /audio pe GitHub
-          sau din Supabase Storage / Cloudflare R2) în câmpul `audioUrl`.
+       SITE_CONFIG — CONFIGURARE CENTRALĂ (GITHUB + VERCEL)
        ========================================================================= */
     const SITE_CONFIG = {
       web3formsAccessKey: "9ae38d0d-2757-4979-a9fb-a87ed0bc5b98",
@@ -671,16 +662,7 @@
           durationSec: 58,
           audioUrl: "",
           coverType: "coffee",
-          lyrics: [
-            { time: 0, text: "Haleluia, s-a făcut espresso," },
-            { time: 7, text: "Lunea are, în sfârșit, un sens!" },
-            { time: 14, text: "Fără sirop de caramel și fraze de congres," },
-            { time: 22, text: "Doar boabe prăjite-n tihnă, cu gustul cel mai dens." },
-            { time: 29, text: "Dacă șeful cere «sinergie» la nouă fix în call," },
-            { time: 37, text: "O dublă de Etiopia îți pune nervii-n bol!" },
-            { time: 44, text: "Nu vindem zâmbete de plastic, ci luciditate-n ceașcă," },
-            { time: 51, text: "Să treci de ședința de luni fără să-ți vină să pleci acasă." }
-          ]
+          lyrics: []
         },
         {
           id: "sample-roast",
@@ -690,149 +672,190 @@
           durationSec: 75,
           audioUrl: "",
           coverType: "cake",
-          lyrics: [
-            { time: 0, text: "Treizeci și cinci de ani pe hartă, și-ncă spui «de luni mă-apuc»," },
-            { time: 9, text: "Ai abonament la sală — dar te duci doar pe Facebook!" },
-            { time: 19, text: "Știi să dai sfaturi la toată lumea, ești filosof de canapea," },
-            { time: 28, text: "Dar când sună ceasul dimineața, negociezi cu perna ta." },
-            { time: 38, text: "La mulți ani, bătrâne rebel — rămâi exact așa, intact," },
-            { time: 47, text: "Că fără glumele tale seci, grupul nostru ar fi-n sevraj!" },
-            { time: 56, text: "Ridicăm paharul sus pentru încă un an de ironii," },
-            { time: 65, text: "Și promitem să nu-ți numărăm firele albe de pe tâmple, zi de zi!" }
-          ]
+          lyrics: []
         }
       ]
     };
 
     /* =========================================================================
-       APPLICATION STATE & PERSISTENCE
+       CONSTANTS & PACKAGES
        ========================================================================= */
     const STORAGE_FAVS = "hrx_favorites_v2";
     const STORAGE_ORDERS = "hrx_orders_v2";
-    const STORAGE_WAITLIST = "hrx_waitlist_v2";
 
     const ORDER_PROCESS_STEPS = [
       {
         title: "Brief trimis",
-        desc: "Detaliile piesei ajung privat pe emailul nostru imediat ce finalizezi configuratorul din Atelier."
+        desc: "Primim detaliile piesei și verificăm fezabilitatea temei și a stilului ales."
       },
       {
         title: "Confirmare & Plată în avans",
-        desc: "Verificăm tema și îți trimitem pe email confirmarea alături de factură / linkul de plată (100% în avans). Lucrul începe imediat după confirmarea plății."
+        desc: "Îți trimitem pe email confirmarea și factura / linkul de plată; lucrul la piesă începe după confirmarea plății (100% în avans)."
       },
       {
         title: "Versuri & Aprobare (2 revizuiri incluse)",
-        desc: "Scriem versurile personalizate în genul și tonul ales, apoi le ajustăm împreună pe email (până la 2 revizuiri incluse) până sună impecabil."
+        desc: "Scriem versurile personalizate și le ajustăm împreună pe email până sună impecabil."
       },
       {
         title: "Producție audio (& vizual)",
-        desc: "Pe baza versurilor aprobate, producem piesa finală (și vizualul animat / fișierul WAV, dacă pachetul ales le include)."
+        desc: "Producem piesa finală pe baza versurilor aprobate și o pregătim la calitate master."
       },
       {
         title: "Livrare finală",
-        desc: "Primești fișierele finale direct pe email, gata de dăruit sau publicat (împreună cu licența comercială, unde este cazul)."
+        desc: "Primești fișierele pe email, gata de dăruit sau publicat (plus licența comercială, unde este cazul)."
       }
     ];
 
-    const PACKAGES = [
-      {
-        id: "pastila",
-        name: "Pastilă 60s",
-        desc: "Ideală pentru Reels, TikTok sau o urare scurtă cu punchline.",
-        pricePrivate: 250,
-        priceCommercial: 450
-      },
-      {
-        id: "completa",
-        name: "Piesă completă 2 min",
-        desc: "Structură completă (strofe + refren + final teatral) și până la 2 revizuiri pe versuri.",
-        pricePrivate: 450,
-        priceCommercial: 750
-      },
-      {
-        id: "complet-vizual",
-        name: "Pachet Complet + Vizual & Drepturi",
-        desc: "Piesă 2 min, vizual animat vertical/landscape, fișier WAV și licență extinsă.",
-        pricePrivate: 950,
-        priceCommercial: 1450
-      }
-    ];
+    const PACKAGES = {
+      Cadou: [
+        {
+          id: "pastila-privat",
+          name: "Pastilă 60s",
+          desc: "60 secunde • Format ideal pentru cadou rapid sau social media (uz privat)",
+          price: 250,
+          icon: "♛"
+        },
+        {
+          id: "completa-privat",
+          name: "Piesă completă",
+          desc: "2 minute • Structură completă, versuri personalizate + audio master",
+          price: 450,
+          icon: "♪"
+        },
+        {
+          id: "premium-privat",
+          name: "Pachet Complet + Vizual",
+          desc: "Piesă completă + clip vertical 9:16 cu versuri sincronizate",
+          price: 950,
+          icon: "✦"
+        }
+      ],
+      "Reclamă": [
+        {
+          id: "spot-comercial",
+          name: "Spot satiric 45–60s",
+          desc: "Reclamă audio memorabilă pentru social media / radio + licență comercială",
+          price: 450,
+          icon: "♛"
+        },
+        {
+          id: "imn-comercial",
+          name: "Imn de brand complet",
+          desc: "Piesă completă ~2 min + drepturi de utilizare comercială pe canalele firmei",
+          price: 750,
+          icon: "♪"
+        },
+        {
+          id: "business-complet",
+          name: "Pachet Business (+ Vizual)",
+          desc: "Piesă completă + vizual animat 9:16/16:9 + licență comercială extinsă",
+          price: 1450,
+          icon: "✦"
+        }
+      ]
+    };
 
     const GENRES = [
-      { id: "Funk luminos", desc: "Groove cald, bas elastic, contrast ironic" },
-      { id: "Electro-Tango", desc: "Dramatic, teatral, pași calculați" },
-      { id: "Reggae-Pop", desc: "Relaxat, tăios, refren lipicios" },
-      { id: "Dark Cabaret", desc: "Pian noir, satiră elegantă, atmosferă de scenă" },
-      { id: "Electro-Swing", desc: "Energic, retro-modern, ideal pentru petreceri" },
-      { id: "Fanfară balcanică", desc: "Alămuri explozive, comedie pură" }
+      { id: "Funk luminos", hint: "Groove energic, contrast puternic cu ironia versurilor" },
+      { id: "Reggae-Soul", hint: "Cald, profund, cu frazare clară și ritm hipnotic" },
+      { id: "Electro-Tango", hint: "Dramatic, cinematografic, eleganță tăioasă" },
+      { id: "Dark Cabaret", hint: "Teatral, intens, atmosferă nocturnă de scenă" },
+      { id: "Electro-Swing", hint: "Spumos, retro-modern, excelent pentru roast-uri și reclame" },
+      { id: "Dark Trip-Hop", hint: "Minimalist, urban, spoken-word și atmosferă rece" }
     ];
 
     const TONES = [
-      { id: "Ironie fină", desc: "Elegant, cu dublu sens, ca în «Crăciun Troian»" },
-      { id: "Comedie absurdă", desc: "Situații de zi cu zi duse la extrem, ca în «Haleluia»" },
-      { id: "Acid & tăios", desc: "Direct, fără anestezie, ca în «Toxic»" },
-      { id: "Manifest serios", desc: "Dens, filosofic, memorabil, ca în «Rex»" }
+      { id: "Ironie fină", desc: "Elegant, cu dublu sens și oglindă lucidă — fără vulgaritate." },
+      { id: "Comedie absurdă", desc: "Situații reale duse la extrem cu umor vizual și ritm luminos." },
+      { id: "Acid & tăios", desc: "Direct, incisiv, adevăruri spuse fără anestezie." },
+      { id: "Filosofic / Solemn", desc: "Conceptual, cu rezonanță poetică și profunzime." }
     ];
 
+    /* =========================================================================
+       STORAGE & APPLICATION STATE
+       ========================================================================= */
     function loadJSON(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
-      } catch {
+      } catch (err) {
         return fallback;
+      }
+    }
+
+    function saveJSON(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (err) {
+        // Ignore storage quota / private mode issues
       }
     }
 
     const state = {
       view: "arhiva",
-      category: "Toate",
+      categoryFilter: "Toate",
       searchQuery: "",
       favorites: new Set(loadJSON(STORAGE_FAVS, ["112", "hand"])),
-      orders: loadJSON(STORAGE_ORDERS, []).filter(o => o && o.id !== "HRX-2026-014"),
-      selectedOrderId: null,
+      orders: loadJSON(STORAGE_ORDERS, []),
 
-      // Player state
+      // Audio / Player state
       currentTrackId: SITE_CONFIG.tracks[0].id,
       isPlaying: false,
       currentTime: 0,
       volume: 0.85,
-      mobileDrawerOpen: false,
       activeLyricIndex: 0,
       manualScrollPaused: false,
-      manualScrollTimeoutId: null,
       isProgrammaticScroll: false,
-      localAudioMap: {},
-      realDurationMap: {},
-      timerId: null,
+      mobileDrawerOpen: false,
+      localAudioUrls: {},
+      realDurations: {},
+      failedRealAudioIds: new Set(),
+      simIntervalId: null,
+      rafId: null,
 
       // Quote Card Modal state
-      quoteModalOpen: false,
       selectedLyricIndices: [0, 1],
-      quoteTheme: "obsidian", // 'obsidian' | 'crimson'
+      quoteTheme: "obsidian",
 
       // Atelier Wizard state
       wizardStep: 1,
+      isSubmitting: false,
       wizard: {
-        scope: "privat", // 'privat' | 'comercial'
-        packageId: "completa",
+        purpose: "Cadou",
+        packageId: "completa-privat",
         genre: "Funk luminos",
         tone: "Ironie fină",
         recipient: "",
         details: "",
         keywords: "",
         avoid: "",
-        clientName: "",
-        clientEmail: "",
-        needsInvoice: false,
-        cui: ""
-      },
-      isSubmittingOrder: false
+        email: ""
+      }
     };
-    state.selectedOrderId = state.orders[0]?.id || null;
 
     /* =========================================================================
-       HELPERS
+       UTILITIES
        ========================================================================= */
+    function isDesktop() {
+      return window.innerWidth >= 900;
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(Number(sec) || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? "0" : ""}${r}`;
+    }
+
     function getAllPlayableTracks() {
       return [...SITE_CONFIG.tracks, ...SITE_CONFIG.commercialSamples];
     }
@@ -841,556 +864,548 @@
       return getAllPlayableTracks().find(t => t.id === id) || SITE_CONFIG.tracks[0];
     }
 
-    function escapeHtml(str = "") {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function getTrackAudioSource(track) {
+      if (!track) return "";
+      if (state.localAudioUrls[track.id]) return state.localAudioUrls[track.id];
+      if (track.audioUrl && !state.failedRealAudioIds.has(track.id)) return track.audioUrl;
+      return "";
     }
 
-    function formatTime(sec) {
-      const s = Math.max(0, Math.floor(sec || 0));
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return `${m}:${r < 10 ? "0" : ""}${r}`;
+    function getTrackDuration(track) {
+      if (!track) return 0;
+      if (state.realDurations[track.id] && isFinite(state.realDurations[track.id])) {
+        return state.realDurations[track.id];
+      }
+      return track.durationSec || 60;
     }
 
-    function isDesktop() {
-      return window.innerWidth >= 900;
-    }
-
-    function saveFavorites() {
-      try {
-        localStorage.setItem(STORAGE_FAVS, JSON.stringify([...state.favorites]));
-      } catch {}
-    }
-
-    function saveOrders() {
-      try {
-        localStorage.setItem(STORAGE_ORDERS, JSON.stringify(state.orders));
-      } catch {}
+    function computeActiveLyricIndex(track, timeSec) {
+      if (!track || !Array.isArray(track.lyrics) || track.lyrics.length === 0) return -1;
+      let active = 0;
+      for (let i = 0; i < track.lyrics.length; i++) {
+        if (timeSec + 0.12 >= track.lyrics[i].time) active = i;
+        else break;
+      }
+      return active;
     }
 
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById("toast");
-      const txt = document.getElementById("toast-msg");
-      if (!el || !txt) return;
-      txt.textContent = msg;
+      const textEl = document.getElementById("toast-msg");
+      if (!el || !textEl) return;
+      textEl.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+      toastTimer = setTimeout(() => {
+        el.classList.add("hidden");
+      }, 2800);
     }
 
-    function copyTextToClipboard(text, successMsg = "Copiat în clipboard") {
+    function copyTextToClipboard(text, successMsg = "Copiat în clipboard.") {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
       try {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
         document.execCommand("copy");
-        document.body.removeChild(ta);
         showToast(successMsg);
-      } catch {
-        showToast("Nu s-a putut copia automat.");
+      } catch (err) {
+        showToast("Nu s-a putut copia textul.");
       }
+      document.body.removeChild(ta);
     }
 
     /* =========================================================================
-       BESPOKE DARK-GOLD GEOMETRIC SVG EMBLEMS
+       CUSTOM INLINE SVG COVER GENERATOR
        ========================================================================= */
     function renderCoverSVG(type, large = false) {
-      const stroke = "#D4AF37";
-      const soft = "rgba(212, 175, 55, 0.25)";
-      const icons = {
-        crown: `
-          <circle cx="50" cy="50" r="40" fill="none" stroke="${soft}" stroke-width="1" stroke-dasharray="3 3"/>
-          <path d="M24 66h52M27 60l5-26 18 13 18-13 5 26H27z" fill="rgba(212,175,55,0.12)" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
-          <circle cx="50" cy="27" r="3" fill="${stroke}"/>
-          <circle cx="32" cy="30" r="2.2" fill="${stroke}"/>
-          <circle cx="68" cy="30" r="2.2" fill="${stroke}"/>
-        `,
-        clock: `
-          <circle cx="50" cy="50" r="34" fill="rgba(212,175,55,0.06)" stroke="${stroke}" stroke-width="1.8"/>
-          <circle cx="50" cy="50" r="26" fill="none" stroke="${soft}" stroke-width="1" stroke-dasharray="2 4"/>
-          <path d="M50 50V30M50 50l14 9" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="50" cy="50" r="3" fill="${stroke}"/>
-        `,
-        eye: `
-          <polygon points="50,18 82,74 18,74" fill="rgba(212,175,55,0.08)" stroke="${stroke}" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M32 56c6-9 30-9 36 0-6 9-30 9-36 0z" fill="none" stroke="${stroke}" stroke-width="1.6"/>
-          <circle cx="50" cy="56" r="4.5" fill="${stroke}"/>
-        `,
-        trojan: `
-          <rect x="24" y="24" width="52" height="52" rx="6" fill="none" stroke="${soft}" stroke-width="1.2" transform="rotate(45 50 50)"/>
-          <path d="M34 68V44l10-14 14 4-4 10 10 4v20H34z" fill="rgba(212,175,55,0.12)" stroke="${stroke}" stroke-width="1.8" stroke-linejoin="round"/>
-          <circle cx="40" cy="72" r="4" fill="none" stroke="${stroke}" stroke-width="1.6"/>
-          <circle cx="58" cy="72" r="4" fill="none" stroke="${stroke}" stroke-width="1.6"/>
-        `,
-        lamp: `
-          <circle cx="50" cy="50" r="36" fill="none" stroke="${soft}" stroke-width="1.2" stroke-dasharray="5 3"/>
-          <path d="M30 60c0 8 8 12 20 12s20-4 20-12l8-6H26l4 6z" fill="rgba(212,175,55,0.12)" stroke="${stroke}" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M68 48c0-7 6-13 6-13s6 6 6 13a6 6 0 01-12 0z" fill="${stroke}"/>
-        `,
-        astrolabe: `
-          <circle cx="50" cy="50" r="36" fill="none" stroke="${stroke}" stroke-width="1.5"/>
-          <circle cx="50" cy="50" r="24" fill="none" stroke="${soft}" stroke-width="1.2"/>
-          <ellipse cx="50" cy="50" rx="36" ry="14" fill="none" stroke="${stroke}" stroke-width="1.2" transform="rotate(-25 50 50)"/>
-          <circle cx="50" cy="50" r="5" fill="${stroke}"/>
-          <circle cx="80" cy="24" r="2.8" fill="#F3D27A"/>
-        `,
-        lens: `
-          <circle cx="50" cy="50" r="32" fill="rgba(212,175,55,0.08)" stroke="${stroke}" stroke-width="1.8"/>
-          <path d="M18 50h64M50 18v64" stroke="${soft}" stroke-width="1"/>
-          <ellipse cx="50" cy="50" rx="14" ry="30" fill="none" stroke="${stroke}" stroke-width="1.5"/>
-          <circle cx="50" cy="50" r="4" fill="${stroke}"/>
-        `,
-        void: `
-          <circle cx="50" cy="50" r="34" fill="none" stroke="${stroke}" stroke-width="1.4"/>
-          <circle cx="50" cy="50" r="22" fill="none" stroke="${soft}" stroke-width="1.2"/>
-          <circle cx="50" cy="50" r="10" fill="rgba(212,175,55,0.16)" stroke="${stroke}" stroke-width="1.5"/>
-          <text x="50" y="54" text-anchor="middle" fill="${stroke}" font-family="Cinzel, serif" font-size="11" font-weight="600">112</text>
-        `,
-        coffee: `
-          <path d="M30 42h32v18a14 14 0 01-14 14h-4a14 14 0 01-14-14V42z" fill="rgba(212,175,55,0.12)" stroke="${stroke}" stroke-width="1.8"/>
-          <path d="M62 46h6a6 6 0 010 12h-6" fill="none" stroke="${stroke}" stroke-width="1.8"/>
-          <path d="M39 34c0-4 3-5 3-9M49 34c0-4 3-5 3-9" stroke="${stroke}" stroke-width="1.6" stroke-linecap="round"/>
-        `,
-        cake: `
-          <rect x="26" y="48" width="48" height="24" rx="4" fill="rgba(212,175,55,0.12)" stroke="${stroke}" stroke-width="1.8"/>
-          <path d="M26 58c6 4 12-4 18 0s12-4 18 0 8-2 12 0" fill="none" stroke="${stroke}" stroke-width="1.5"/>
-          <path d="M40 48V34M50 48V30M60 48V34" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="50" cy="25" r="2.5" fill="#F3D27A"/>
-        `
-      };
-      return `
-        <svg viewBox="0 0 100 100" class="w-full h-full bg-obsidian" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="g-${type}-${large ? 'l' : 's'}" cx="50%" cy="40%" r="65%">
-              <stop offset="0%" stop-color="rgba(212,175,55,0.20)"/>
-              <stop offset="100%" stop-color="rgba(9,9,13,1)"/>
-            </radialGradient>
-          </defs>
-          <rect width="100" height="100" fill="url(#g-${type}-${large ? 'l' : 's'})"/>
-          ${icons[type] || icons.crown}
-        </svg>
+      const uid = `g_${type}_${Math.random().toString(36).slice(2, 7)}`;
+      const base = `
+        <defs>
+          <radialGradient id="${uid}" cx="50%" cy="42%" r="68%">
+            <stop offset="0%" stop-color="#2D2412" />
+            <stop offset="60%" stop-color="#121118" />
+            <stop offset="100%" stop-color="#07070A" />
+          </radialGradient>
+        </defs>
+        <rect width="200" height="200" fill="url(#${uid})" />
       `;
+
+      let motif = "";
+      switch (type) {
+        case "crown":
+          motif = `
+            <g stroke="#D4AF37" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M100 22 V42 M48 38 L62 56 M152 38 L138 56" stroke-opacity="0.35" stroke-width="1.6"/>
+              <path d="M38 142 L52 78 L80 104 L100 58 L120 104 L148 78 L162 142 Z" fill="rgba(212,175,55,0.14)" stroke-width="2.6"/>
+              <rect x="38" y="142" width="124" height="14" rx="4" fill="rgba(212,175,55,0.22)" stroke-width="2"/>
+              <circle cx="100" cy="52" r="5" fill="#F3D27A"/>
+              <circle cx="52" cy="72" r="4" fill="#F3D27A"/>
+              <circle cx="148" cy="72" r="4" fill="#F3D27A"/>
+              <circle cx="100" cy="120" r="6" fill="#8B1E24" stroke="#F3D27A" stroke-width="1.5"/>
+            </g>`;
+          break;
+        case "clock":
+          motif = `
+            <g stroke="#D4AF37" fill="none" stroke-linecap="round">
+              <circle cx="100" cy="100" r="64" stroke-width="2.2" stroke-opacity="0.88"/>
+              <circle cx="100" cy="100" r="50" stroke-width="1.1" stroke-dasharray="4 6" stroke-opacity="0.5"/>
+              <path d="M100 44 V54 M100 146 V156 M44 100 H54 M146 100 H156" stroke-width="2"/>
+              <path d="M100 100 L100 62 M100 100 L128 116" stroke-width="2.6" stroke="#F3D27A"/>
+              <circle cx="100" cy="100" r="5" fill="#D4AF37"/>
+              <path d="M142 50 L122 72 L129 83 L109 104 L117 118 L92 150" stroke="#8B1E24" stroke-width="2"/>
+            </g>`;
+          break;
+        case "eye":
+          motif = `
+            <g stroke="#D4AF37" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M100 32 L166 150 H34 Z" fill="rgba(212,175,55,0.08)" stroke-width="2.2"/>
+              <path d="M62 114 Q100 84 138 114 Q100 144 62 114 Z" stroke-width="2.1"/>
+              <circle cx="100" cy="114" r="11" fill="rgba(212,175,55,0.24)" stroke-width="2"/>
+              <circle cx="100" cy="114" r="4" fill="#F3D27A"/>
+            </g>`;
+          break;
+        case "trojan":
+          motif = `
+            <g stroke="#D4AF37" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="100,24 176,100 100,176 24,100" fill="rgba(212,175,55,0.07)" stroke-width="2"/>
+              <polygon points="100,42 158,100 100,158 42,100" stroke-width="1" stroke-opacity="0.45"/>
+              <path d="M72 132 L78 96 L94 74 L118 68 L130 82 L118 92 L124 132 M78 116 H122" stroke-width="2.4" stroke="#F3D27A"/>
+              <circle cx="82" cy="138" r="6" stroke-width="2"/>
+              <circle cx="118" cy="138" r="6" stroke-width="2"/>
+              <circle cx="114" cy="78" r="2.2" fill="#8B1E24" stroke="none"/>
+            </g>`;
+          break;
+        case "lamp":
+          motif = `
+            <g stroke="#D4AF37" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="100" cy="100" r="62" stroke-dasharray="2 7" stroke-opacity="0.45" stroke-width="1.8"/>
+              <path d="M56 124 C56 104 82 98 112 102 L144 108 L134 128 C118 136 74 136 56 124 Z" fill="rgba(212,175,55,0.16)" stroke-width="2.2"/>
+              <path d="M56 118 C42 114 42 98 58 102" stroke-width="2"/>
+              <path d="M142 102 C148 86 144 74 138 66 C132 76 132 90 142 102 Z" fill="#F3D27A" stroke="#F3D27A" stroke-width="1.5"/>
+              <path d="M62 152 Q100 164 138 152" stroke="#8B1E24" stroke-width="2"/>
+            </g>`;
+          break;
+        case "astrolabe":
+          motif = `
+            <g stroke="#D4AF37" fill="none" stroke-linecap="round">
+              <circle cx="100" cy="100" r="60" stroke-width="2"/>
+              <circle cx="100" cy="100" r="42" stroke-width="1.2" stroke-opacity="0.6"/>
+              <circle cx="100" cy="100" r="14" fill="rgba(212,175,55,0.2)" stroke-width="1.8"/>
+              <path d="M100 40 V160 M40 100 H160 M58 58 L142 142 M142 58 L58 142" stroke-opacity="0.35" stroke-width="1"/>
+              <circle cx="164" cy="160" r="5" fill="#8B1E24" stroke="#F3D27A" stroke-width="1.5"/>
+            </g>`;
+          break;
+        case "lens":
+          motif = `
+            <g stroke="#D4AF37" fill="none" stroke-linecap="round">
+              <circle cx="100" cy="100" r="54" stroke-width="2.2" fill="rgba(212,175,55,0.06)"/>
+              <path d="M100 28 V172" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.6"/>
+              <path d="M68 68 Q100 100 68 132 M132 68 Q100 100 132 132" stroke-width="2" stroke="#F3D27A"/>
+              <circle cx="100" cy="100" r="8" fill="#D4AF37"/>
+            </g>`;
+          break;
+        case "void":
+          motif = `
+            <g stroke="#D4AF37" fill="none" stroke-linecap="round">
+              <circle cx="100" cy="100" r="64" stroke-width="1.5" stroke-opacity="0.5"/>
+              <circle cx="100" cy="100" r="44" stroke-width="2"/>
+              <circle cx="100" cy="100" r="24" stroke-width="1.2" stroke-dasharray="3 4"/>
+              <circle cx="100" cy="100" r="5" fill="#F3D27A"/>
+            </g>`;
+          break;
+        case "coffee":
+          motif = `
+            <g stroke="#D4AF37" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M58 92 H132 V128 C132 146 116 156 95 156 C74 156 58 146 58 128 Z" fill="rgba(212,175,55,0.14)" stroke-width="2.2"/>
+              <path d="M132 100 H144 C152 100 156 106 156 114 C156 122 152 128 144 128 H132" stroke-width="2.2"/>
+              <path d="M78 76 C74 66 84 60 80 50 M96 76 C92 66 102 60 98 50 M114 76 C110 66 120 60 116 50" stroke-width="2" stroke="#F3D27A"/>
+            </g>`;
+          break;
+        default:
+          motif = `
+            <g stroke="#D4AF37" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="52" y="104" width="96" height="46" rx="8" fill="rgba(212,175,55,0.14)" stroke-width="2.2"/>
+              <path d="M52 120 Q76 132 100 120 Q124 108 148 120" stroke-width="2"/>
+              <path d="M78 104 V82 M100 104 V76 M122 104 V82" stroke-width="2.2"/>
+              <circle cx="78" cy="74" r="4" fill="#F3D27A"/>
+              <circle cx="100" cy="68" r="4" fill="#F3D27A"/>
+              <circle cx="122" cy="74" r="4" fill="#F3D27A"/>
+            </g>`;
+      }
+
+      return `<svg viewBox="0 0 200 200" class="w-full h-full block">${base}${motif}</svg>`;
     }
 
     /* =========================================================================
-       AUDIO & SYNCHRONIZED LYRICS ENGINE (+ MEDIA SESSION API)
+       AUDIO & SYNCHRONIZATION ENGINE (REAL MP3 + AUTOMATIC PREVIEW FALLBACK)
        ========================================================================= */
     const realAudio = document.getElementById("real-audio");
     const localAudioInput = document.getElementById("local-audio-input");
     realAudio.volume = state.volume;
 
-    function getTrackAudioSource(track) {
-      return state.localAudioMap[track.id] || track.audioUrl || "";
-    }
-
-    function getTrackDuration(track) {
-      return state.realDurationMap[track.id] || track.durationSec;
-    }
-
-    function getScaledLyricTime(track, idx) {
-      const item = track.lyrics[idx];
-      if (!item) return 0;
-      const realDur = state.realDurationMap[track.id];
-      if (realDur && track.durationSec > 0) {
-        return (item.time / track.durationSec) * realDur;
-      }
-      return item.time;
-    }
-
-    function computeActiveLyricIndex(track, time) {
-      if (!track?.lyrics?.length) return 0;
-      let active = 0;
-      for (let i = 0; i < track.lyrics.length; i++) {
-        if (time >= getScaledLyricTime(track, i) - 0.08) {
-          active = i;
-        } else {
-          break;
-        }
-      }
-      return active;
-    }
-
-    function updateMediaSession(track) {
-      if (!("mediaSession" in navigator) || !track) return;
-      try {
-        navigator.mediaSession.metadata = new MediaMetadata({
-          title: track.title,
-          artist: "Hereticus Rex",
-          album: `${track.category} • ${track.genre}`
-        });
-        navigator.mediaSession.setActionHandler("play", () => { if (!state.isPlaying) togglePlayPause(); });
-        navigator.mediaSession.setActionHandler("pause", () => { if (state.isPlaying) togglePlayPause(); });
-        navigator.mediaSession.setActionHandler("previoustrack", () => prevTrack());
-        navigator.mediaSession.setActionHandler("nexttrack", () => nextTrack());
-      } catch {}
-    }
-
     realAudio.addEventListener("loadedmetadata", () => {
       if (state.currentTrackId && realAudio.duration && isFinite(realAudio.duration)) {
-        state.realDurationMap[state.currentTrackId] = realAudio.duration;
-        updatePlayerProgressUI(true);
+        state.realDurations[state.currentTrackId] = realAudio.duration;
+        syncPlayerDOM(false);
       }
     });
 
     realAudio.addEventListener("timeupdate", () => {
       const track = getTrackById(state.currentTrackId);
-      if (track && getTrackAudioSource(track)) {
+      if (track && getTrackAudioSource(track) && !realAudio.paused) {
         state.currentTime = realAudio.currentTime;
-        updatePlayerProgressUI(false);
+        syncPlayerDOM(false);
       }
     });
 
-    realAudio.addEventListener("ended", () => nextTrack());
+    realAudio.addEventListener("ended", () => {
+      nextTrack();
+    });
+
+    realAudio.addEventListener("error", () => {
+      // If an MP3 is missing (e.g. in local preview sandbox), fall back cleanly to simulated timer
+      const track = getTrackById(state.currentTrackId);
+      if (track && !state.localAudioUrls[track.id] && state.isPlaying) {
+        state.failedRealAudioIds.add(track.id);
+        startSimLoop();
+      }
+    });
 
     localAudioInput.addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
+      const file = e.target.files && e.target.files[0];
       if (!file || !state.currentTrackId) return;
+      const track = getTrackById(state.currentTrackId);
       const url = URL.createObjectURL(file);
-      state.localAudioMap[state.currentTrackId] = url;
-      delete state.realDurationMap[state.currentTrackId];
+      state.localAudioUrls[track.id] = url;
+      state.failedRealAudioIds.delete(track.id);
+      stopLoops();
       realAudio.src = url;
-      realAudio.dataset.loadedSrc = url;
       realAudio.currentTime = 0;
       state.currentTime = 0;
       state.activeLyricIndex = 0;
       state.manualScrollPaused = false;
       state.isPlaying = true;
-      clearInterval(state.timerId);
-      realAudio.play().catch(() => {});
-      updateMediaSession(getTrackById(state.currentTrackId));
+      realAudio.play().then(() => startRealAudioRAF()).catch(() => {});
       showToast(`Audio încărcat: ${file.name}`);
-      renderActivePlayer();
+      renderCurrentView();
+      renderMobileDrawer();
       updateMiniPlayer();
       localAudioInput.value = "";
     });
-
-    function startSimulatedTimer() {
-      clearInterval(state.timerId);
-      state.timerId = setInterval(() => {
-        if (!state.isPlaying || !state.currentTrackId) return;
-        const track = getTrackById(state.currentTrackId);
-        if (getTrackAudioSource(track)) return;
-        state.currentTime += 0.1;
-        if (state.currentTime >= track.durationSec) {
-          nextTrack();
-          return;
-        }
-        updatePlayerProgressUI(false);
-      }, 100);
-    }
-
-    function selectTrack(trackId, autoPlay = true, openMobileDrawer = true) {
-      const isSame = state.currentTrackId === trackId;
-      state.currentTrackId = trackId;
-      const track = getTrackById(trackId);
-
-      if (!isSame) {
-        state.currentTime = 0;
-        state.activeLyricIndex = 0;
-        state.manualScrollPaused = false;
-        state.selectedLyricIndices = [0, Math.min(1, track.lyrics.length - 1)];
-        realAudio.pause();
-        const src = getTrackAudioSource(track);
-        if (src) {
-          realAudio.src = src;
-          realAudio.dataset.loadedSrc = src;
-          realAudio.currentTime = 0;
-        }
-      }
-
-      if (autoPlay) {
-        state.isPlaying = true;
-        const src = getTrackAudioSource(track);
-        if (src) {
-          if (realAudio.dataset.loadedSrc !== src) {
-            realAudio.src = src;
-            realAudio.dataset.loadedSrc = src;
-          }
-          realAudio.play().catch(() => {});
-          clearInterval(state.timerId);
-          updateMediaSession(track);
-        } else {
-          startSimulatedTimer();
-        }
-      }
-
-      if (!isDesktop() && openMobileDrawer) {
-        state.mobileDrawerOpen = true;
-      }
-
-      if (state.view === "arhiva") {
-        history.replaceState(null, "", `#arhiva/${track.id}`);
-      }
-
-      renderCurrentView();
-      renderMobileDrawer();
-      updateMiniPlayer();
-    }
-
-    function togglePlayPause() {
-      const track = getTrackById(state.currentTrackId);
-      state.isPlaying = !state.isPlaying;
-      const src = getTrackAudioSource(track);
-      if (state.isPlaying) {
-        if (src) {
-          if (realAudio.dataset.loadedSrc !== src) {
-            realAudio.src = src;
-            realAudio.dataset.loadedSrc = src;
-          }
-          realAudio.play().catch(() => {});
-          updateMediaSession(track);
-        } else {
-          startSimulatedTimer();
-        }
-      } else {
-        if (src) realAudio.pause();
-        clearInterval(state.timerId);
-      }
-      renderActivePlayer();
-      updateMiniPlayer();
-    }
-
-    function prevTrack() {
-      const list = SITE_CONFIG.tracks;
-      const idx = list.findIndex(t => t.id === state.currentTrackId);
-      const prevIdx = idx <= 0 ? list.length - 1 : idx - 1;
-      selectTrack(list[prevIdx].id, true, state.mobileDrawerOpen);
-    }
-
-    function nextTrack() {
-      const list = SITE_CONFIG.tracks;
-      const idx = list.findIndex(t => t.id === state.currentTrackId);
-      const nextIdx = idx === -1 || idx >= list.length - 1 ? 0 : idx + 1;
-      selectTrack(list[nextIdx].id, true, state.mobileDrawerOpen);
-    }
-
-    function seekTrack(sec) {
-      const track = getTrackById(state.currentTrackId);
-      state.currentTime = Number(sec);
-      if (getTrackAudioSource(track)) {
-        realAudio.currentTime = state.currentTime;
-      }
-      updatePlayerProgressUI(true);
-    }
-
-    function setVolume(val) {
-      state.volume = Number(val);
-      realAudio.volume = state.volume;
-    }
-
-    function seekToLyric(idx) {
-      const track = getTrackById(state.currentTrackId);
-      const target = getScaledLyricTime(track, idx);
-      state.currentTime = target;
-      state.activeLyricIndex = idx;
-      state.manualScrollPaused = false;
-      clearTimeout(state.manualScrollTimeoutId);
-
-      const src = getTrackAudioSource(track);
-      if (src) {
-        realAudio.currentTime = target;
-        if (!state.isPlaying) {
-          state.isPlaying = true;
-          realAudio.play().catch(() => {});
-        }
-      } else if (!state.isPlaying) {
-        state.isPlaying = true;
-        startSimulatedTimer();
-      }
-
-      renderActivePlayer();
-      scrollToActiveLyric(true);
-      updateMiniPlayer();
-    }
-
-    function getActiveLyricsViewport() {
-      if (!isDesktop() && state.mobileDrawerOpen) {
-        return document.getElementById("mobile-lyrics-viewport");
-      }
-      return document.getElementById("desktop-lyrics-viewport");
-    }
-
-    function scrollToActiveLyric(force = false) {
-      const viewport = getActiveLyricsViewport();
-      if (!viewport) return;
-      if (!force && state.manualScrollPaused) return;
-      const activeEl = viewport.querySelector(`[data-lyric-idx="${state.activeLyricIndex}"]`);
-      if (!activeEl) return;
-
-      const targetTop = activeEl.offsetTop - (viewport.clientHeight / 2) + (activeEl.clientHeight / 2);
-      state.isProgrammaticScroll = true;
-      viewport.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
-      setTimeout(() => { state.isProgrammaticScroll = false; }, 420);
-    }
-
-    function onLyricsManualScroll() {
-      if (state.isProgrammaticScroll) return;
-      state.manualScrollPaused = true;
-      document.querySelectorAll(".resync-lyrics-btn").forEach(btn => btn.classList.remove("hidden"));
-
-      clearTimeout(state.manualScrollTimeoutId);
-      state.manualScrollTimeoutId = setTimeout(() => {
-        if (state.manualScrollPaused && state.isPlaying) {
-          resyncLyricsNow();
-        }
-      }, 5000);
-    }
-
-    function resyncLyricsNow() {
-      state.manualScrollPaused = false;
-      clearTimeout(state.manualScrollTimeoutId);
-      document.querySelectorAll(".resync-lyrics-btn").forEach(btn => btn.classList.add("hidden"));
-      scrollToActiveLyric(true);
-    }
-
-    function updatePlayerProgressUI(forceScroll = false) {
-      const track = getTrackById(state.currentTrackId);
-      const dur = getTrackDuration(track);
-      const pct = Math.min(100, (state.currentTime / dur) * 100);
-
-      const miniProg = document.getElementById("mini-progress");
-      if (miniProg) miniProg.style.width = `${pct}%`;
-
-      document.querySelectorAll(".player-slider").forEach(sl => {
-        sl.max = Math.floor(dur);
-        sl.value = Math.floor(state.currentTime);
-      });
-      document.querySelectorAll(".player-cur-time").forEach(el => el.textContent = formatTime(state.currentTime));
-      document.querySelectorAll(".player-dur-time").forEach(el => el.textContent = formatTime(dur));
-
-      const newIdx = computeActiveLyricIndex(track, state.currentTime);
-      const changed = newIdx !== state.activeLyricIndex;
-      state.activeLyricIndex = newIdx;
-
-      document.querySelectorAll(".lyrics-viewport .lyric-line").forEach(node => {
-        const idx = Number(node.dataset.lyricIdx);
-        const dot = node.querySelector(".lyric-dot-wrap");
-        node.classList.remove("lyric-active", "lyric-past", "lyric-upcoming");
-        if (idx === newIdx) {
-          node.classList.add("lyric-active");
-          if (dot) dot.classList.remove("opacity-0");
-        } else if (idx < newIdx) {
-          node.classList.add("lyric-past");
-          if (dot) dot.classList.add("opacity-0");
-        } else {
-          node.classList.add("lyric-upcoming");
-          if (dot) dot.classList.add("opacity-0");
-        }
-      });
-
-      if (changed || forceScroll) {
-        scrollToActiveLyric(forceScroll);
-      }
-    }
-
-    function updateMiniPlayer() {
-      const bar = document.getElementById("mini-player");
-      const track = getTrackById(state.currentTrackId);
-      const showMini = state.isPlaying && (
-        state.view !== "arhiva" || (!isDesktop() && !state.mobileDrawerOpen)
-      );
-
-      if (!showMini || !track) {
-        bar.classList.add("hidden");
-        return;
-      }
-
-      bar.classList.remove("hidden");
-      document.getElementById("mini-artwork").innerHTML = renderCoverSVG(track.coverType, false);
-      document.getElementById("mini-title").textContent = track.title;
-      document.getElementById("mini-subtitle").textContent = `${track.category} • ${track.genre}`;
-      document.getElementById("mini-play-btn").innerHTML = state.isPlaying
-        ? `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`
-        : `<svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
-    }
-
-    function openCurrentTrackPlayer() {
-      state.view = "arhiva";
-      if (!isDesktop()) {
-        state.mobileDrawerOpen = true;
-      }
-      history.replaceState(null, "", `#arhiva/${state.currentTrackId}`);
-      renderNavs();
-      renderCurrentView();
-      renderMobileDrawer();
-      updateMiniPlayer();
-    }
-
-    function toggleFavorite(trackId, e) {
-      if (e) e.stopPropagation();
-      if (state.favorites.has(trackId)) {
-        state.favorites.delete(trackId);
-        showToast("Eliminată de la favorite");
-      } else {
-        state.favorites.add(trackId);
-        showToast("Adăugată la favorite");
-      }
-      saveFavorites();
-      renderCurrentView();
-      renderMobileDrawer();
-    }
-
-    function copyTrackLink(trackId) {
-      const url = `${window.location.origin}${window.location.pathname}#arhiva/${trackId}`;
-      copyTextToClipboard(url, "Linkul piesei a fost copiat");
-    }
 
     function triggerLocalAudioUpload() {
       localAudioInput.click();
     }
 
-    /* =========================================================================
-       NAVIGATION & URL HASH DEEP LINKING
-       ========================================================================= */
-    const NAV_ITEMS = [
-      { id: "arhiva", label: "Arhivă", icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>` },
-      { id: "atelier", label: "Atelier", icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>` },
-      { id: "comenzi", label: "Comenzi", icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>` },
-      { id: "manifest", label: "Manifest", icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>` }
-    ];
-
-    function renderNavs() {
-      const desktopNav = document.getElementById("desktop-nav");
-      desktopNav.innerHTML = NAV_ITEMS.map(item => {
-        const active = state.view === item.id;
-        return `
-          <button onclick="navigate('${item.id}')" class="px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition ${
-            active
-              ? "bg-gold/20 text-goldLight border border-gold/45"
-              : "text-parchment hover:text-ivory border border-transparent"
-          }">
-            ${item.label}
-          </button>`;
-      }).join("");
-
-      const mobileNav = document.getElementById("mobile-bottom-nav");
-      mobileNav.innerHTML = NAV_ITEMS.map(item => {
-        const active = state.view === item.id;
-        return `
-          <button onclick="navigate('${item.id}')" class="flex flex-col items-center justify-center gap-1 px-3 py-1.5 rounded-xl transition ${
-            active ? "text-goldLight" : "text-parchment hover:text-ivory"
-          }">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">${item.icon}</svg>
-            <span class="text-[10px] font-medium tracking-wide">${item.label}</span>
-          </button>`;
-      }).join("");
+    function stopLoops() {
+      clearInterval(state.simIntervalId);
+      state.simIntervalId = null;
+      cancelAnimationFrame(state.rafId);
+      state.rafId = null;
     }
 
-    function navigate(viewId, updateHash = true) {
+    function startRealAudioRAF() {
+      cancelAnimationFrame(state.rafId);
+      if (!state.isPlaying || realAudio.paused) return;
+      state.currentTime = realAudio.currentTime;
+      syncPlayerDOM(false);
+      state.rafId = requestAnimationFrame(startRealAudioRAF);
+    }
+
+    function startSimLoop() {
+      stopLoops();
+      state.simIntervalId = setInterval(() => {
+        if (!state.isPlaying) return;
+        const track = getTrackById(state.currentTrackId);
+        const dur = getTrackDuration(track);
+        state.currentTime = Number((state.currentTime + 0.1).toFixed(2));
+        if (state.currentTime >= dur) {
+          nextTrack();
+          return;
+        }
+        syncPlayerDOM(false);
+      }, 100);
+    }
+
+    function selectTrack(trackId, autoPlay = true, openMobile = false) {
+      const track = getTrackById(trackId);
+      const isSame = state.currentTrackId === track.id;
+      state.currentTrackId = track.id;
+
+      if (!isSame) {
+        state.currentTime = 0;
+        state.activeLyricIndex = 0;
+        state.manualScrollPaused = false;
+        state.selectedLyricIndices = track.lyrics.length >= 2 ? [0, 1] : [];
+        stopLoops();
+        realAudio.pause();
+        const src = getTrackAudioSource(track);
+        if (src) {
+          realAudio.src = src;
+          realAudio.load();
+        } else {
+          realAudio.removeAttribute("src");
+        }
+      }
+
+      if (openMobile && !isDesktop()) {
+        state.mobileDrawerOpen = true;
+      }
+
+      if (autoPlay) {
+        playCurrentTrack();
+      } else {
+        if (state.view === "arhiva") renderCurrentView();
+        renderMobileDrawer();
+        updateMiniPlayer();
+      }
+    }
+
+    function playCurrentTrack() {
+      const track = getTrackById(state.currentTrackId);
+      state.isPlaying = true;
+      const src = getTrackAudioSource(track);
+      if (src) {
+        if (!realAudio.src || !realAudio.src.includes(encodeURI(src.replace("./", "")))) {
+          realAudio.src = src;
+        }
+        if (Math.abs(realAudio.currentTime - state.currentTime) > 0.4) {
+          try { realAudio.currentTime = state.currentTime; } catch (err) {}
+        }
+        stopLoops();
+        const playPromise = realAudio.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise
+            .then(() => {
+              startRealAudioRAF();
+            })
+            .catch(() => {
+              // Fallback to simulated timer if audio source is unavailable in preview
+              if (!state.localAudioUrls[track.id]) {
+                state.failedRealAudioIds.add(track.id);
+                startSimLoop();
+              }
+            });
+        } else {
+          startRealAudioRAF();
+        }
+      } else {
+        startSimLoop();
+      }
+
+      if (state.view === "arhiva") renderCurrentView();
+      renderMobileDrawer();
+      updateMiniPlayer();
+      requestAnimationFrame(() => scrollToActiveLyric(false));
+    }
+
+    function pauseCurrentTrack() {
+      state.isPlaying = false;
+      realAudio.pause();
+      stopLoops();
+      if (state.view === "arhiva") renderCurrentView();
+      renderMobileDrawer();
+      updateMiniPlayer();
+    }
+
+    function togglePlayPause() {
+      if (state.isPlaying) pauseCurrentTrack();
+      else playCurrentTrack();
+    }
+
+    function seekTo(sec) {
+      const track = getTrackById(state.currentTrackId);
+      const dur = getTrackDuration(track);
+      const clamped = Math.max(0, Math.min(dur, Number(sec) || 0));
+      state.currentTime = clamped;
+      state.manualScrollPaused = false;
+      const src = getTrackAudioSource(track);
+      if (src) {
+        if (!realAudio.src || !realAudio.src.includes(encodeURI(src.replace("./", "")))) {
+          realAudio.src = src;
+        }
+        try { realAudio.currentTime = clamped; } catch (err) {}
+      }
+      syncPlayerDOM(true);
+    }
+
+    function seekToLyric(idx) {
+      const track = getTrackById(state.currentTrackId);
+      if (!track || !track.lyrics[idx]) return;
+      state.manualScrollPaused = false;
+      seekTo(track.lyrics[idx].time);
+      if (!state.isPlaying) {
+        playCurrentTrack();
+      }
+    }
+
+    function setVolume(val) {
+      state.volume = Math.max(0, Math.min(1, Number(val)));
+      realAudio.volume = state.volume;
+      document.querySelectorAll(".player-volume-slider").forEach(el => {
+        el.value = state.volume;
+      });
+    }
+
+    function nextTrack() {
+      const list = SITE_CONFIG.tracks;
+      const idx = list.findIndex(t => t.id === state.currentTrackId);
+      const next = list[(idx + 1) % list.length];
+      selectTrack(next.id, true, false);
+    }
+
+    function prevTrack() {
+      const list = SITE_CONFIG.tracks;
+      const idx = list.findIndex(t => t.id === state.currentTrackId);
+      const prev = list[(idx - 1 + list.length) % list.length];
+      selectTrack(prev.id, true, false);
+    }
+
+    function toggleFavorite(trackId, evt) {
+      if (evt) evt.stopPropagation();
+      if (state.favorites.has(trackId)) {
+        state.favorites.delete(trackId);
+        showToast("Eliminat de la favorite.");
+      } else {
+        state.favorites.add(trackId);
+        showToast("Salvat la favorite.");
+      }
+      saveJSON(STORAGE_FAVS, [...state.favorites]);
+      if (state.view === "arhiva") renderCurrentView();
+      renderMobileDrawer();
+    }
+
+    function copyTrackLink(trackId) {
+      const base = window.location.href.split("#")[0];
+      copyTextToClipboard(`${base}#track/${trackId}`, "Linkul piesei a fost copiat.");
+    }
+
+    /* =========================================================================
+       LIVE LYRICS SYNC & AUTO-SCROLL
+       ========================================================================= */
+    function onLyricsManualScroll() {
+      if (state.isProgrammaticScroll || !state.isPlaying) return;
+      if (!state.manualScrollPaused) {
+        state.manualScrollPaused = true;
+        document.querySelectorAll(".resync-lyrics-btn").forEach(btn => btn.classList.remove("hidden"));
+      }
+    }
+
+    function resyncLyricsNow() {
+      state.manualScrollPaused = false;
+      document.querySelectorAll(".resync-lyrics-btn").forEach(btn => btn.classList.add("hidden"));
+      scrollToActiveLyric(true);
+    }
+
+    function scrollToActiveLyric(smooth = true) {
+      const activeIdx = state.activeLyricIndex;
+      if (activeIdx < 0) return;
+      ["desktop-lyrics-viewport", "mobile-lyrics-viewport"].forEach(vpId => {
+        const vp = document.getElementById(vpId);
+        if (!vp) return;
+        const target = vp.querySelector(`[data-lyric-idx="${activeIdx}"]`);
+        if (!target) return;
+        const targetTop = target.offsetTop - vp.clientHeight / 2 + target.clientHeight / 2;
+        state.isProgrammaticScroll = true;
+        vp.scrollTo({ top: Math.max(0, targetTop), behavior: smooth ? "smooth" : "auto" });
+        setTimeout(() => {
+          state.isProgrammaticScroll = false;
+        }, 320);
+      });
+    }
+
+    function syncPlayerDOM(forceScroll = false) {
+      const track = getTrackById(state.currentTrackId);
+      if (!track) return;
+      const dur = getTrackDuration(track);
+      const pct = dur > 0 ? Math.min(100, (state.currentTime / dur) * 100) : 0;
+
+      // Sliders & timestamps
+      document.querySelectorAll(".player-seek-slider").forEach(el => {
+        el.max = Math.floor(dur);
+        el.value = Math.floor(state.currentTime);
+      });
+      document.querySelectorAll(".player-cur-time").forEach(el => {
+        el.textContent = formatTime(state.currentTime);
+      });
+      document.querySelectorAll(".player-dur-time").forEach(el => {
+        el.textContent = formatTime(dur);
+      });
+
+      // Mini-player progress & live lyric
+      const miniProg = document.getElementById("mini-progress");
+      if (miniProg) miniProg.style.width = `${pct}%`;
+
+      const nextActive = computeActiveLyricIndex(track, state.currentTime);
+      const changed = nextActive !== state.activeLyricIndex;
+      state.activeLyricIndex = nextActive;
+
+      const miniSub = document.getElementById("mini-subtitle");
+      if (miniSub && state.isPlaying && track.lyrics[nextActive]) {
+        miniSub.textContent = track.lyrics[nextActive].text;
+      }
+
+      if (changed || forceScroll) {
+        ["desktop-lyrics-viewport", "mobile-lyrics-viewport"].forEach(vpId => {
+          const vp = document.getElementById(vpId);
+          if (!vp) return;
+          vp.querySelectorAll(".lyric-line").forEach((el, idx) => {
+            el.classList.remove("lyric-active", "lyric-past", "lyric-upcoming");
+            const dot = el.querySelector(".lyric-dot-wrap");
+            if (idx === nextActive) {
+              el.classList.add("lyric-active");
+              if (dot) dot.classList.remove("opacity-0");
+            } else if (idx < nextActive) {
+              el.classList.add("lyric-past");
+              if (dot) dot.classList.add("opacity-0");
+            } else {
+              el.classList.add("lyric-upcoming");
+              if (dot) dot.classList.add("opacity-0");
+            }
+          });
+        });
+
+        if (!state.manualScrollPaused) {
+          scrollToActiveLyric(true);
+        }
+      }
+    }
+
+    /* =========================================================================
+       NAVIGATION & HASH ROUTING
+       ========================================================================= */
+    const NAV_ITEMS = [
+      {
+        id: "arhiva",
+        label: "Arhivă",
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>`
+      },
+      {
+        id: "atelier",
+        label: "Atelier",
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>`
+      },
+      {
+        id: "comenzi",
+        label: "Comenzi",
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>`
+      },
+      {
+        id: "manifest",
+        label: "Manifest",
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>`
+      }
+    ];
+
+    function navigate(viewId) {
       state.view = viewId;
       state.mobileDrawerOpen = false;
-      if (updateHash) {
-        const hash = viewId === "arhiva" ? `#arhiva/${state.currentTrackId}` : `#${viewId}`;
-        history.replaceState(null, "", hash);
+      if (window.location.hash !== `#${viewId}`) {
+        try { history.replaceState(null, "", `#${viewId}`); } catch (err) {}
       }
       renderNavs();
       renderCurrentView();
@@ -1400,20 +1415,20 @@
     }
 
     function handleHashRoute() {
-      const raw = (window.location.hash || "#arhiva").replace(/^#/, "");
-      const [section, subId] = raw.split("/");
-      if (["arhiva", "atelier", "comenzi", "manifest"].includes(section)) {
-        state.view = section;
-      } else {
+      const hash = (window.location.hash || "").replace(/^#/, "");
+      if (hash.startsWith("track/")) {
+        const trackId = hash.slice(6);
+        const exists = getAllPlayableTracks().find(t => t.id === trackId);
         state.view = "arhiva";
-      }
-      if (section === "arhiva" && subId) {
-        const exists = getAllPlayableTracks().find(t => t.id === subId);
         if (exists) {
           state.currentTrackId = exists.id;
-          state.selectedLyricIndices = [0, Math.min(1, exists.lyrics.length - 1)];
+          state.selectedLyricIndices = exists.lyrics.length >= 2 ? [0, 1] : [];
           if (!isDesktop()) state.mobileDrawerOpen = true;
         }
+      } else if (["arhiva", "atelier", "comenzi", "manifest"].includes(hash)) {
+        state.view = hash;
+      } else {
+        state.view = "arhiva";
       }
       renderNavs();
       renderCurrentView();
@@ -1421,163 +1436,237 @@
       updateMiniPlayer();
     }
 
+    function renderNavs() {
+      const desktopNav = document.getElementById("desktop-nav");
+      if (desktopNav) {
+        desktopNav.innerHTML = NAV_ITEMS.map(item => {
+          const active = state.view === item.id;
+          return `
+            <button onclick="navigate('${item.id}')"
+              class="px-4 py-1.5 rounded-full text-xs font-medium transition ${
+                active
+                  ? "bg-gold/20 text-goldLight border border-gold/45"
+                  : "text-parchment hover:text-ivory border border-transparent"
+              }">
+              ${item.label}
+            </button>`;
+        }).join("");
+      }
+
+      const mobileNav = document.getElementById("mobile-bottom-nav");
+      if (mobileNav) {
+        mobileNav.innerHTML = NAV_ITEMS.map(item => {
+          const active = state.view === item.id;
+          return `
+            <button onclick="navigate('${item.id}')"
+              class="flex flex-col items-center justify-center flex-1 py-1.5 rounded-xl transition ${
+                active ? "text-goldLight" : "text-parchment/80 hover:text-ivory"
+              }">
+              <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                ${item.icon}
+              </svg>
+              <span class="text-[10px] font-medium">${item.label}</span>
+            </button>`;
+        }).join("");
+      }
+    }
+
+    function updateMiniPlayer() {
+      const bar = document.getElementById("mini-player");
+      if (!bar) return;
+      const track = getTrackById(state.currentTrackId);
+      const hideOnDesktopArhiva = isDesktop() && state.view === "arhiva";
+      if (!track || state.mobileDrawerOpen || hideOnDesktopArhiva) {
+        bar.classList.add("hidden");
+        return;
+      }
+
+      bar.classList.remove("hidden");
+      const dur = getTrackDuration(track);
+      const pct = dur > 0 ? Math.min(100, (state.currentTime / dur) * 100) : 0;
+      const activeLine = track.lyrics[state.activeLyricIndex];
+
+      document.getElementById("mini-artwork").innerHTML = renderCoverSVG(track.coverType, false);
+      document.getElementById("mini-title").textContent = track.title;
+      document.getElementById("mini-subtitle").textContent =
+        state.isPlaying && activeLine ? activeLine.text : `${track.category} • ${track.genre}`;
+      document.getElementById("mini-progress").style.width = `${pct}%`;
+      document.getElementById("mini-play-btn").innerHTML = state.isPlaying
+        ? `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`
+        : `<svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
+    }
+
+    function openCurrentTrackPlayer() {
+      if (isDesktop()) {
+        navigate("arhiva");
+      } else {
+        state.mobileDrawerOpen = true;
+        renderMobileDrawer();
+        updateMiniPlayer();
+      }
+    }
+
     /* =========================================================================
-       SHARED PLAYER PANEL MARKUP (DESKTOP RIGHT COLUMN & MOBILE DRAWER)
+       SHARED PLAYER PANEL HTML (DESKTOP RIGHT COLUMN + MOBILE FULL DRAWER)
        ========================================================================= */
     function buildPlayerPanelHTML(track, viewportId, isMobile = false) {
       const isFav = state.favorites.has(track.id);
       const dur = getTrackDuration(track);
       const hasReal = !!getTrackAudioSource(track);
+      const hasLyrics = Array.isArray(track.lyrics) && track.lyrics.length > 0;
       state.activeLyricIndex = computeActiveLyricIndex(track, state.currentTime);
 
       return `
-        <div class="${isMobile ? 'p-4 pb-8' : 'p-6 rounded-2xl bg-charcoal/90 gold-border shadow-2xl shadow-black/50'}">
-          <!-- Top Row: Cover + Meta -->
-          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 mb-5">
-            <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl overflow-hidden gold-border-strong shrink-0 shadow-xl ${state.isPlaying ? 'ring-2 ring-gold/40' : ''}">
+        <div class="${isMobile ? "p-4 pb-8" : "p-6 rounded-2xl bg-charcoal/95 gold-border shadow-2xl"}">
+          <!-- Top Track Meta -->
+          <div class="flex items-start gap-4 mb-5">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden gold-border-strong shrink-0 shadow-xl">
               ${renderCoverSVG(track.coverType, true)}
             </div>
-            <div class="flex-1 min-w-0 text-center sm:text-left">
-              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
-                <span class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-crimson text-ivory font-semibold">${escapeHtml(track.category)}</span>
-                <span class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-elevated text-goldLight gold-border">${escapeHtml(track.genre)}</span>
+            <div class="min-w-0 flex-1 pt-0.5">
+              <div class="flex items-center gap-1.5 flex-wrap mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-crimson/90 text-ivory">
+                  ${escapeHtml(track.category)}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-medium uppercase tracking-wider bg-elevated text-parchment border border-gold/20">
+                  ${escapeHtml(track.genre)}
+                </span>
               </div>
-              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory leading-tight">${escapeHtml(track.title)}</h2>
-              <p class="text-xs text-parchment mt-1">Hereticus Rex • ${formatTime(dur)}</p>
+              <h2 class="font-serif text-3xl font-bold text-ivory leading-tight truncate">${escapeHtml(track.title)}</h2>
+              <p class="text-xs text-parchment mt-0.5">Hereticus Rex • ${formatTime(dur)}</p>
 
-              <!-- Action Pills -->
-              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mt-3.5">
-                <button onclick="toggleFavorite('${track.id}', event)" class="px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 bg-elevated gold-border hover:border-gold/60 transition ${isFav ? 'text-goldLight' : 'text-parchment'}">
-                  <svg class="w-3.5 h-3.5 ${isFav ? 'fill-gold text-gold' : ''}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
-                  </svg>
-                  ${isFav ? 'Favorită' : 'Salvează'}
+              <!-- Track Action Pills (without Cheia) -->
+              <div class="flex items-center gap-2 flex-wrap mt-3">
+                <button onclick="toggleFavorite('${track.id}')"
+                  class="px-3 py-1.5 rounded-full text-[11px] font-medium transition flex items-center gap-1.5 ${
+                    isFav
+                      ? "bg-gold/20 text-goldLight border border-gold/50"
+                      : "bg-elevated text-parchment gold-border hover:text-ivory"
+                  }">
+                  <span>${isFav ? "♥ Favorită" : "♡ Salvează"}</span>
                 </button>
-                <button onclick="copyTrackLink('${track.id}')" class="px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 bg-elevated gold-border text-parchment hover:text-ivory hover:border-gold/60 transition">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
-                  </svg>
-                  Copiază link
+                <button onclick="copyTrackLink('${track.id}')"
+                  class="px-3 py-1.5 rounded-full text-[11px] font-medium bg-elevated text-parchment gold-border hover:text-goldLight transition flex items-center gap-1.5">
+                  <span>🔗 Copiază link</span>
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- Audio Scrub Bar -->
-          <div class="mb-3">
+          <!-- Progress Bar -->
+          <div class="mb-4">
             <input type="range" min="0" max="${Math.floor(dur)}" value="${Math.floor(state.currentTime)}"
-              oninput="seekTrack(this.value)" class="player-slider gold-slider" />
-            <div class="flex justify-between text-[11px] font-mono text-parchment mt-1.5">
+              oninput="seekTo(this.value)" class="gold-slider player-seek-slider" />
+            <div class="flex items-center justify-between text-[11px] text-parchment font-mono mt-1.5">
               <span class="player-cur-time">${formatTime(state.currentTime)}</span>
               <span class="player-dur-time">${formatTime(dur)}</span>
             </div>
           </div>
 
-          <!-- Transport Controls + Desktop Volume + Local MP3 Test -->
-          <div class="flex flex-wrap items-center justify-between gap-4 mb-5 pb-4 border-b border-gold/15">
-            <div class="flex items-center gap-4 mx-auto sm:mx-0">
-              <button onclick="prevTrack()" class="p-2 text-ivory/75 hover:text-gold transition" aria-label="Anterioara">
+          <!-- Transport & Volume Controls -->
+          <div class="flex items-center justify-between gap-4 mb-5 flex-wrap">
+            <div class="flex items-center gap-4">
+              <button onclick="prevTrack()" class="p-2 text-parchment hover:text-goldLight transition" aria-label="Piesa anterioară">
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
               </button>
-              <button onclick="togglePlayPause()" class="w-12 h-12 rounded-full gold-btn flex items-center justify-center shadow-lg" aria-label="Redă sau pauză">
+              <button onclick="togglePlayPause()" class="w-12 h-12 rounded-full gold-btn flex items-center justify-center shadow-lg shadow-gold/25" aria-label="Redă sau pauză">
                 ${state.isPlaying
                   ? `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`
                   : `<svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`}
               </button>
-              <button onclick="nextTrack()" class="p-2 text-ivory/75 hover:text-gold transition" aria-label="Următoarea">
+              <button onclick="nextTrack()" class="p-2 text-parchment hover:text-goldLight transition" aria-label="Piesa următoare">
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
               </button>
             </div>
 
-            <div class="flex items-center gap-3 mx-auto sm:mx-0">
-              ${!isMobile ? `
-                <div class="flex items-center gap-2 w-28">
-                  <svg class="w-4 h-4 text-parchment shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
-                  </svg>
-                  <input type="range" min="0" max="1" step="0.05" value="${state.volume}" oninput="setVolume(this.value)" class="gold-slider" aria-label="Volum" />
-                </div>
-              ` : ''}
+            <div class="flex items-center gap-3">
+              <div class="flex items-center gap-2 w-24">
+                <svg class="w-4 h-4 text-parchment shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm4.54 3.46a5 5 0 010 7.07"/>
+                </svg>
+                <input type="range" min="0" max="1" step="0.05" value="${state.volume}"
+                  oninput="setVolume(this.value)" class="gold-slider player-volume-slider" />
+              </div>
+
               ${!hasReal ? `
-                <button onclick="triggerLocalAudioUpload()" class="text-[11px] px-3 py-1.5 rounded-full bg-obsidian gold-border text-parchment hover:text-goldLight hover:border-gold/50 transition flex items-center gap-1.5">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
-                  </svg>
-                  Încarcă MP3 local
+                <button onclick="triggerLocalAudioUpload()"
+                  class="px-3 py-1.5 rounded-lg bg-elevated gold-border text-[11px] text-parchment hover:text-goldLight transition whitespace-nowrap">
+                  ⬆ Încarcă MP3 local
                 </button>
-              ` : ''}
+              ` : ""}
             </div>
           </div>
 
           <!-- Synchronized Lyrics Box -->
-          <div class="rounded-2xl bg-obsidian/90 gold-border p-4 mb-4 relative overflow-hidden">
-            <div class="flex items-center justify-between mb-1">
-              <span class="font-cinzel text-[10px] uppercase tracking-[0.2em] text-gold">Versuri sincronizate</span>
-              <span class="text-[10px] text-parchment">Apasă pe un vers pentru salt rapid</span>
+          ${hasLyrics ? `
+            <div class="rounded-2xl bg-obsidian/90 gold-border p-4 mb-4 relative overflow-hidden">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-cinzel text-[10px] uppercase tracking-[0.2em] text-gold">Versuri sincronizate</span>
+                <span class="text-[10px] text-parchment">Apasă pe un vers pentru salt rapid</span>
+              </div>
+
+              <div id="${viewportId}" onscroll="onLyricsManualScroll()" class="lyrics-viewport space-y-3.5 text-center">
+                ${track.lyrics.map((item, idx) => {
+                  const cls = idx === state.activeLyricIndex
+                    ? "lyric-active"
+                    : idx < state.activeLyricIndex
+                    ? "lyric-past"
+                    : "lyric-upcoming";
+                  return `
+                    <div data-lyric-idx="${idx}" onclick="seekToLyric(${idx})"
+                      class="lyric-line ${cls} cursor-pointer flex items-center justify-center gap-2.5 px-2 py-1 rounded-lg hover:text-ivory">
+                      <span class="lyric-dot-wrap shrink-0 transition-opacity duration-200 ${idx === state.activeLyricIndex ? "" : "opacity-0"}">
+                        <span class="pulse-dot"></span>
+                      </span>
+                      <span class="leading-snug">${escapeHtml(item.text)}</span>
+                    </div>`;
+                }).join("")}
+              </div>
+
+              <button onclick="resyncLyricsNow()" class="resync-lyrics-btn ${state.manualScrollPaused ? "" : "hidden"} absolute bottom-3 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1.5 rounded-full bg-elevated/95 gold-border-strong text-goldLight text-[11px] font-semibold shadow-xl hover:bg-gold hover:text-obsidian transition">
+                ↻ Sincronizează versurile
+              </button>
             </div>
 
-            <div id="${viewportId}" onscroll="onLyricsManualScroll()" class="lyrics-viewport space-y-3.5 text-center">
-              ${track.lyrics.map((item, idx) => {
-                const cls = idx === state.activeLyricIndex
-                  ? "lyric-active"
-                  : idx < state.activeLyricIndex
-                  ? "lyric-past"
-                  : "lyric-upcoming";
-                return `
-                  <div data-lyric-idx="${idx}" onclick="seekToLyric(${idx})"
-                    class="lyric-line ${cls} cursor-pointer flex items-center justify-center gap-2.5 px-2 py-1 rounded-lg hover:text-ivory">
-                    <span class="lyric-dot-wrap shrink-0 transition-opacity duration-200 ${idx === state.activeLyricIndex ? '' : 'opacity-0'}">
-                      <span class="pulse-dot"></span>
-                    </span>
-                    <span class="leading-snug">${escapeHtml(item.text)}</span>
-                  </div>`;
-              }).join("")}
-            </div>
-
-            <button onclick="resyncLyricsNow()" class="resync-lyrics-btn ${state.manualScrollPaused ? '' : 'hidden'} absolute bottom-3 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1.5 rounded-full bg-elevated/95 gold-border-strong text-goldLight text-[11px] font-semibold shadow-xl hover:bg-gold hover:text-obsidian transition">
-              ↻ Sincronizează versurile
+            <!-- Multi-Lyric Share Button -->
+            <button onclick="openQuoteModal(true)" class="w-full py-3 rounded-xl bg-elevated gold-border-strong text-goldLight text-xs font-semibold tracking-wide flex items-center justify-center gap-2 hover:bg-gold hover:text-obsidian transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+              </svg>
+              Distribuie versuri (2–4 versuri • PNG Story)
             </button>
-          </div>
-
-          <!-- Multi-Lyric Share Button -->
-          <button onclick="openQuoteModal(true)" class="w-full py-3 rounded-xl bg-elevated gold-border-strong text-goldLight text-xs font-semibold tracking-wide flex items-center justify-center gap-2 hover:bg-gold hover:text-obsidian transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
-            </svg>
-            Distribuie versuri (2–4 versuri • PNG Story)
-          </button>
+          ` : `
+            <div class="rounded-2xl bg-obsidian/90 gold-border p-6 text-center space-y-3">
+              <p class="font-cinzel text-[10px] uppercase tracking-[0.2em] text-gold">Mostră comercială</p>
+              <p class="text-xs text-parchment leading-relaxed max-w-sm mx-auto">
+                Înregistrarea demonstrativă pentru acest format este în pregătire și va fi adăugată în curând.
+              </p>
+              <button onclick="navigate('atelier')" class="gold-btn px-4 py-2 rounded-xl text-xs font-semibold">
+                Configurează o piesă în Atelier →
+              </button>
+            </div>
+          `}
         </div>
       `;
     }
 
-    function renderActivePlayer() {
-      const desktopSlot = document.getElementById("desktop-player-slot");
-      if (desktopSlot && isDesktop()) {
-        const track = getTrackById(state.currentTrackId);
-        desktopSlot.innerHTML = buildPlayerPanelHTML(track, "desktop-lyrics-viewport", false);
-        requestAnimationFrame(() => scrollToActiveLyric(false));
-      }
-      if (!isDesktop() && state.mobileDrawerOpen) {
-        renderMobileDrawer();
-      }
-    }
-
     function renderMobileDrawer() {
       const drawer = document.getElementById("mobile-player-drawer");
+      if (!drawer) return;
       if (!state.mobileDrawerOpen || isDesktop()) {
         drawer.classList.add("hidden");
         return;
       }
-      drawer.classList.remove("hidden");
       const track = getTrackById(state.currentTrackId);
+      drawer.classList.remove("hidden");
       drawer.innerHTML = `
-        <div class="flex items-center justify-between px-4 h-14 border-b border-gold/15 shrink-0">
-          <button onclick="closeMobileDrawer()" class="p-2 -ml-2 text-parchment hover:text-ivory" aria-label="Închide player">
+        <div class="flex items-center justify-between px-4 h-14 border-b border-gold/20 shrink-0">
+          <button onclick="closeMobileDrawer()" class="p-2 -ml-2 text-parchment hover:text-ivory transition" aria-label="Închide player">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
           </button>
-          <span class="font-cinzel text-xs tracking-[0.2em] text-gold">HERETICUS REX</span>
+          <span class="font-cinzel text-xs tracking-[0.22em] text-gold">HERETICUS REX</span>
           <span class="w-8"></span>
         </div>
         <div class="flex-1 overflow-y-auto">
@@ -1594,283 +1683,275 @@
     }
 
     /* =========================================================================
-       VIEW 1 — ARHIVĂ (SPLIT-SCREEN DESKTOP + MOBILE LIST)
+       VIEW 1 — ARHIVĂ (CATALOG + DESKTOP STICKY PLAYER)
        ========================================================================= */
     function renderArhivaView() {
-      const categories = ["Toate", ...new Set(SITE_CONFIG.tracks.map(t => t.category))];
+      const dynamicCategories = ["Toate"];
+      SITE_CONFIG.tracks.forEach(t => {
+        if (t.category && !dynamicCategories.includes(t.category)) {
+          dynamicCategories.push(t.category);
+        }
+      });
+      dynamicCategories.push("Favorite");
+
       const q = state.searchQuery.trim().toLowerCase();
       const filtered = SITE_CONFIG.tracks.filter(t => {
-        const matchCat = state.category === "Toate" || t.category === state.category;
-        const matchSearch = !q ||
-          t.title.toLowerCase().includes(q) ||
-          t.genre.toLowerCase().includes(q) ||
-          t.lyrics.some(l => l.text.toLowerCase().includes(q));
-        return matchCat && matchSearch;
+        if (state.categoryFilter === "Favorite" && !state.favorites.has(t.id)) return false;
+        if (state.categoryFilter !== "Toate" && state.categoryFilter !== "Favorite" && t.category !== state.categoryFilter) {
+          return false;
+        }
+        if (!q) return true;
+        const inMeta = `${t.title} ${t.genre} ${t.category}`.toLowerCase().includes(q);
+        const inLyrics = (t.lyrics || []).some(l => l.text.toLowerCase().includes(q));
+        return inMeta || inLyrics;
       });
 
-      const currentTrack = getTrackById(state.currentTrackId);
+      const activeTrack = getTrackById(state.currentTrackId);
 
       return `
-        <div class="grid grid-cols-1 min-[900px]:grid-cols-12 gap-8 items-start animate-fade-up">
-          <!-- LEFT COLUMN (~44% = 5 cols): Catalog -->
-          <div class="min-[900px]:col-span-5 space-y-5">
+        <div class="grid grid-cols-1 min-[900px]:grid-cols-12 gap-7 items-start animate-fade-up">
+          <!-- Left Column: Hero, Filters, Search & Tracklist -->
+          <section class="min-[900px]:col-span-5 space-y-5">
             <div>
-              <p class="font-cinzel text-[11px] uppercase tracking-[0.24em] text-gold mb-1.5">Arhiva Audio</p>
+              <p class="font-cinzel text-[11px] uppercase tracking-[0.26em] text-gold mb-2">Arhiva audio</p>
               <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ivory leading-tight">
-                Satiră filosofică & adevăruri incomode pe ritm de dans
+                Filosofie, satiră &amp; adevăruri incomode pe ritm de dans
               </h1>
             </div>
 
-            <!-- Filter Pills + Search -->
-            <div class="space-y-3">
-              <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-                ${categories.map(cat => `
-                  <button onclick="setCategory('${cat}')" class="px-3.5 py-1.5 rounded-full text-xs font-medium shrink-0 transition ${
-                    state.category === cat
-                      ? "gold-btn font-semibold"
-                      : "bg-charcoal text-parchment gold-border hover:text-ivory"
-                  }">${cat}</button>
-                `).join("")}
-              </div>
-
-              <div class="relative">
-                <svg class="w-4 h-4 text-parchment absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                </svg>
-                <input type="text" value="${escapeHtml(state.searchQuery)}" oninput="setSearchQuery(this.value)"
-                  placeholder="Caută după titlu, gen sau vers..."
-                  class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-charcoal gold-border text-xs text-ivory placeholder:text-parchment/65 focus:outline-none focus:border-gold/70 transition" />
-              </div>
+            <!-- Category Filter Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              ${dynamicCategories.map(cat => {
+                const active = state.categoryFilter === cat;
+                return `
+                  <button onclick="setCategoryFilter('${escapeHtml(cat)}')"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-medium shrink-0 transition ${
+                      active
+                        ? "gold-btn font-semibold"
+                        : "bg-charcoal text-parchment gold-border hover:text-ivory"
+                    }">
+                    ${escapeHtml(cat)}
+                  </button>`;
+              }).join("")}
             </div>
 
-            <!-- Track List -->
+            <!-- Search Input -->
+            <div class="relative">
+              <svg class="w-4 h-4 text-parchment absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+              </svg>
+              <input type="text" value="${escapeHtml(state.searchQuery)}" oninput="setSearchQuery(this.value)"
+                placeholder="Caută după titlu, gen sau vers..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-charcoal gold-border text-xs text-ivory placeholder-parchment/60 focus:outline-none focus:border-gold" />
+            </div>
+
+            <!-- Tracklist -->
             <div class="space-y-2.5">
-              ${filtered.length ? filtered.map((track, i) => {
-                const isActive = state.currentTrackId === track.id;
+              ${filtered.length === 0 ? `
+                <div class="p-8 rounded-2xl bg-charcoal gold-border text-center">
+                  <p class="font-serif text-lg text-ivory mb-1">Nicio piesă găsită</p>
+                  <p class="text-xs text-parchment">Încearcă alt filtru sau șterge termenul de căutare.</p>
+                </div>
+              ` : filtered.map((track, idx) => {
+                const isCurrent = track.id === state.currentTrackId;
                 const isFav = state.favorites.has(track.id);
                 return `
                   <div onclick="selectTrack('${track.id}', true, true)"
-                    class="group cursor-pointer p-3 rounded-2xl flex items-center gap-3.5 transition ${
-                      isActive
-                        ? "bg-elevated gold-border-strong shadow-lg shadow-gold/5"
-                        : "bg-charcoal/80 gold-border hover:bg-elevated/70 hover:border-gold/40"
+                    class="cursor-pointer p-3 rounded-2xl transition flex items-center gap-3.5 ${
+                      isCurrent
+                        ? "bg-elevated gold-border-strong shadow-lg shadow-black/40"
+                        : "bg-charcoal/90 gold-border hover:bg-elevated/80"
                     }">
-                    <span class="text-[11px] font-mono text-parchment/60 w-4 text-center shrink-0">${i + 1}</span>
-                    <div class="w-12 h-12 rounded-xl overflow-hidden gold-border shrink-0 relative">
+                    <span class="w-5 text-center text-xs font-cinzel ${isCurrent ? "text-goldLight" : "text-parchment/60"} shrink-0">
+                      ${isCurrent && state.isPlaying ? "▶" : idx + 1}
+                    </span>
+                    <div class="w-12 h-12 rounded-xl overflow-hidden gold-border shrink-0">
                       ${renderCoverSVG(track.coverType, false)}
-                      ${isActive && state.isPlaying ? `
-                        <div class="absolute inset-0 bg-black/45 flex items-center justify-center">
-                          <span class="pulse-dot"></span>
-                        </div>
-                      ` : ''}
                     </div>
-                    <div class="flex-1 min-w-0">
-                      <div class="flex items-center gap-2">
-                        <h3 class="font-serif text-lg font-bold truncate ${isActive ? 'text-goldLight' : 'text-ivory group-hover:text-goldLight'} transition">${escapeHtml(track.title)}</h3>
-                      </div>
-                      <p class="text-[11px] text-parchment truncate">${escapeHtml(track.category)} • ${escapeHtml(track.genre)}</p>
+                    <div class="min-w-0 flex-1">
+                      <p class="font-serif text-lg font-bold leading-snug truncate ${isCurrent ? "text-goldLight" : "text-ivory"}">
+                        ${escapeHtml(track.title)}
+                      </p>
+                      <p class="text-[11px] text-parchment truncate">
+                        ${escapeHtml(track.category)} • ${escapeHtml(track.genre)}
+                      </p>
                     </div>
-                    <span class="text-[11px] font-mono text-parchment/80 shrink-0">${formatTime(track.durationSec)}</span>
-                    <button onclick="toggleFavorite('${track.id}', event)" class="p-1.5 text-parchment hover:text-gold transition shrink-0" aria-label="Favorită">
-                      <svg class="w-4 h-4 ${isFav ? 'fill-gold text-gold' : ''}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
-                      </svg>
+                    <span class="text-[11px] font-mono text-parchment/80 shrink-0">
+                      ${formatTime(getTrackDuration(track))}
+                    </span>
+                    <button onclick="toggleFavorite('${track.id}', event)" class="p-1.5 text-parchment hover:text-goldLight transition shrink-0" aria-label="Favorite">
+                      <span class="text-sm ${isFav ? "text-goldLight" : "opacity-60"}">${isFav ? "♥" : "♡"}</span>
                     </button>
-                  </div>
-                `;
-              }).join("") : `
-                <div class="p-8 text-center rounded-2xl bg-charcoal gold-border text-xs text-parchment">
-                  Nicio piesă găsită pentru filtrul curent.
-                </div>
-              `}
+                  </div>`;
+              }).join("")}
             </div>
-          </div>
+          </section>
 
-          <!-- RIGHT COLUMN (~56% = 7 cols): Sticky Desktop Player -->
-          <div class="hidden min-[900px]:block min-[900px]:col-span-7 sticky top-24">
-            <div id="desktop-player-slot">
-              ${buildPlayerPanelHTML(currentTrack, "desktop-lyrics-viewport", false)}
-            </div>
-          </div>
+          <!-- Right Column: Sticky Desktop Player Panel (>= 900px) -->
+          <section class="desktop-only min-[900px]:col-span-7 flex-col sticky top-20">
+            ${buildPlayerPanelHTML(activeTrack, "desktop-lyrics-viewport", false)}
+          </section>
         </div>
       `;
     }
 
-    function setCategory(cat) {
-      state.category = cat;
+    function setCategoryFilter(cat) {
+      state.categoryFilter = cat;
       renderCurrentView();
     }
 
     function setSearchQuery(val) {
       state.searchQuery = val;
       renderCurrentView();
+      const input = document.querySelector('#app-main input[type="text"]');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
     }
 
     /* =========================================================================
-       MULTI-LYRIC QUOTE CARD MODAL (2–4 VERSURI + PNG 1080×1350)
+       MULTI-LYRIC QUOTE CARD MODAL & 1080×1350 PNG EXPORT
        ========================================================================= */
     function getSelectedQuoteLines(track) {
-      const valid = [...state.selectedLyricIndices]
-        .filter(i => i >= 0 && i < track.lyrics.length)
+      const lines = track.lyrics || [];
+      const valid = state.selectedLyricIndices
+        .filter(i => i >= 0 && i < lines.length)
         .sort((a, b) => a - b);
-      if (valid.length < 2) {
-        state.selectedLyricIndices = [0, Math.min(1, track.lyrics.length - 1)];
-        return state.selectedLyricIndices.map(i => track.lyrics[i].text);
+      if (valid.length < 2 && lines.length >= 2) {
+        state.selectedLyricIndices = [0, 1];
+        return [lines[0].text, lines[1].text];
       }
-      return valid.map(i => track.lyrics[i].text);
+      return valid.map(i => lines[i].text);
     }
 
-    function openQuoteModal(preselectFromActive = false) {
+    function openQuoteModal(resetToActive = false) {
       const track = getTrackById(state.currentTrackId);
-      if (preselectFromActive && track.lyrics.length >= 2) {
-        const start = Math.min(state.activeLyricIndex, track.lyrics.length - 2);
-        state.selectedLyricIndices = [start, start + 1];
-      }
-      state.quoteModalOpen = true;
-      renderQuoteModal();
-    }
-
-    function closeQuoteModal() {
-      state.quoteModalOpen = false;
-      document.getElementById("quote-modal").classList.add("hidden");
-    }
-
-    function toggleQuoteLyric(idx) {
-      const pos = state.selectedLyricIndices.indexOf(idx);
-      if (pos !== -1) {
-        if (state.selectedLyricIndices.length <= 2) {
-          showToast("Selectează cel puțin 2 versuri pentru un citat complet.");
-          return;
-        }
-        state.selectedLyricIndices.splice(pos, 1);
-      } else {
-        if (state.selectedLyricIndices.length >= 4) {
-          showToast("Poți selecta maximum 4 versuri pe un card Story.");
-          return;
-        }
-        state.selectedLyricIndices.push(idx);
-      }
-      state.selectedLyricIndices.sort((a, b) => a - b);
-      renderQuoteModal();
-    }
-
-    function resetQuoteSelection() {
-      const track = getTrackById(state.currentTrackId);
-      const start = Math.min(state.activeLyricIndex, Math.max(0, track.lyrics.length - 2));
-      state.selectedLyricIndices = [start, Math.min(start + 1, track.lyrics.length - 1)];
-      renderQuoteModal();
-    }
-
-    function setQuoteTheme(theme) {
-      state.quoteTheme = theme;
-      renderQuoteModal();
-    }
-
-    function renderQuoteModal() {
-      const modal = document.getElementById("quote-modal");
-      if (!state.quoteModalOpen) {
-        modal.classList.add("hidden");
+      if (!track || !track.lyrics || track.lyrics.length < 2) {
+        showToast("Această piesă nu are versuri disponibile pentru card.");
         return;
       }
-      modal.classList.remove("hidden");
 
-      const track = getTrackById(state.currentTrackId);
-      const lines = getSelectedQuoteLines(track);
+      if (resetToActive) {
+        const start = Math.max(0, Math.min(state.activeLyricIndex, track.lyrics.length - 2));
+        state.selectedLyricIndices = [start, start + 1];
+      }
+
+      const modal = document.getElementById("quote-modal");
+      const selectedLines = getSelectedQuoteLines(track);
       const isCrimson = state.quoteTheme === "crimson";
+      const totalChars = selectedLines.join(" ").length;
 
+      let previewFont = "text-lg leading-snug";
+      if (selectedLines.length >= 4 || totalChars > 190) previewFont = "text-sm leading-relaxed";
+      else if (selectedLines.length === 3 || totalChars > 130) previewFont = "text-base leading-snug";
+
+      modal.classList.remove("hidden");
       modal.innerHTML = `
-        <div class="w-full max-w-3xl max-h-[92vh] rounded-2xl bg-charcoal gold-border-strong shadow-2xl flex flex-col overflow-hidden animate-fade-up">
-          <!-- Header -->
-          <div class="px-5 py-3.5 border-b border-gold/20 flex items-center justify-between shrink-0">
+        <div class="w-full max-w-lg max-h-[90vh] flex flex-col rounded-2xl bg-charcoal gold-border-strong p-5 shadow-2xl overflow-hidden animate-fade-up">
+          <div class="flex items-center justify-between mb-3 shrink-0">
             <div>
-              <h3 class="font-cinzel text-sm tracking-[0.18em] text-goldLight">DISTRIBUIE VERSURI</h3>
-              <p class="text-[11px] text-parchment">${lines.length} / 4 versuri selectate • ordonate cronologic</p>
+              <p class="font-cinzel text-xs tracking-[0.2em] text-gold">CARD DE VERSURI • STORY 1080×1350</p>
+              <p class="text-[11px] text-parchment">${selectedLines.length} / 4 versuri selectate</p>
             </div>
-            <button onclick="closeQuoteModal()" class="p-1.5 text-parchment hover:text-ivory" aria-label="Închide">
+            <button onclick="closeQuoteModal()" class="p-1.5 text-parchment hover:text-ivory transition" aria-label="Închide">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
           </div>
 
-          <!-- Body: 2 columns on desktop -->
-          <div class="flex-1 overflow-y-auto p-5 grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Left: Live Story Card Preview -->
-            <div class="flex flex-col items-center">
-              <div class="w-full max-w-[290px] aspect-[4/5] rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden shadow-2xl ${
-                isCrimson
-                  ? "bg-gradient-to-br from-[#2B0B10] via-[#15080B] to-[#09090D] border border-gold/50"
-                  : "bg-gradient-to-br from-[#16161F] via-[#0E0E14] to-[#09090D] border border-gold/45"
-              }">
-                <div class="absolute inset-2.5 border border-gold/25 rounded-xl pointer-events-none"></div>
-                <div class="relative z-10 text-center">
-                  <span class="font-cinzel text-[9px] tracking-[0.26em] text-gold/90">HERETICUS REX</span>
-                </div>
-                <div class="relative z-10 my-auto py-3 text-center space-y-2">
-                  <span class="font-serif text-3xl text-gold/70 leading-none block">„</span>
-                  ${lines.map(l => `
-                    <p class="font-serif ${lines.length >= 4 ? 'text-base' : 'text-lg'} font-semibold text-ivory leading-snug">${escapeHtml(l)}</p>
-                  `).join("")}
-                </div>
-                <div class="relative z-10 text-center pt-2 border-t border-gold/20">
-                  <p class="font-cinzel text-[10px] tracking-[0.18em] text-goldLight uppercase">${escapeHtml(track.title)}</p>
-                  <p class="text-[9px] text-parchment mt-0.5">${escapeHtml(track.genre)}</p>
-                </div>
-              </div>
+          <!-- Theme Selector -->
+          <div class="grid grid-cols-2 gap-2 mb-3 shrink-0">
+            <button onclick="setQuoteTheme('obsidian')"
+              class="py-1.5 rounded-xl text-xs font-medium transition ${!isCrimson ? "gold-btn font-semibold" : "bg-elevated text-parchment gold-border"}">
+              Obsidian &amp; Aur
+            </button>
+            <button onclick="setQuoteTheme('crimson')"
+              class="py-1.5 rounded-xl text-xs font-medium transition ${isCrimson ? "bg-crimson text-ivory font-semibold border border-gold/50" : "bg-elevated text-parchment gold-border"}">
+              Catifea &amp; Roșu
+            </button>
+          </div>
 
-              <!-- Theme Toggle -->
-              <div class="flex items-center gap-2 mt-4">
-                <button onclick="setQuoteTheme('obsidian')" class="px-3 py-1.5 rounded-full text-[11px] transition ${
-                  !isCrimson ? 'bg-gold text-obsidian font-semibold' : 'bg-obsidian text-parchment gold-border'
-                }">Obsidian & Aur</button>
-                <button onclick="setQuoteTheme('crimson')" class="px-3 py-1.5 rounded-full text-[11px] transition ${
-                  isCrimson ? 'bg-crimson text-ivory font-semibold border border-gold/50' : 'bg-obsidian text-parchment gold-border'
-                }">Catifea & Roșu</button>
-              </div>
+          <!-- Live Visual Preview -->
+          <div class="rounded-xl p-5 text-center mb-3 shrink-0 relative overflow-hidden ${
+            isCrimson
+              ? "bg-gradient-to-b from-[#2B0E14] via-[#15080B] to-[#090507] border border-crimsonBright/70"
+              : "bg-gradient-to-b from-[#171420] via-[#0B0B10] to-[#120F17] gold-border-strong"
+          }">
+            <div class="w-10 h-10 mx-auto mb-2.5 rounded-full overflow-hidden gold-border">
+              ${renderCoverSVG(track.coverType, false)}
             </div>
-
-            <!-- Right: Multi-Lyric Selector -->
-            <div class="flex flex-col min-h-0">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-semibold text-ivory">Alege 2–4 versuri</span>
-                <button onclick="resetQuoteSelection()" class="text-[11px] text-gold hover:underline">Resetează</button>
-              </div>
-              <div class="space-y-1.5 max-h-[300px] overflow-y-auto pr-1 flex-1">
-                ${track.lyrics.map((item, idx) => {
-                  const checked = state.selectedLyricIndices.includes(idx);
-                  return `
-                    <button onclick="toggleQuoteLyric(${idx})" class="w-full text-left px-3 py-2 rounded-xl flex items-start gap-2.5 transition ${
-                      checked
-                        ? "bg-gold/15 border border-gold/55 text-ivory"
-                        : "bg-obsidian/80 border border-gold/15 text-parchment hover:border-gold/35"
-                    }">
-                      <span class="w-4 h-4 mt-0.5 rounded flex items-center justify-center text-[10px] shrink-0 ${
-                        checked ? "bg-gold text-obsidian font-bold" : "border border-gold/40"
-                      }">${checked ? "✓" : ""}</span>
-                      <span class="text-xs leading-snug">${escapeHtml(item.text)}</span>
-                    </button>
-                  `;
-                }).join("")}
-              </div>
-
-              <!-- Export Actions -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4 pt-3 border-t border-gold/15">
-                <button onclick="downloadQuotePNG()" class="gold-btn py-2.5 px-4 rounded-xl text-xs font-semibold">
-                  Descarcă PNG (1080×1350)
-                </button>
-                <button onclick="copyQuoteText()" class="py-2.5 px-4 rounded-xl bg-obsidian gold-border text-ivory text-xs font-medium hover:border-gold/60 transition">
-                  Copiază textul
-                </button>
-              </div>
+            <p class="font-cinzel text-gold/60 text-lg leading-none mb-1">«</p>
+            <div class="space-y-1.5 mb-3">
+              ${selectedLines.map(line => `<p class="font-serif italic text-ivory ${previewFont}">${escapeHtml(line)}</p>`).join("")}
             </div>
+            <div class="w-10 h-[1px] bg-gold/50 mx-auto mb-2"></div>
+            <p class="font-cinzel text-[11px] tracking-[0.22em] text-gold">${escapeHtml(track.title.toUpperCase())}</p>
+            <p class="text-[10px] tracking-[0.16em] text-parchment mt-0.5">HERETICUS REX</p>
+          </div>
+
+          <!-- Lyric Picker -->
+          <div class="flex-1 min-h-0 overflow-y-auto space-y-1.5 pr-1 mb-4">
+            ${track.lyrics.map((item, idx) => {
+              const checked = state.selectedLyricIndices.includes(idx);
+              return `
+                <button onclick="toggleQuoteLyric(${idx})"
+                  class="w-full text-left px-3 py-2 rounded-xl text-xs flex items-start gap-2.5 transition ${
+                    checked
+                      ? "bg-gold/15 border border-gold/50 text-ivory"
+                      : "bg-obsidian/70 border border-gold/15 text-parchment hover:border-gold/35"
+                  }">
+                  <span class="w-4 h-4 mt-0.5 rounded flex items-center justify-center text-[10px] shrink-0 ${
+                    checked ? "bg-gold text-obsidian font-bold" : "border border-gold/40"
+                  }">${checked ? "✓" : ""}</span>
+                  <span class="leading-snug">${escapeHtml(item.text)}</span>
+                </button>`;
+            }).join("")}
+          </div>
+
+          <!-- Export Actions -->
+          <div class="grid grid-cols-2 gap-2.5 shrink-0">
+            <button onclick="downloadQuotePNG()" class="gold-btn py-2.5 rounded-xl text-xs font-semibold">
+              Descarcă PNG Story
+            </button>
+            <button onclick="copyQuoteText()" class="py-2.5 rounded-xl bg-elevated gold-border text-ivory text-xs font-medium hover:border-gold transition">
+              Copiază versurile
+            </button>
           </div>
         </div>
       `;
     }
 
+    function closeQuoteModal() {
+      document.getElementById("quote-modal").classList.add("hidden");
+    }
+
+    function setQuoteTheme(theme) {
+      state.quoteTheme = theme;
+      openQuoteModal(false);
+    }
+
+    function toggleQuoteLyric(idx) {
+      const exists = state.selectedLyricIndices.includes(idx);
+      if (exists) {
+        if (state.selectedLyricIndices.length <= 2) {
+          showToast("Selectează minim 2 versuri pentru card.");
+          return;
+        }
+        state.selectedLyricIndices = state.selectedLyricIndices.filter(i => i !== idx);
+      } else {
+        if (state.selectedLyricIndices.length >= 4) {
+          showToast("Poți selecta maxim 4 versuri.");
+          return;
+        }
+        state.selectedLyricIndices = [...state.selectedLyricIndices, idx].sort((a, b) => a - b);
+      }
+      openQuoteModal(false);
+    }
+
     function copyQuoteText() {
       const track = getTrackById(state.currentTrackId);
       const lines = getSelectedQuoteLines(track);
-      const text = `„${lines.join("\n")}”\n— Hereticus Rex, ${track.title}`;
-      copyTextToClipboard(text, "Citatul a fost copiat");
+      copyTextToClipboard(`«${lines.join("\n")}»\n— Hereticus Rex, ${track.title}`, "Versurile au fost copiate.");
     }
 
     function downloadQuotePNG() {
@@ -1883,325 +1964,359 @@
       canvas.height = 1350;
       const ctx = canvas.getContext("2d");
 
-      // Background gradient
-      const grad = ctx.createLinearGradient(0, 0, 1080, 1350);
+      const bg = ctx.createRadialGradient(540, 520, 80, 540, 675, 920);
       if (isCrimson) {
-        grad.addColorStop(0, "#2E0C12");
-        grad.addColorStop(0.55, "#14070A");
-        grad.addColorStop(1, "#09090D");
+        bg.addColorStop(0, "#3A1118");
+        bg.addColorStop(0.55, "#1A080C");
+        bg.addColorStop(1, "#080406");
       } else {
-        grad.addColorStop(0, "#171722");
-        grad.addColorStop(0.55, "#0D0D13");
-        grad.addColorStop(1, "#09090D");
+        bg.addColorStop(0, "#1E1927");
+        bg.addColorStop(0.6, "#0E0D14");
+        bg.addColorStop(1, "#07070A");
       }
-      ctx.fillStyle = grad;
+      ctx.fillStyle = bg;
       ctx.fillRect(0, 0, 1080, 1350);
 
-      // Soft gold glow
-      const rad = ctx.createRadialGradient(540, 520, 40, 540, 520, 520);
-      rad.addColorStop(0, "rgba(212, 175, 55, 0.14)");
-      rad.addColorStop(1, "rgba(9, 9, 13, 0)");
-      ctx.fillStyle = rad;
-      ctx.fillRect(0, 0, 1080, 1350);
+      // Ornate double gold border
+      ctx.strokeStyle = "rgba(212, 175, 55, 0.58)";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(56, 56, 968, 1238);
+      ctx.strokeStyle = isCrimson ? "rgba(139, 30, 36, 0.65)" : "rgba(212, 175, 55, 0.22)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(76, 76, 928, 1198);
 
-      // Ornate gold double frame
-      ctx.strokeStyle = "rgba(212, 175, 55, 0.55)";
-      ctx.lineWidth = 3;
-      ctx.strokeRect(54, 54, 972, 1242);
-      ctx.strokeStyle = "rgba(212, 175, 55, 0.24)";
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(72, 72, 936, 1206);
+      // Crown emblem
+      ctx.strokeStyle = "#D4AF37";
+      ctx.fillStyle = "rgba(212, 175, 55, 0.18)";
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(475, 255);
+      ctx.lineTo(492, 185);
+      ctx.lineTo(520, 214);
+      ctx.lineTo(540, 165);
+      ctx.lineTo(560, 214);
+      ctx.lineTo(588, 185);
+      ctx.lineTo(605, 255);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
 
-      // Header wordmark
-      ctx.fillStyle = "#D4AF37";
-      ctx.font = "600 28px 'Cinzel', Georgia, serif";
+      const totalChars = lines.join(" ").length;
+      let fontSize = 52;
+      let lineHeight = 76;
+      if (lines.length >= 4 || totalChars > 200) {
+        fontSize = 40;
+        lineHeight = 60;
+      } else if (lines.length === 3 || totalChars > 135) {
+        fontSize = 46;
+        lineHeight = 68;
+      }
+
+      ctx.fillStyle = "rgba(212, 175, 55, 0.65)";
+      ctx.font = '600 68px "Cinzel", Georgia, serif';
       ctx.textAlign = "center";
-      ctx.fillText("H E R E T I C U S   R E X", 540, 165);
+      ctx.fillText("«", 540, 345);
 
-      // Decorative quote mark
-      ctx.fillStyle = "rgba(212, 175, 55, 0.6)";
-      ctx.font = "600 120px 'Cormorant Garamond', Georgia, serif";
-      ctx.fillText("„", 540, 310);
-
-      // Wrap lyrics dynamically
-      const fontSize = lines.length >= 4 ? 46 : lines.length === 3 ? 52 : 58;
-      const lineHeight = fontSize * 1.42;
-      ctx.font = `600 ${fontSize}px 'Cormorant Garamond', Georgia, serif`;
       ctx.fillStyle = "#F4EFE6";
-
+      ctx.font = `italic 600 ${fontSize}px "Cormorant Garamond", Georgia, serif`;
       const wrapped = [];
-      const maxWidth = 840;
-      lines.forEach(line => {
-        const words = line.split(" ");
+      const maxWidth = 820;
+
+      lines.forEach((lyric, idx) => {
+        const words = lyric.split(" ");
         let current = "";
-        words.forEach(w => {
-          const test = current ? `${current} ${w}` : w;
+        words.forEach(word => {
+          const test = current ? `${current} ${word}` : word;
           if (ctx.measureText(test).width > maxWidth && current) {
             wrapped.push(current);
-            current = w;
+            current = word;
           } else {
             current = test;
           }
         });
         if (current) wrapped.push(current);
-        wrapped.push("");
+        if (idx < lines.length - 1) wrapped.push("__GAP__");
       });
-      if (wrapped[wrapped.length - 1] === "") wrapped.pop();
 
-      const totalH = wrapped.length * lineHeight;
-      let y = Math.max(380, (1350 - totalH) / 2 + 20);
+      const totalHeight = wrapped.reduce((acc, row) => acc + (row === "__GAP__" ? 22 : lineHeight), 0);
+      let y = 665 - totalHeight / 2;
       wrapped.forEach(row => {
-        if (row) ctx.fillText(row, 540, y);
-        y += row ? lineHeight : lineHeight * 0.42;
+        if (row === "__GAP__") {
+          y += 22;
+        } else {
+          y += lineHeight;
+          ctx.fillText(row, 540, y);
+        }
       });
 
-      // Footer divider & track title
-      ctx.strokeStyle = "rgba(212, 175, 55, 0.35)";
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = "rgba(212, 175, 55, 0.65)";
+      ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.moveTo(340, 1140);
-      ctx.lineTo(740, 1140);
+      ctx.moveTo(450, 1045);
+      ctx.lineTo(630, 1045);
       ctx.stroke();
 
-      ctx.fillStyle = "#F3D27A";
-      ctx.font = "600 34px 'Cinzel', Georgia, serif";
-      ctx.fillText(track.title.toUpperCase(), 540, 1205);
-
+      ctx.fillStyle = "#D4AF37";
+      ctx.font = '600 34px "Cinzel", Georgia, serif';
+      ctx.fillText(track.title.toUpperCase(), 540, 1110);
       ctx.fillStyle = "#A8A095";
-      ctx.font = "500 22px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText(`${track.category} • ${track.genre}`, 540, 1248);
+      ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`${track.genre.toUpperCase()}  •  HERETICUS REX`, 540, 1160);
 
       const link = document.createElement("a");
       link.download = `hereticus-rex-${track.id}-story.png`;
       link.href = canvas.toDataURL("image/png");
       link.click();
-      showToast("Card PNG (1080×1350) descărcat!");
+      showToast("Cardul PNG (1080×1350) a fost descărcat.");
     }
 
     /* =========================================================================
-       VIEW 2 — ATELIER (4-STEP CUSTOM SONG ORDER WIZARD)
+       VIEW 2 — ATELIER (4-STEP CUSTOM SONG CONFIGURATOR + WEB3FORMS)
        ========================================================================= */
-    function getWizardPrice() {
-      const pkg = PACKAGES.find(p => p.id === state.wizard.packageId) || PACKAGES[1];
-      return state.wizard.scope === "comercial" ? pkg.priceCommercial : pkg.pricePrivate;
+    function getSelectedPackage() {
+      const list = PACKAGES[state.wizard.purpose] || PACKAGES.Cadou;
+      return list.find(p => p.id === state.wizard.packageId) || list[0];
     }
 
     function renderAtelierView() {
+      const step = state.wizardStep;
       const w = state.wizard;
-      const price = getWizardPrice();
-      const stepLabels = ["Scop & Pachet", "Gen muzical", "Ton versuri", "Brief & Trimitere"];
-
-      let stepBody = "";
-      if (state.wizardStep === 1) {
-        stepBody = `
-          <div class="space-y-6">
-            <div>
-              <h2 class="font-serif text-2xl font-bold text-ivory mb-3">1. Pentru cine compunem?</h2>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <button onclick="setWizardField('scope', 'privat')" class="p-4 rounded-xl text-left transition ${
-                  w.scope === 'privat' ? 'bg-gold/15 gold-border-strong' : 'bg-obsidian/80 gold-border hover:border-gold/45'
-                }">
-                  <p class="font-semibold text-sm text-ivory">Cadou / Roast personal</p>
-                  <p class="text-xs text-parchment mt-1">Uz privat • aniversări, prieteni, colegi</p>
-                </button>
-                <button onclick="setWizardField('scope', 'comercial')" class="p-4 rounded-xl text-left transition ${
-                  w.scope === 'comercial' ? 'bg-gold/15 gold-border-strong' : 'bg-obsidian/80 gold-border hover:border-gold/45'
-                }">
-                  <p class="font-semibold text-sm text-ivory">Reclamă / Imn de firmă</p>
-                  <p class="text-xs text-parchment mt-1">Uz comercial • branduri, lansări, campanii</p>
-                </button>
-              </div>
-            </div>
-
-            <div>
-              <h3 class="font-serif text-xl font-bold text-ivory mb-3">Alege biletul de atelier</h3>
-              <div class="space-y-3">
-                ${PACKAGES.map(pkg => {
-                  const selected = w.packageId === pkg.id;
-                  const p = w.scope === "comercial" ? pkg.priceCommercial : pkg.pricePrivate;
-                  return `
-                    <button onclick="setWizardField('packageId', '${pkg.id}')" class="ticket-card w-full text-left p-4 pl-6 pr-5 flex items-center justify-between gap-4 ${
-                      selected ? 'bg-gold/15 gold-border-strong' : 'bg-obsidian/90 gold-border hover:border-gold/45'
-                    }">
-                      <div class="pr-3">
-                        <p class="font-serif text-xl font-bold ${selected ? 'text-goldLight' : 'text-ivory'}">${pkg.name}</p>
-                        <p class="text-xs text-parchment mt-0.5">${pkg.desc}</p>
-                      </div>
-                      <div class="ticket-divider pl-4 text-right shrink-0">
-                        <p class="font-cinzel text-lg font-bold text-goldLight">${p} RON</p>
-                        <p class="text-[10px] uppercase tracking-wider text-parchment">${w.scope === 'comercial' ? 'Comercial' : 'Privat'}</p>
-                      </div>
-                    </button>
-                  `;
-                }).join("")}
-              </div>
-            </div>
-          </div>
-        `;
-      } else if (state.wizardStep === 2) {
-        stepBody = `
-          <div>
-            <h2 class="font-serif text-2xl font-bold text-ivory mb-4">2. Alege genul și energia</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              ${GENRES.map(g => {
-                const selected = w.genre === g.id;
-                return `
-                  <button onclick="setWizardField('genre', '${g.id}')" class="p-4 rounded-xl text-left transition ${
-                    selected ? 'bg-gold/15 gold-border-strong' : 'bg-obsidian/80 gold-border hover:border-gold/45'
-                  }">
-                    <p class="font-semibold text-sm ${selected ? 'text-goldLight' : 'text-ivory'}">${g.id}</p>
-                    <p class="text-xs text-parchment mt-1">${g.desc}</p>
-                  </button>
-                `;
-              }).join("")}
-            </div>
-          </div>
-        `;
-      } else if (state.wizardStep === 3) {
-        stepBody = `
-          <div>
-            <h2 class="font-serif text-2xl font-bold text-ivory mb-4">3. Ce ton să aibă versurile?</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              ${TONES.map(t => {
-                const selected = w.tone === t.id;
-                return `
-                  <button onclick="setWizardField('tone', '${t.id}')" class="p-4 rounded-xl text-left transition ${
-                    selected ? 'bg-gold/15 gold-border-strong' : 'bg-obsidian/80 gold-border hover:border-gold/45'
-                  }">
-                    <p class="font-semibold text-sm ${selected ? 'text-goldLight' : 'text-ivory'}">${t.id}</p>
-                    <p class="text-xs text-parchment mt-1">${t.desc}</p>
-                  </button>
-                `;
-              }).join("")}
-            </div>
-          </div>
-        `;
-      } else {
-        const pkg = PACKAGES.find(p => p.id === w.packageId);
-        stepBody = `
-          <div class="space-y-4">
-            <h2 class="font-serif text-2xl font-bold text-ivory">4. Materia primă (Brief)</h2>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div>
-                <label class="block text-xs text-parchment mb-1">Numele destinatarului / firmei *</label>
-                <input type="text" value="${escapeHtml(w.recipient)}" oninput="state.wizard.recipient=this.value"
-                  placeholder="ex. Mihai Popescu / Cafeneaua X"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian gold-border text-sm text-ivory focus:outline-none focus:border-gold" />
-              </div>
-              <div>
-                <label class="block text-xs text-parchment mb-1">Cuvinte-cheie obligatorii</label>
-                <input type="text" value="${escapeHtml(w.keywords)}" oninput="state.wizard.keywords=this.value"
-                  placeholder="ex. espresso, 35 ani, deadline"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian gold-border text-sm text-ivory focus:outline-none focus:border-gold" />
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs text-parchment mb-1">Detalii, glume interne, defecte asumate sau ce vinde firma *</label>
-              <textarea rows="3" oninput="state.wizard.details=this.value"
-                placeholder="Povestește-mi pe scurt ce face persoana sau brandul unic..."
-                class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian gold-border text-sm text-ivory focus:outline-none focus:border-gold">${escapeHtml(w.details)}</textarea>
-            </div>
-
-            <div>
-              <label class="block text-xs text-parchment mb-1">Subiecte de evitat (opțional)</label>
-              <input type="text" value="${escapeHtml(w.avoid)}" oninput="state.wizard.avoid=this.value"
-                placeholder="ex. fără glume despre politică sau vârstă"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian gold-border text-sm text-ivory focus:outline-none focus:border-gold" />
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2 border-t border-gold/15">
-              <div>
-                <label class="block text-xs text-parchment mb-1">Numele tău *</label>
-                <input type="text" value="${escapeHtml(w.clientName)}" oninput="state.wizard.clientName=this.value"
-                  placeholder="Nume și prenume"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian gold-border text-sm text-ivory focus:outline-none focus:border-gold" />
-              </div>
-              <div>
-                <label class="block text-xs text-parchment mb-1">Email de contact *</label>
-                <input type="email" value="${escapeHtml(w.clientEmail)}" oninput="state.wizard.clientEmail=this.value"
-                  placeholder="nume@exemplu.ro"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian gold-border text-sm text-ivory focus:outline-none focus:border-gold" />
-              </div>
-            </div>
-
-            <!-- Optional Invoice Checkbox -->
-            <div class="pt-1">
-              <label class="inline-flex items-center gap-2.5 cursor-pointer text-xs text-ivory">
-                <input type="checkbox" ${w.needsInvoice ? 'checked' : ''} onchange="setWizardField('needsInvoice', this.checked)"
-                  class="w-4 h-4 accent-[#D4AF37] rounded" />
-                Doresc factură pe firmă (CUI)
-              </label>
-              ${w.needsInvoice ? `
-                <div class="mt-2.5">
-                  <input type="text" value="${escapeHtml(w.cui)}" oninput="state.wizard.cui=this.value"
-                    placeholder="Introduceți CUI-ul firmei (ex. RO12345678)"
-                    class="w-full sm:w-72 px-3.5 py-2 rounded-xl bg-obsidian gold-border text-sm text-ivory focus:outline-none focus:border-gold" />
-                </div>
-              ` : ''}
-            </div>
-
-            <!-- Order Summary -->
-            <div class="p-4 rounded-xl bg-elevated gold-border-strong mt-3">
-              <p class="font-cinzel text-[10px] uppercase tracking-[0.2em] text-gold mb-2">Sumar comandă</p>
-              <div class="flex flex-wrap justify-between gap-2 text-xs text-ivory/90">
-                <span>${pkg.name} (${w.scope === 'comercial' ? 'Comercial' : 'Privat'})</span>
-                <span class="font-cinzel font-bold text-goldLight">${price} RON</span>
-              </div>
-              <p class="text-[11px] text-parchment mt-1">${w.genre} • ${w.tone}</p>
-              <p class="text-[11px] text-goldLight/90 mt-2.5 pt-2.5 border-t border-gold/15 leading-relaxed">
-                Plata se face 100% în avans, după confirmarea briefului pe email (prin factură / link de plată). Include până la 2 revizuiri pe versuri înainte de producția audio.
-              </p>
-            </div>
-          </div>
-        `;
-      }
+      const pkgList = PACKAGES[w.purpose] || PACKAGES.Cadou;
+      const selectedPkg = getSelectedPackage();
+      const stepTitles = ["Scop & Pachet", "Gen muzical", "Tonul versurilor", "Materia primă & Sumar"];
 
       return `
-        <div class="max-w-[780px] mx-auto animate-fade-up">
-          <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
-            <div>
-              <p class="font-cinzel text-[11px] uppercase tracking-[0.24em] text-gold mb-1">Atelier de Comenzi</p>
-              <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ivory">Comandă o piesă personalizată</h1>
-            </div>
-            <div class="px-4 py-2 rounded-xl bg-charcoal gold-border-strong text-right">
-              <span class="text-[10px] uppercase tracking-widest text-parchment block">Estimare</span>
-              <span class="font-cinzel text-lg font-bold text-goldLight">${price} RON</span>
-            </div>
+        <div class="max-w-3xl mx-auto animate-fade-up">
+          <div class="text-center mb-6">
+            <p class="font-cinzel text-[11px] uppercase tracking-[0.26em] text-gold mb-1.5">Atelier de piese personalizate</p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ivory">Configurează piesa ta</h1>
+            <p class="text-xs text-parchment mt-1">Pasul ${step} din 4 • ${stepTitles[step - 1]}</p>
           </div>
 
-          <!-- 4-Step Progress Tracker -->
-          <div class="grid grid-cols-4 gap-2 mb-6">
-            ${stepLabels.map((lbl, idx) => {
-              const stepNum = idx + 1;
-              const active = state.wizardStep === stepNum;
-              const done = state.wizardStep > stepNum;
-              return `
-                <button onclick="goToWizardStep(${stepNum})" class="text-left">
-                  <div class="h-1.5 rounded-full mb-1.5 transition ${active || done ? 'bg-gold' : 'bg-gold/15'}"></div>
-                  <span class="text-[10px] sm:text-xs font-medium block truncate ${active ? 'text-goldLight' : 'text-parchment'}">${stepNum}. ${lbl}</span>
+          <!-- Progress Stepper -->
+          <div class="flex items-center justify-between max-w-md mx-auto mb-7 px-2">
+            ${[1, 2, 3, 4].map(n => `
+              <div class="flex items-center ${n < 4 ? "flex-1" : ""}">
+                <button onclick="jumpWizardStep(${n})"
+                  class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold transition ${
+                    n < step
+                      ? "bg-gold text-obsidian"
+                      : n === step
+                      ? "bg-crimson text-ivory ring-2 ring-gold"
+                      : "bg-charcoal text-parchment gold-border"
+                  }">
+                  ${n < step ? "✓" : n}
                 </button>
-              `;
-            }).join("")}
+                ${n < 4 ? `<div class="h-[1px] flex-1 mx-2 ${n < step ? "bg-gold" : "bg-gold/20"}"></div>` : ""}
+              </div>
+            `).join("")}
           </div>
 
-          <!-- Card -->
-          <div class="p-5 sm:p-7 rounded-2xl bg-charcoal/95 gold-border shadow-2xl">
-            ${stepBody}
+          <div class="p-5 sm:p-8 rounded-2xl bg-charcoal/95 gold-border shadow-2xl">
+            ${step === 1 ? `
+              <div class="space-y-6">
+                <div>
+                  <h2 class="font-serif text-2xl font-bold text-ivory mb-3">Pentru cine scriem?</h2>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <button onclick="setWizardPurpose('Cadou')"
+                      class="p-4 rounded-2xl text-left transition ${
+                        w.purpose === "Cadou"
+                          ? "gold-btn shadow-lg shadow-gold/20"
+                          : "bg-obsidian/80 gold-border text-ivory hover:bg-elevated"
+                      }">
+                      <p class="font-serif text-xl font-bold">Cadou personalizat</p>
+                      <p class="text-xs mt-1 ${w.purpose === "Cadou" ? "text-obsidian/80" : "text-parchment"}">
+                        Aniversare, roast elegant sau declarație memorabilă • uz privat
+                      </p>
+                    </button>
+                    <button onclick="setWizardPurpose('Reclamă')"
+                      class="p-4 rounded-2xl text-left transition ${
+                        w.purpose === "Reclamă"
+                          ? "gold-btn shadow-lg shadow-gold/20"
+                          : "bg-obsidian/80 gold-border text-ivory hover:bg-elevated"
+                      }">
+                      <p class="font-serif text-xl font-bold">Reclamă / Imn de brand</p>
+                      <p class="text-xs mt-1 ${w.purpose === "Reclamă" ? "text-obsidian/80" : "text-parchment"}">
+                        Spot satiric sau imn de firmă cu licență comercială inclusă
+                      </p>
+                    </button>
+                  </div>
+                </div>
 
-            <div class="flex items-center justify-between gap-3 mt-7 pt-5 border-t border-gold/15">
-              ${state.wizardStep > 1
-                ? `<button onclick="goToWizardStep(${state.wizardStep - 1})" class="px-4 py-2.5 rounded-xl bg-obsidian gold-border text-xs font-medium text-parchment hover:text-ivory transition">← Înapoi</button>`
-                : `<span></span>`}
+                <div>
+                  <h3 class="font-cinzel text-[11px] uppercase tracking-[0.2em] text-gold mb-3">Alege pachetul</h3>
+                  <div class="space-y-3">
+                    ${pkgList.map(pkg => {
+                      const active = w.packageId === pkg.id;
+                      return `
+                        <div onclick="setWizardField('packageId', '${pkg.id}')"
+                          class="ticket-card cursor-pointer px-5 py-4 flex items-center justify-between gap-4 ${
+                            active
+                              ? "gold-btn shadow-lg shadow-gold/20"
+                              : "bg-obsidian/85 gold-border text-ivory hover:bg-elevated"
+                          }">
+                          <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-base ${
+                              active ? "bg-obsidian/15 text-obsidian" : "bg-charcoal text-gold gold-border"
+                            }">${pkg.icon}</div>
+                            <div class="min-w-0">
+                              <p class="font-serif text-lg font-bold leading-snug">${escapeHtml(pkg.name)}</p>
+                              <p class="text-xs ${active ? "text-obsidian/80" : "text-parchment"}">${escapeHtml(pkg.desc)}</p>
+                            </div>
+                          </div>
+                          <div class="text-right shrink-0 pl-3 border-l ${active ? "border-obsidian/25" : "border-gold/25"}">
+                            <p class="font-cinzel text-base font-bold whitespace-nowrap">${pkg.price} RON</p>
+                          </div>
+                        </div>`;
+                    }).join("")}
+                  </div>
+                </div>
+              </div>
+            ` : ""}
 
-              ${state.wizardStep < 4
-                ? `<button onclick="goToWizardStep(${state.wizardStep + 1})" class="gold-btn px-6 py-2.5 rounded-xl text-xs font-semibold">Continuă →</button>`
-                : `<button onclick="submitOrder()" ${state.isSubmittingOrder ? 'disabled' : ''} class="gold-btn px-6 py-2.5 rounded-xl text-xs font-semibold">${state.isSubmittingOrder ? 'Se trimite...' : 'Trimite comanda'}</button>`}
+            ${step === 2 ? `
+              <div>
+                <h2 class="font-serif text-2xl font-bold text-ivory mb-4">Ce ritm îmbracă mesajul?</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  ${GENRES.map(g => {
+                    const active = w.genre === g.id;
+                    return `
+                      <button onclick="setWizardField('genre', '${escapeHtml(g.id)}')"
+                        class="text-left p-4 rounded-xl transition flex items-start justify-between gap-3 ${
+                          active ? "bg-gold/15 gold-border-strong" : "bg-obsidian/80 gold-border hover:bg-elevated"
+                        }">
+                        <div>
+                          <p class="font-serif text-lg font-bold ${active ? "text-goldLight" : "text-ivory"}">${escapeHtml(g.id)}</p>
+                          <p class="text-xs text-parchment mt-0.5">${escapeHtml(g.hint)}</p>
+                        </div>
+                        <span class="w-4 h-4 mt-1 rounded-full border shrink-0 flex items-center justify-center ${
+                          active ? "border-gold bg-gold" : "border-gold/40"
+                        }">
+                          ${active ? '<span class="w-1.5 h-1.5 rounded-full bg-obsidian"></span>' : ""}
+                        </span>
+                      </button>`;
+                  }).join("")}
+                </div>
+              </div>
+            ` : ""}
+
+            ${step === 3 ? `
+              <div>
+                <h2 class="font-serif text-2xl font-bold text-ivory mb-4">Ce ton vrei pentru versuri?</h2>
+                <div class="space-y-3">
+                  ${TONES.map(t => {
+                    const active = w.tone === t.id;
+                    return `
+                      <button onclick="setWizardField('tone', '${escapeHtml(t.id)}')"
+                        class="w-full text-left p-4 rounded-xl transition ${
+                          active ? "bg-gold/15 gold-border-strong" : "bg-obsidian/80 gold-border hover:bg-elevated"
+                        }">
+                        <div class="flex items-center justify-between gap-2">
+                          <p class="font-serif text-xl font-bold ${active ? "text-goldLight" : "text-ivory"}">${escapeHtml(t.id)}</p>
+                          ${active ? '<span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-crimson text-ivory">Selectat</span>' : ""}
+                        </div>
+                        <p class="text-xs text-parchment mt-1 leading-relaxed">${escapeHtml(t.desc)}</p>
+                      </button>`;
+                  }).join("")}
+                </div>
+              </div>
+            ` : ""}
+
+            ${step === 4 ? `
+              <div class="space-y-4">
+                <h2 class="font-serif text-2xl font-bold text-ivory">Materia primă (Brief)</h2>
+
+                <div>
+                  <label class="block text-xs text-goldLight mb-1.5">Numele persoanei sau al brandului *</label>
+                  <input type="text" value="${escapeHtml(w.recipient)}" oninput="state.wizard.recipient = this.value"
+                    placeholder="ex: Andrei (35 ani) sau Cafeneaua X"
+                    class="w-full px-4 py-2.5 rounded-xl bg-obsidian gold-border text-sm text-ivory placeholder-parchment/50 focus:outline-none focus:border-gold" />
+                </div>
+
+                <div>
+                  <label class="block text-xs text-goldLight mb-1.5">Detalii, povești reale sau mesajul principal *</label>
+                  <textarea rows="4" oninput="state.wizard.details = this.value"
+                    placeholder="Spune-ne glume interne, situații reale, ce face produsul special sau ideea centrală pe care vrei s-o transmitem..."
+                    class="w-full px-4 py-2.5 rounded-xl bg-obsidian gold-border text-sm text-ivory placeholder-parchment/50 focus:outline-none focus:border-gold">${escapeHtml(w.details)}</textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs text-parchment mb-1.5">Cuvinte-cheie obligatorii (opțional)</label>
+                    <input type="text" value="${escapeHtml(w.keywords)}" oninput="state.wizard.keywords = this.value"
+                      placeholder="ex: espresso, luni dimineață"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian gold-border text-xs text-ivory placeholder-parchment/50 focus:outline-none focus:border-gold" />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-parchment mb-1.5">Subiecte de evitat (opțional)</label>
+                    <input type="text" value="${escapeHtml(w.avoid)}" oninput="state.wizard.avoid = this.value"
+                      placeholder="ex: politică, referințe la vârstă"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian gold-border text-xs text-ivory placeholder-parchment/50 focus:outline-none focus:border-gold" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs text-goldLight mb-1.5">Emailul tău (pentru confirmare, factură și livrare) *</label>
+                  <input type="email" value="${escapeHtml(w.email)}" oninput="state.wizard.email = this.value"
+                    placeholder="nume@exemplu.ro"
+                    class="w-full px-4 py-2.5 rounded-xl bg-obsidian gold-border text-sm text-ivory placeholder-parchment/50 focus:outline-none focus:border-gold" />
+                </div>
+
+                <!-- Summary Ticket -->
+                <div class="p-4 rounded-2xl bg-elevated gold-border-strong space-y-2 mt-2">
+                  <p class="font-cinzel text-[10px] uppercase tracking-[0.2em] text-gold">Sumar comandă</p>
+                  <div class="grid grid-cols-2 gap-y-1.5 text-xs">
+                    <span class="text-parchment">Scop:</span><span class="text-ivory font-medium text-right">${escapeHtml(w.purpose)}</span>
+                    <span class="text-parchment">Pachet:</span><span class="text-ivory font-medium text-right">${escapeHtml(selectedPkg.name)}</span>
+                    <span class="text-parchment">Gen muzical:</span><span class="text-ivory font-medium text-right">${escapeHtml(w.genre)}</span>
+                    <span class="text-parchment">Ton:</span><span class="text-ivory font-medium text-right">${escapeHtml(w.tone)}</span>
+                  </div>
+                  <div class="border-t border-gold/25 pt-2.5 flex items-center justify-between">
+                    <span class="text-xs text-parchment">Total estimat:</span>
+                    <span class="font-cinzel text-lg font-bold text-goldLight">${selectedPkg.price} RON</span>
+                  </div>
+                  <p class="text-[11px] text-parchment leading-relaxed pt-1">
+                    Plata se face <strong class="text-ivory">100% în avans</strong> după confirmarea briefului pe email și include <strong class="text-ivory">până la 2 revizuiri pe versuri</strong> înainte de producția audio.
+                  </p>
+                </div>
+              </div>
+            ` : ""}
+
+            <!-- Wizard Buttons -->
+            <div class="flex items-center gap-3 mt-7">
+              ${step > 1 ? `
+                <button onclick="prevWizardStep()" class="px-5 py-3 rounded-xl bg-obsidian gold-border text-ivory text-xs font-medium hover:bg-elevated transition">
+                  ← Înapoi
+                </button>
+              ` : ""}
+              ${step < 4 ? `
+                <button onclick="nextWizardStep()" class="flex-1 gold-btn py-3 rounded-xl text-sm font-semibold">
+                  Continuă →
+                </button>
+              ` : `
+                <button onclick="submitOrder()" ${state.isSubmitting ? "disabled" : ""}
+                  class="flex-1 gold-btn py-3 rounded-xl text-sm font-semibold disabled:opacity-60">
+                  ${state.isSubmitting ? "Se trimite comanda..." : "Trimite comanda"}
+                </button>
+              `}
             </div>
           </div>
         </div>
       `;
+    }
+
+    function jumpWizardStep(n) {
+      if (n >= 1 && n <= 4) {
+        state.wizardStep = n;
+        renderCurrentView();
+      }
+    }
+
+    function setWizardPurpose(purpose) {
+      state.wizard.purpose = purpose;
+      const list = PACKAGES[purpose] || PACKAGES.Cadou;
+      state.wizard.packageId = list[1] ? list[1].id : list[0].id;
+      renderCurrentView();
     }
 
     function setWizardField(field, val) {
@@ -2209,303 +2324,204 @@
       renderCurrentView();
     }
 
-    function goToWizardStep(step) {
-      state.wizardStep = Math.max(1, Math.min(4, step));
-      renderCurrentView();
+    function nextWizardStep() {
+      if (state.wizardStep < 4) {
+        state.wizardStep++;
+        renderCurrentView();
+      }
+    }
+
+    function prevWizardStep() {
+      if (state.wizardStep > 1) {
+        state.wizardStep--;
+        renderCurrentView();
+      }
     }
 
     async function submitOrder() {
       const w = state.wizard;
-      if (!w.recipient.trim() || !w.details.trim() || !w.clientName.trim() || !w.clientEmail.trim()) {
-        showToast("Completează câmpurile obligatorii marcate cu *.");
+      if (!w.recipient.trim() || !w.details.trim() || !w.email.trim()) {
+        showToast("Completează te rog toate câmpurile marcate cu *.");
         return;
       }
 
-      state.isSubmittingOrder = true;
+      const pkg = getSelectedPackage();
+      const orderCode = `HRX-${new Date().getFullYear()}-${Math.floor(100 + Math.random() * 900)}`;
+
+      state.isSubmitting = true;
       renderCurrentView();
 
-      const pkg = PACKAGES.find(p => p.id === w.packageId);
-      const price = getWizardPrice();
-      const year = new Date().getFullYear();
-      const orderCode = `HRX-${year}-${Math.floor(100 + Math.random() * 899)}`;
       let emailSent = false;
-
-      if (SITE_CONFIG.web3formsAccessKey) {
-        try {
-          const res = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({
-              access_key: SITE_CONFIG.web3formsAccessKey,
-              subject: `Comandă nouă Hereticus Rex — ${orderCode}`,
-              from_name: w.clientName.trim(),
-              email: w.clientEmail.trim(),
-              cod_comanda: orderCode,
-              scop: w.scope,
-              pachet: `${pkg.name} (${price} RON)`,
-              gen: w.genre,
-              ton: w.tone,
-              destinatar: w.recipient.trim(),
-              detalii: w.details.trim(),
-              cuvinte_cheie: w.keywords.trim(),
-              de_evitat: w.avoid.trim(),
-              cui: w.needsInvoice ? w.cui.trim() : "Nu"
-            })
-          });
-          const data = await res.json();
-          emailSent = !!(res.ok && data && data.success);
-        } catch {
-          emailSent = false;
-        }
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: SITE_CONFIG.web3formsAccessKey,
+            subject: `Comandă nouă Hereticus Rex [${orderCode}] — ${w.recipient.trim()}`,
+            from_name: "Hereticus Rex Atelier",
+            replyto: w.email.trim(),
+            cod_comanda: orderCode,
+            scop: w.purpose,
+            pachet: `${pkg.name} (${pkg.price} RON)`,
+            gen_muzical: w.genre,
+            ton_versuri: w.tone,
+            destinatar_sau_brand: w.recipient.trim(),
+            detalii_brief: w.details.trim(),
+            cuvinte_cheie: w.keywords.trim() || "—",
+            de_evitat: w.avoid.trim() || "—",
+            email_client: w.email.trim(),
+            conditii_plata: "100% în avans după confirmarea briefului (2 revizuiri pe versuri incluse)"
+          })
+        });
+        const data = await res.json();
+        emailSent = !!(data && data.success);
+      } catch (err) {
+        emailSent = false;
       }
 
-      const formattedDate = new Date().toLocaleDateString("ro-RO", {
-        day: "numeric",
-        month: "short",
-        year: "numeric"
-      });
-
       const newOrder = {
-        id: orderCode,
-        title: `${w.recipient.trim()} — ${w.genre}`,
-        scope: w.scope,
-        packageLabel: pkg.name,
-        price,
+        code: orderCode,
+        title: `${w.purpose === "Reclamă" ? "Imn" : "Piesă"} — ${w.recipient.trim()}`,
+        purpose: w.purpose,
+        packageName: pkg.name,
+        price: pkg.price,
         genre: w.genre,
         tone: w.tone,
         recipient: w.recipient.trim(),
         details: w.details.trim(),
         keywords: w.keywords.trim(),
         avoid: w.avoid.trim(),
-        clientName: w.clientName.trim(),
-        clientEmail: w.clientEmail.trim(),
-        cui: w.needsInvoice ? w.cui.trim() : "",
-        emailSent,
-        createdAt: formattedDate
+        email: w.email.trim(),
+        createdAt: new Date().toLocaleDateString("ro-RO", { day: "2-digit", month: "short", year: "numeric" }),
+        emailSent
       };
 
       state.orders.unshift(newOrder);
-      state.selectedOrderId = newOrder.id;
-      saveOrders();
+      saveJSON(STORAGE_ORDERS, state.orders);
 
-      state.isSubmittingOrder = false;
+      state.isSubmitting = false;
       state.wizardStep = 1;
       state.wizard.recipient = "";
       state.wizard.details = "";
       state.wizard.keywords = "";
       state.wizard.avoid = "";
+      state.wizard.email = "";
 
-      showToast(SITE_CONFIG.web3formsAccessKey
-        ? (emailSent
-            ? `Comanda ${orderCode} a fost trimisă pe email!`
-            : `Comanda ${orderCode} a fost salvată local (trimiterea pe email a eșuat).`)
-        : `Comanda ${orderCode} salvată în mod demo.`);
+      showToast(
+        emailSent
+          ? `Comanda ${orderCode} a fost trimisă! Revenim pe email cu confirmarea și factura.`
+          : `Comanda ${orderCode} a fost salvată local. Ne poți scrie și direct pe email.`
+      );
       navigate("comenzi");
     }
 
     /* =========================================================================
-       VIEW 3 — COMENZI (ISTORIC PRIVAT LOCAL + GHIDUL CELOR 5 PAȘI)
+       VIEW 3 — COMENZI (ISTORIC PRIVAT LOCAL + GHID CLAR ÎN 5 PAȘI)
        ========================================================================= */
-    function renderProcessGuideCard(hasOrders) {
-      return `
-        <div class="p-6 rounded-2xl bg-charcoal gold-border shadow-2xl">
-          <p class="font-cinzel text-[11px] uppercase tracking-[0.22em] text-gold mb-1">Cum decurge comanda ta</p>
-          <h2 class="font-serif text-2xl font-bold text-ivory mb-4">De la idee la piesa finală, în 5 pași</h2>
-          <div class="space-y-4">
-            ${ORDER_PROCESS_STEPS.map((step, idx) => {
-              const isFirstDone = hasOrders && idx === 0;
-              return `
-                <div class="flex items-start gap-3.5">
-                  <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs shrink-0 mt-0.5 ${
-                    isFirstDone
-                      ? "bg-gold text-obsidian font-bold"
-                      : "bg-obsidian border border-gold/35 text-goldLight font-semibold"
-                  }">
-                    ${isFirstDone ? "✓" : idx + 1}
-                  </div>
-                  <div>
-                    <p class="text-sm font-semibold ${isFirstDone ? 'text-goldLight' : 'text-ivory'}">${escapeHtml(step.title)}</p>
-                    <p class="text-xs text-parchment leading-relaxed mt-0.5">${escapeHtml(step.desc)}</p>
-                  </div>
-                </div>
-              `;
-            }).join("")}
-          </div>
-          <div class="mt-5 pt-4 border-t border-gold/15 flex items-center gap-2.5 text-[11px] text-parchment">
-            <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-            </svg>
-            <span>Confidențial: comenzile din această pagină sunt salvate exclusiv în browserul dispozitivului tău și nu sunt vizibile altor vizitatori.</span>
-          </div>
-        </div>
-      `;
-    }
-
     function renderComenziView() {
-      const hasOrders = state.orders.length > 0;
-      const selected = state.orders.find(o => o.id === state.selectedOrderId) || state.orders[0] || null;
       const contactEmail = SITE_CONFIG.socialLinks.email;
+      const hasOrders = state.orders.length > 0;
 
-      if (!hasOrders) {
-        return `
-          <div class="max-w-4xl mx-auto animate-fade-up space-y-6">
-            <div class="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p class="font-cinzel text-[11px] uppercase tracking-[0.24em] text-gold mb-1">Seiful Clientului</p>
-                <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ivory">Comenzile tale</h1>
-              </div>
-              <button onclick="navigate('atelier')" class="gold-btn px-4 py-2 rounded-xl text-xs font-semibold">+ Comandă o piesă</button>
-            </div>
+      return `
+        <div class="max-w-4xl mx-auto space-y-7 animate-fade-up">
+          <div>
+            <p class="font-cinzel text-[11px] uppercase tracking-[0.26em] text-gold mb-1.5">Comenzi &amp; Proces</p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ivory">Comenzile tale</h1>
+            <p class="text-xs sm:text-sm text-parchment mt-1">
+              Istoricul de mai jos este privat și vizibil exclusiv pe acest dispozitiv. Confirmarea, plata, revizuirile pe versuri și livrarea continuă direct pe email.
+            </p>
+          </div>
 
-            <div class="grid grid-cols-1 min-[900px]:grid-cols-12 gap-6 items-start">
-              <div class="min-[900px]:col-span-5 p-6 rounded-2xl bg-charcoal gold-border text-center space-y-4">
-                <div class="w-12 h-12 rounded-2xl bg-obsidian gold-border mx-auto flex items-center justify-center text-gold">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-                  </svg>
-                </div>
-                <div>
-                  <h2 class="font-serif text-2xl font-bold text-ivory">Nicio comandă încă</h2>
-                  <p class="text-xs text-parchment leading-relaxed mt-1.5">
-                    Când trimiți o comandă din Atelier, o vei regăsi automat aici împreună cu codul tău de referință.
-                  </p>
-                </div>
-                <button onclick="navigate('atelier')" class="gold-btn w-full py-2.5 px-4 rounded-xl text-xs font-semibold">
-                  Configurează o piesă în Atelier →
+          <!-- Private Orders List -->
+          ${hasOrders ? `
+            <section class="space-y-4">
+              ${state.orders.map(order => {
+                const mailSubject = encodeURIComponent(`Comandă ${order.code} — ${order.recipient}`);
+                return `
+                  <article class="p-5 sm:p-6 rounded-2xl bg-charcoal/95 gold-border-strong shadow-xl space-y-4">
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                      <div>
+                        <div class="flex items-center gap-2 flex-wrap mb-1">
+                          <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-gold/15 text-goldLight border border-gold/40">
+                            ${escapeHtml(order.code)}
+                          </span>
+                          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-elevated text-parchment border border-gold/20">
+                            Brief trimis • ${escapeHtml(order.createdAt)}
+                          </span>
+                        </div>
+                        <h2 class="font-serif text-2xl font-bold text-ivory">${escapeHtml(order.title)}</h2>
+                        <p class="text-xs text-parchment mt-0.5">
+                          ${escapeHtml(order.packageName)} • ${escapeHtml(order.genre)} • ${escapeHtml(order.tone)}
+                        </p>
+                      </div>
+                      <div class="text-right">
+                        <p class="font-cinzel text-lg font-bold text-goldLight">${order.price} RON</p>
+                        <p class="text-[11px] text-parchment">Plată 100% în avans</p>
+                      </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-obsidian/80 gold-border text-xs text-ivory/90 leading-relaxed">
+                      <p class="text-[10px] font-cinzel uppercase tracking-[0.18em] text-gold mb-1">Rezumat brief</p>
+                      <p>${escapeHtml(order.details)}</p>
+                    </div>
+
+                    <p class="text-xs text-parchment leading-relaxed">
+                      Am înregistrat brieful pentru <strong class="text-ivory">${escapeHtml(order.email)}</strong>. Revenim pe email cu confirmarea și factura / linkul de plată — lucrul la versuri începe imediat după confirmarea plății (cu până la 2 revizuiri incluse).
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                      <button onclick="copyTextToClipboard('${escapeHtml(order.code)}', 'Codul comenzii a fost copiat.')"
+                        class="px-3.5 py-2 rounded-xl bg-elevated gold-border text-xs text-ivory hover:border-gold transition">
+                        Copiază codul ${escapeHtml(order.code)}
+                      </button>
+                      <a href="mailto:${escapeHtml(contactEmail)}?subject=${mailSubject}"
+                        class="gold-btn px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">
+                        ✉ Scrie-ne despre această comandă
+                      </a>
+                    </div>
+                  </article>`;
+              }).join("")}
+            </section>
+          ` : `
+            <section class="p-7 rounded-2xl bg-charcoal/90 gold-border text-center space-y-3">
+              <p class="font-serif text-2xl font-bold text-ivory">Nu ai trimis încă o comandă de pe acest dispozitiv</p>
+              <p class="text-xs sm:text-sm text-parchment max-w-md mx-auto">
+                Configurează în 2 minute un cadou personalizat sau o reclamă satirică în Atelier, iar aici îți va apărea automat codul și sumarul briefului.
+              </p>
+              <div class="pt-1">
+                <button onclick="navigate('atelier')" class="gold-btn px-5 py-2.5 rounded-xl text-xs font-semibold">
+                  + Configurează o piesă în Atelier
                 </button>
               </div>
+            </section>
+          `}
 
-              <div class="min-[900px]:col-span-7">
-                ${renderProcessGuideCard(false)}
-              </div>
-            </div>
-          </div>
-        `;
-      }
+          <!-- 5-Step Process Guide -->
+          <section class="p-6 sm:p-8 rounded-2xl bg-charcoal/90 gold-border">
+            <p class="font-cinzel text-[11px] uppercase tracking-[0.24em] text-gold mb-1.5">Cum decurge o comandă</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ivory mb-5">Procesul în 5 pași clari</h2>
 
-      const mailSubject = encodeURIComponent(`Comanda ${selected.id} — Hereticus Rex`);
-
-      return `
-        <div class="animate-fade-up">
-          <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
-            <div>
-              <p class="font-cinzel text-[11px] uppercase tracking-[0.24em] text-gold mb-1">Seiful Clientului</p>
-              <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ivory">Comenzile tale</h1>
-            </div>
-            <button onclick="navigate('atelier')" class="gold-btn px-4 py-2 rounded-xl text-xs font-semibold">+ Comandă nouă</button>
-          </div>
-
-          <div class="grid grid-cols-1 min-[900px]:grid-cols-12 gap-6 items-start">
-            <!-- Order List (Local Device History) -->
-            <div class="min-[900px]:col-span-5 space-y-3">
-              ${state.orders.map(order => {
-                const isSel = selected && selected.id === order.id;
-                return `
-                  <button onclick="selectOrder('${order.id}')" class="w-full text-left p-4 rounded-2xl transition ${
-                    isSel ? 'bg-elevated gold-border-strong' : 'bg-charcoal gold-border hover:border-gold/45'
-                  }">
-                    <div class="flex items-center justify-between gap-2 mb-1">
-                      <span class="font-mono text-[11px] text-gold">${escapeHtml(order.id)}</span>
-                      <span class="text-[10px] px-2 py-0.5 rounded-full bg-gold/15 text-goldLight border border-gold/30">
-                        Trimisă pe email
-                      </span>
-                    </div>
-                    <h3 class="font-serif text-xl font-bold text-ivory">${escapeHtml(order.title)}</h3>
-                    <p class="text-xs text-parchment mt-1">${escapeHtml(order.packageLabel)} • ${order.price} RON • ${escapeHtml(order.createdAt)}</p>
-                  </button>
-                `;
-              }).join("")}
-            </div>
-
-            <!-- Selected Order Summary + 5-Step Guide -->
-            <div class="min-[900px]:col-span-7 space-y-5">
-              ${selected ? `
-                <div class="p-6 rounded-2xl bg-charcoal gold-border-strong shadow-2xl space-y-5">
-                  <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-gold/15">
-                    <div>
-                      <div class="flex items-center gap-2">
-                        <span class="font-mono text-xs text-gold">${escapeHtml(selected.id)}</span>
-                        <button onclick="copyTextToClipboard('${escapeHtml(selected.id)}', 'Codul comenzii a fost copiat')" class="text-[10px] px-2 py-0.5 rounded-full bg-obsidian gold-border text-parchment hover:text-goldLight transition">
-                          Copiază cod
-                        </button>
-                      </div>
-                      <h2 class="font-serif text-2xl font-bold text-ivory mt-1">${escapeHtml(selected.title)}</h2>
-                      <p class="text-xs text-parchment mt-1">${escapeHtml(selected.packageLabel)} (${selected.scope === 'comercial' ? 'Comercial' : 'Privat'}) • ${selected.price} RON</p>
-                    </div>
-                    <span class="text-[11px] px-3 py-1 rounded-full bg-gold/15 text-goldLight border border-gold/35 font-medium">
-                      ✓ Brief trimis
-                    </span>
+            <div class="space-y-4">
+              ${ORDER_PROCESS_STEPS.map((st, idx) => `
+                <div class="flex items-start gap-4 p-3.5 rounded-xl bg-obsidian/70 gold-border">
+                  <div class="w-8 h-8 rounded-full bg-gold/15 border border-gold/45 text-goldLight font-cinzel text-xs font-bold flex items-center justify-center shrink-0">
+                    ${idx + 1}
                   </div>
-
-                  <!-- Order Specs Grid -->
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                    <div class="p-3 rounded-xl bg-obsidian/80 gold-border">
-                      <span class="text-[10px] uppercase tracking-wider text-parchment block">Gen & Ton</span>
-                      <span class="text-ivory font-medium mt-0.5 block">${escapeHtml(selected.genre)} • ${escapeHtml(selected.tone)}</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-obsidian/80 gold-border">
-                      <span class="text-[10px] uppercase tracking-wider text-parchment block">Email de contact</span>
-                      <span class="text-ivory font-medium mt-0.5 block truncate">${escapeHtml(selected.clientEmail)}</span>
-                    </div>
-                    ${selected.keywords ? `
-                      <div class="p-3 rounded-xl bg-obsidian/80 gold-border">
-                        <span class="text-[10px] uppercase tracking-wider text-parchment block">Cuvinte-cheie</span>
-                        <span class="text-ivory mt-0.5 block">${escapeHtml(selected.keywords)}</span>
-                      </div>
-                    ` : ''}
-                    ${selected.cui ? `
-                      <div class="p-3 rounded-xl bg-obsidian/80 gold-border">
-                        <span class="text-[10px] uppercase tracking-wider text-parchment block">Facturare firmă (CUI)</span>
-                        <span class="text-ivory font-mono mt-0.5 block">${escapeHtml(selected.cui)}</span>
-                      </div>
-                    ` : ''}
-                  </div>
-
-                  ${selected.details ? `
-                    <div class="p-3.5 rounded-xl bg-obsidian/80 gold-border text-xs">
-                      <span class="text-[10px] uppercase tracking-wider text-gold block mb-1">Brief trimis</span>
-                      <p class="text-ivory/90 leading-relaxed whitespace-pre-line">${escapeHtml(selected.details)}</p>
-                    </div>
-                  ` : ''}
-
-                  <!-- Next step notice & Actions -->
-                  <div class="p-4 rounded-xl bg-gold/10 gold-border text-xs text-ivory/90 leading-relaxed">
-                    Următorul pas: verificăm brieful și revenim pe <strong>${escapeHtml(selected.clientEmail)}</strong> cu confirmarea și factura / linkul de plată (100% în avans). După confirmarea plății începem versurile (cu până la 2 revizuiri incluse).
-                  </div>
-
-                  <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                    <a href="mailto:${escapeHtml(contactEmail)}?subject=${mailSubject}" class="gold-btn px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-2">
-                      ✉ Scrie-ne despre această comandă
-                    </a>
-                    <button onclick="removeLocalOrder('${selected.id}')" class="text-[11px] text-parchment hover:text-crimsonBright transition px-2 py-1">
-                      Șterge din istoricul local
-                    </button>
+                  <div>
+                    <h3 class="font-serif text-lg font-bold text-ivory leading-snug">${escapeHtml(st.title)}</h3>
+                    <p class="text-xs text-parchment mt-0.5 leading-relaxed">${escapeHtml(st.desc)}</p>
                   </div>
                 </div>
-              ` : ''}
-
-              ${renderProcessGuideCard(true)}
+              `).join("")}
             </div>
-          </div>
+          </section>
         </div>
       `;
-    }
-
-    function selectOrder(id) {
-      state.selectedOrderId = id;
-      renderCurrentView();
-    }
-
-    function removeLocalOrder(id) {
-      state.orders = state.orders.filter(o => o.id !== id);
-      state.selectedOrderId = state.orders[0]?.id || null;
-      saveOrders();
-      showToast("Comanda a fost eliminată din istoricul local.");
-      renderCurrentView();
     }
 
     /* =========================================================================
-       VIEW 4 — MANIFEST (EDITORIAL, PLAYABLE SAMPLES, COLLECTOR WING & SOCIAL)
+       VIEW 4 — MANIFEST (EDITORIAL, SAMPLES & SOCIAL)
        ========================================================================= */
     function renderManifestView() {
       const s = SITE_CONFIG.socialLinks;
@@ -2517,19 +2533,19 @@
             <h1 class="font-serif text-4xl sm:text-5xl font-bold text-ivory mb-5">Hereticus Rex</h1>
             <div class="space-y-4 text-sm sm:text-base text-ivory/90 leading-relaxed">
               <p class="drop-cap">
-                Spunem adevăruri incomode pe un ritm la care nu poți sta locului. Hereticus Rex este un proiect de eseuri audio — satiră filosofică, dark cabaret și groove — construit pe principiul calului troian: o melodie luminoasă la suprafață, o arhitectură tăioasă dedesubt.
+                Hereticus Rex este un proiect de eseuri audio în care filosofia și elogiul adus marilor scrieri se întâlnesc cu satira lucidă, pe un ritm la care nu poți sta locului. Unele piese poartă o reflecție profundă asupra sensului și a textelor vechi; altele funcționează ca un cal troian — o melodie luminoasă la suprafață, o oglindă tăioasă dedesubt.
               </p>
               <p class="text-parchment">
-                Fiecare piesă izolează o fațetă a ipocriziei moderne, a dogmelor confortabile sau a mecanismelor naturii umane. Iar în Atelier, același tăiș devine piesă personalizată: un roast aniversar care chiar se ține minte sau o reclamă care vinde fără clișee de plastic.
+                În Atelier, aceeași grijă pentru cuvânt și ritm devine piesă personalizată: un cadou care chiar se ține minte sau o reclamă fără clișee de plastic.
               </p>
             </div>
           </section>
 
-          <!-- Playable Commercial Samples -->
+          <!-- Commercial Samples -->
           <section>
             <div class="flex items-center justify-between mb-4">
-              <h2 class="font-cinzel text-sm uppercase tracking-[0.2em] text-goldLight">Mostre comerciale (redabile)</h2>
-              <span class="text-xs text-parchment">Apasă pentru a asculta în player</span>
+              <h2 class="font-cinzel text-sm uppercase tracking-[0.2em] text-goldLight">Mostre comerciale</h2>
+              <span class="text-xs text-parchment">Exemple de formate pentru Atelier</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               ${SITE_CONFIG.commercialSamples.map(sample => `
@@ -2549,23 +2565,6 @@
             </div>
           </section>
 
-          <!-- Collector Wing (Limited Editions / NFT preview) -->
-          <section class="p-6 rounded-2xl bg-gradient-to-br from-elevated via-charcoal to-obsidian gold-border-strong">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="font-cinzel text-[11px] uppercase tracking-[0.22em] text-gold">Ediții de colecție • În curând</span>
-              <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-gold/15 text-goldLight border border-gold/30">13 sau 26 exemplare</span>
-            </div>
-            <h2 class="font-serif text-2xl font-bold text-ivory mb-2">Certificat digital & „Dosarul ascuns”</h2>
-            <p class="text-xs sm:text-sm text-parchment leading-relaxed mb-4">
-              Fiecare piesă-cheie din arhivă va avea o ediție strict numerotată (13 sau 26 de exemplare), însoțită de fișierul audio WAV lossless, vizualul original și dosarul complet al codurilor și substraturilor ascunse.
-            </p>
-            <form onsubmit="submitWaitlist(event)" class="flex flex-col sm:flex-row gap-2.5">
-              <input id="waitlist-email" type="email" required placeholder="Adresa ta de email pentru acces prioritar..."
-                class="flex-1 px-4 py-2.5 rounded-xl bg-obsidian gold-border text-xs text-ivory focus:outline-none focus:border-gold" />
-              <button type="submit" class="gold-btn px-5 py-2.5 rounded-xl text-xs font-semibold shrink-0">Anunță-mă</button>
-            </form>
-          </section>
-
           <!-- Social & Contact -->
           <section class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             <a href="${escapeHtml(s.tiktok)}" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-charcoal gold-border hover:border-gold/55 transition flex items-center justify-between">
@@ -2578,7 +2577,7 @@
             <a href="${escapeHtml(s.youtube)}" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-charcoal gold-border hover:border-gold/55 transition flex items-center justify-between">
               <div>
                 <p class="text-xs font-semibold text-ivory">YouTube</p>
-                <p class="text-[11px] text-parchment">Clipuri & arhivă</p>
+                <p class="text-[11px] text-parchment">@HereticusRex</p>
               </div>
               <span class="text-gold text-sm">↗</span>
             </a>
@@ -2603,48 +2602,12 @@
       updateMiniPlayer();
     }
 
-    async function submitWaitlist(e) {
-      e.preventDefault();
-      const input = document.getElementById("waitlist-email");
-      const email = input?.value?.trim();
-      if (!email) return;
-
-      const list = loadJSON(STORAGE_WAITLIST, []);
-      if (!list.includes(email)) {
-        list.push(email);
-        try { localStorage.setItem(STORAGE_WAITLIST, JSON.stringify(list)); } catch {}
-      }
-
-      let sent = false;
-      if (SITE_CONFIG.web3formsAccessKey) {
-        try {
-          const res = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({
-              access_key: SITE_CONFIG.web3formsAccessKey,
-              subject: "Înscriere Ediții de Colecție — Hereticus Rex",
-              email
-            })
-          });
-          const data = await res.json();
-          sent = !!(res.ok && data && data.success);
-        } catch {
-          sent = false;
-        }
-      }
-
-      input.value = "";
-      showToast(SITE_CONFIG.web3formsAccessKey && !sent
-        ? "Înscrierea a fost salvată local (trimiterea pe email a eșuat)."
-        : "Te-am trecut pe lista prioritară pentru Edițiile de colecție!");
-    }
-
     /* =========================================================================
        MASTER RENDER & INITIALIZATION
        ========================================================================= */
     function renderCurrentView() {
       const main = document.getElementById("app-main");
+      if (!main) return;
       if (state.view === "arhiva") {
         main.innerHTML = renderArhivaView();
         requestAnimationFrame(() => scrollToActiveLyric(false));
@@ -2663,8 +2626,9 @@
       updateMiniPlayer();
     });
 
-    // Boot
-    handleHashRoute();
+    window.onload = function () {
+      handleHashRoute();
+    };
   </script>
 </body>
 </html>
